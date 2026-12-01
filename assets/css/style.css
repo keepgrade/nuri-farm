@@ -834,3 +834,6 @@ body[data-page="vision"] .problem p, body[data-page="vision"] .why__item p, body
 .talent__nums b { display: block; font-size: 1.4rem; color: var(--pine); }
 .talent__nums span { font-size: .76rem; color: var(--muted); }
 .talent p { margin: 0; font-size: .92rem; color: #3B3F3C; line-height: 1.7; }
+.problem-grid { grid-template-columns: 1fr; }
+@media (min-width: 640px) { .problem-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .problem-grid { grid-template-columns: repeat(5, 1fr); } }
