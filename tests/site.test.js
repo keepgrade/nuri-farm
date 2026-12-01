@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const PAGES = ['index.html', 'about.html', 'programs.html', 'program.html', 'edutech.html', 'research.html', 'cases.html', 'case-gaon.html', 'contact.html'];
+const PAGES = ['index.html', 'about.html', 'vision.html', 'programs.html', 'program.html', 'edutech.html', 'research.html', 'cases.html', 'case-gaon.html', 'contact.html'];
 
 test('no html page contains 치료|완치|의학적으로 증명', () => {
   for (const p of PAGES) assert.ok(!/치료|완치|의학적으로 증명/.test(read(p)), p);
@@ -55,4 +55,15 @@ test('style.css defines all color tokens', () => {
     '--pine: #1F4D3A', '--sprout: #4F8A5B', '--forsythia: #F5C518',
     '--soil: #8B5E3C', '--cream: #FAF6EE', '--ink: #1E1E1C',
   ]) assert.ok(css.includes(t), `missing ${t}`);
+});
+
+test('vision page covers 6th-industry model, 4 strategies, roadmap; nav links it', () => {
+  const h = read('vision.html');
+  for (const s of ['6차 산업', '교육 콘텐츠', '교육생 양성', '앱 개발', '보고서 자동화', '연혁', '2027 로드맵', '1분기', '4분기']) assert.ok(h.includes(s), `vision missing ${s}`);
+  assert.ok(read('assets/js/main.js').includes("'vision.html'"), 'nav missing vision');
+});
+
+test('about page lists CTO 신태선 with main career', () => {
+  const h = read('about.html');
+  for (const s of ['CTO', '신태선', '드림에이스', 'HL클레무브', '가비아', '네이버파이낸셜']) assert.ok(h.includes(s), `about missing ${s}`);
 });
