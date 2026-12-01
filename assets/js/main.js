@@ -586,10 +586,38 @@
     });
   }
 
+  /* ---------- 페이지: 앱 시안 ---------- */
+  function renderApp() {
+    var picker = $('#mood-picker'), msg = $('#mood-msg');
+    var replies = { '맑음': '좋은 하루네! 오늘 푸름이도 햇빛을 듬뿍 받았어 ☀️', '조금 흐림': '괜찮아, 흙을 만지다 보면 조금씩 맑아질 거야 ⛅', '흐림': '오늘은 천천히 숲길을 걸어 볼까? ☁️', '비': '힘든 날이구나. 선생님께 이야기해도 괜찮아 🌧️', '천둥': '마음이 많이 복잡하구나. 잠깐 쉬어 가자. 선생님이 곁에 있어 ⛈️' };
+    if (picker) picker.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-mood]');
+      if (!b) return;
+      $$('button', picker).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      msg.textContent = replies[b.getAttribute('data-mood')];
+    });
+    var gen = $('#report-gen'), out = $('#report-out');
+    if (gen) gen.addEventListener('click', function () {
+      gen.disabled = true;
+      out.innerHTML = '<div class="gen"><i></i> 8회차 기록 412건을 정리하는 중…</div>';
+      setTimeout(function () {
+        out.innerHTML = '<h5>🧾 2학년 3반 학급 리포트 (1–8회차)</h5>' +
+          '<p><b>참여:</b> 평균 출석 96%, 관찰 일지 27/30명 제출.</p>' +
+          '<p><b>성장:</b> 학급 나무 30그루 중 28그루 새잎 확인, 평균 키 +3.8cm.</p>' +
+          '<p><b>마음 날씨:</b> ‘맑음’ 비율이 첫 회 31%에서 8회차 58%로 늘었습니다.</p>' +
+          '<p><b>눈에 띄는 활동:</b> 6회차 가지 다듬기에서 모둠별 역할 분담이 잘 이루어짐.</p>' +
+          '<p><b>보완 필요:</b> 관찰 일지 미제출 3명 — 다음 회차 시작 전 5분 작성 시간 권장.</p>' +
+          '<span class="tag-ai">🤖 AI 초안 · 선생님 검토 후 PDF로 내려받기</span>';
+        gen.disabled = false;
+        gen.textContent = '🔄 다시 만들기';
+      }, reduceMotion ? 0 : 1400);
+    });
+  }
+
   /* ---------- 시작 ---------- */
   renderChrome();
   bindSiteValues();
-  var PAGES = { edutech: renderEdutech, home: renderHome, programs: renderPrograms, program: renderProgram, research: renderResearch, contact: renderContact };
+  var PAGES = { app: renderApp, edutech: renderEdutech, home: renderHome, programs: renderPrograms, program: renderProgram, research: renderResearch, contact: renderContact };
   if (PAGES[page]) PAGES[page]();
   initTabs(document);
   initCards(document);

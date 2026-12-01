@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const PAGES = ['index.html', 'about.html', 'vision.html', 'programs.html', 'program.html', 'edutech.html', 'research.html', 'cases.html', 'case-gaon.html', 'contact.html'];
+const PAGES = ['index.html', 'about.html', 'vision.html', 'app.html', 'programs.html', 'program.html', 'edutech.html', 'research.html', 'cases.html', 'case-gaon.html', 'contact.html'];
 
 test('no html page contains 치료|완치|의학적으로 증명', () => {
   for (const p of PAGES) assert.ok(!/치료|완치|의학적으로 증명/.test(read(p)), p);
@@ -66,4 +66,13 @@ test('vision page covers 6th-industry model, 4 strategies, roadmap; nav links it
 test('about page lists CTO 신태선 with main career', () => {
   const h = read('about.html');
   for (const s of ['CTO', '신태선', '드림에이스', 'HL클레무브', '가비아', '네이버파이낸셜']) assert.ok(h.includes(s), `about missing ${s}`);
+});
+
+test('app mockup page has 4 persona tabs, is labeled 시안, and is linked from vision and edutech', () => {
+  const h = read('app.html');
+  for (const t of ['student', 'teacher', 'parent', 'farm']) assert.ok(h.includes(`data-tab="${t}"`), `missing tab ${t}`);
+  assert.ok(h.includes('시안'), 'not labeled 시안');
+  assert.ok(h.includes('id="mood-picker"') && h.includes('id="report-gen"'), 'missing interactive demos');
+  assert.ok(read('vision.html').includes('app.html'), 'vision does not link app');
+  assert.ok(read('edutech.html').includes('app.html'), 'edutech does not link app');
 });

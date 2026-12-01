@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF6EE">
+  <title>누리팜 앱 시안 | 누리팜에듀텍</title>
+  <meta name="description" content="학생·선생님·학부모·농장 운영자를 잇는 누리팜 앱 화면 시안. AI 관찰 일지, 마음 날씨, 학급 리포트 자동 생성, 예약과 흙 센서 대시보드.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202b">
+  <link rel="stylesheet" href="assets/css/app.css?v=20261202b">
+</head>
+<body data-page="app">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero page-hero--tech">
+      <div class="container">
+        <span class="section__eyebrow">NURIFARM APP · 시안</span>
+        <h1>누리팜 앱 미리보기</h1>
+        <p>학생은 기록하고, 선생님은 보고서를 받고, 학부모는 성장을 보고, 농장은 운영을 관리합니다. 하나의 앱으로 연결되는 누리팜의 모습을 화면 시안으로 먼저 보여 드려요.</p>
+        <div class="temp-note" style="margin-top:20px">🧪 디자인 시안입니다. 실제 앱은 2027년 3분기 MVP 출시를 목표로 개발 예정이며, 화면 속 이름과 숫자는 예시입니다.</div>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom:72px">
+      <div class="tabs" data-tabs="app">
+        <div class="tabs__list" role="tablist" aria-label="사용자별 화면">
+          <button class="tabs__tab" role="tab" data-tab="student">🧒 학생</button>
+          <button class="tabs__tab" role="tab" data-tab="teacher">👩‍🏫 선생님</button>
+          <button class="tabs__tab" role="tab" data-tab="parent">👨‍👩‍👧 학부모</button>
+          <button class="tabs__tab" role="tab" data-tab="farm">🧑‍🌾 농장 운영자</button>
+        </div>
+
+        <!-- 학생 -->
+        <section class="tabs__panel" role="tabpanel" data-panel="student">
+          <p class="mock-lead">흙에서 한 활동을 사진과 마음으로 기록해요. 기록은 학생 본인의 포트폴리오가 됩니다.</p>
+          <div class="mocks">
+            <figure class="mock">
+              <div class="phone"><div class="phone__screen">
+                <div class="app-bar"><span>9:41</span><span>●●● 📶 🔋</span></div>
+                <div class="app-head"><div><small>2학년 3반 · 나무 한 그루 입양하기</small><h4>안녕, 서윤! 🌱</h4></div><span class="avatar">서</span></div>
+                <div class="app-body">
+                  <div class="tree-card">
+                    <img src="assets/img/adopt-tree-5.jpg" alt="">
+                    <div><small>내 나무</small><b>푸름이 · 5주차</b><span class="chip-sm">🌿 새잎 +4장</span></div>
+                  </div>
+                  <div class="app-card">
+                    <h5>오늘 할 일</h5>
+                    <label class="todo"><input type="checkbox" checked> 물 주기 (흙 수분 32%)</label>
+                    <label class="todo"><input type="checkbox"> 잎 사진 찍기</label>
+                    <label class="todo"><input type="checkbox"> 관찰 일지 한 줄 쓰기</label>
+                  </div>
+                  <div class="app-card">
+                    <h5>오늘 내 마음 날씨는?</h5>
+                    <div class="mood-picker" id="mood-picker" role="group" aria-label="마음 날씨 고르기">
+                      <button type="button" data-mood="맑음">☀️</button><button type="button" data-mood="조금 흐림">⛅</button><button type="button" data-mood="흐림">☁️</button><button type="button" data-mood="비">🌧️</button><button type="button" data-mood="천둥">⛈️</button>
+                    </div>
+                    <p class="mood-msg" id="mood-msg" aria-live="polite">눌러서 골라 보세요</p>
+                  </div>
+                </div>
+                <nav class="app-tabbar"><span class="on">🏠<i>홈</i></span><span>📸<i>기록</i></span><span>🌳<i>내 나무</i></span><span>🙋<i>나</i></span></nav>
+              </div></div>
+              <figcaption><b>학생 홈</b> 내 나무, 오늘 할 일, 마음 날씨를 한 화면에</figcaption>
+            </figure>
+
+            <figure class="mock">
+              <div class="phone"><div class="phone__screen">
+                <div class="app-bar"><span>9:41</span><span>●●● 📶 🔋</span></div>
+                <div class="app-head app-head--back"><span>‹</span><h4>AI 관찰 일지</h4><span></span></div>
+                <div class="app-body">
+                  <div class="snap"><img src="assets/img/adopt-tree-3.jpg" alt=""><span class="scan" aria-hidden="true"></span></div>
+                  <div class="app-card ai">
+                    <h5>🤖 AI가 본 푸름이</h5>
+                    <div class="kv"><span>잎 개수</span><b>3 → 7장</b></div>
+                    <div class="kv"><span>잎 색</span><b>건강한 초록 🟢</b></div>
+                    <div class="kv"><span>키</span><b>+4.2cm</b></div>
+                    <p class="hint">“지난주보다 새잎이 많이 났어요. 햇빛이 충분했나 봐요!”</p>
+                  </div>
+                  <div class="app-card">
+                    <h5>✍️ 내가 본 것</h5>
+                    <p class="handnote">잎 뒷면에 작은 점이 있었다. 벌레일까? 다음 주에 돋보기로 다시 보기.</p>
+                    <small class="muted">AI가 놓친 것을 직접 적어 보세요</small>
+                  </div>
+                </div>
+                <nav class="app-tabbar"><span>🏠<i>홈</i></span><span class="on">📸<i>기록</i></span><span>🌳<i>내 나무</i></span><span>🙋<i>나</i></span></nav>
+              </div></div>
+              <figcaption><b>AI 관찰 일지</b> 사진을 찍으면 AI가 변화를 정리하고, 학생은 손으로 덧붙여요</figcaption>
+            </figure>
+
+            <figure class="mock">
+              <div class="phone"><div class="phone__screen">
+                <div class="app-bar"><span>9:41</span><span>●●● 📶 🔋</span></div>
+                <div class="app-head app-head--back"><span>‹</span><h4>푸름이 성장 기록</h4><span></span></div>
+                <div class="app-body">
+                  <div class="app-card">
+                    <h5>키 변화 (cm)</h5>
+                    <div class="bars"><i style="--h:22%"><b>1주</b></i><i style="--h:30%"><b>2주</b></i><i style="--h:41%"><b>3주</b></i><i style="--h:55%"><b>4주</b></i><i style="--h:74%"><b>5주</b></i></div>
+                  </div>
+                  <div class="timeline-mini">
+                    <div><img src="assets/img/adopt-tree-2.jpg" alt=""><span><b>1주차</b> 묘목 심기</span></div>
+                    <div><img src="assets/img/adopt-tree-4.jpg" alt=""><span><b>3주차</b> 흙 덮어 주기</span></div>
+                    <div><img src="assets/img/adopt-tree-5.jpg" alt=""><span><b>5주차</b> 새잎 4장!</span></div>
+                  </div>
+                  <button class="app-btn" type="button">📄 포트폴리오로 내보내기</button>
+                </div>
+                <nav class="app-tabbar"><span>🏠<i>홈</i></span><span>📸<i>기록</i></span><span class="on">🌳<i>내 나무</i></span><span>🙋<i>나</i></span></nav>
+              </div></div>
+              <figcaption><b>성장 타임라인</b> 한 학기 기록이 그대로 포트폴리오가 돼요</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 선생님 -->
+        <section class="tabs__panel" role="tabpanel" data-panel="teacher" hidden>
+          <p class="mock-lead">수업은 아이들에게 집중하고, 기록과 보고서는 자동으로. 생기부 근거 자료까지 한 번에 받아요.</p>
+          <figure class="mock mock--wide">
+            <div class="laptop"><div class="laptop__screen">
+              <div class="dash-web">
+                <aside class="dash-web__side"><b>🌱 누리팜 교사용</b><span class="on">📊 학급 현황</span><span>🧾 리포트</span><span>📝 생기부 자료</span><span>📅 일정</span></aside>
+                <div class="dash-web__main">
+                  <div class="dash-web__head"><div><small>가온고 2학년 3반 · 나무 한 그루 입양하기</small><h4>8회차 / 12회 진행 중</h4></div><button class="app-btn app-btn--sm" type="button" id="report-gen">🤖 학급 리포트 만들기</button></div>
+                  <div class="dash-web__stats">
+                    <div><small>평균 출석</small><b>96%</b></div><div><small>관찰 일지 제출</small><b>27 / 30</b></div><div><small>마음 날씨 ‘맑음’</small><b>31% → 58%</b></div><div><small>사진 기록</small><b>412장</b></div>
+                  </div>
+                  <div class="dash-web__grid">
+                    <div class="app-card"><h5>회차별 참여</h5><div class="bars bars--wide"><i style="--h:80%"><b>1</b></i><i style="--h:92%"><b>2</b></i><i style="--h:88%"><b>3</b></i><i style="--h:95%"><b>4</b></i><i style="--h:97%"><b>5</b></i><i style="--h:93%"><b>6</b></i><i style="--h:100%"><b>7</b></i><i style="--h:96%"><b>8</b></i></div></div>
+                    <div class="report" id="report-out" aria-live="polite">
+                      <div class="report__empty">버튼을 누르면 AI가 지금까지의 기록으로<br>학급 리포트 초안을 만들어요</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div><div class="laptop__base"></div></div>
+            <figcaption><b>교사용 웹 대시보드</b> 버튼 한 번으로 학급 리포트 초안 생성 — 직접 눌러 보세요</figcaption>
+          </figure>
+          <div class="mocks">
+            <figure class="mock">
+              <div class="phone"><div class="phone__screen">
+                <div class="app-bar"><span>9:41</span><span>●●● 📶 🔋</span></div>
+                <div class="app-head app-head--back"><span>‹</span><h4>생기부 근거 자료</h4><span></span></div>
+                <div class="app-body">
+                  <div class="app-card">
+                    <div class="stu"><span class="avatar">서</span><div><b>김서윤</b><small>일지 12 · 사진 18 · 발표 1</small></div><span class="chip-sm">완료</span></div>
+                    <div class="stu"><span class="avatar">민</span><div><b>이민준</b><small>일지 11 · 사진 15 · 발표 1</small></div><span class="chip-sm">완료</span></div>
+                    <div class="stu"><span class="avatar">하</span><div><b>박하은</b><small>일지 9 · 사진 12 · 발표 0</small></div><span class="chip-sm chip-sm--warn">보완</span></div>
+                  </div>
+                  <div class="app-card ai">
+                    <h5>✍️ 기재 참고 문구 (김서윤)</h5>
+                    <p class="hint">한 학기 동안 묘목을 입양해 12회에 걸쳐 관찰·기록함. 새잎 수 변화를 그래프로 정리해 생장 조건을 설명하는 발표를 함.</p>
+                    <small class="muted">참고용 · 최종 문구는 선생님이 작성</small>
+                  </div>
+                </div>
+                <nav class="app-tabbar"><span>📊<i>현황</i></span><span>🧾<i>리포트</i></span><span class="on">📝<i>생기부</i></span><span>📅<i>일정</i></span></nav>
+              </div></div>
+              <figcaption><b>생기부 근거 자료</b> 학생별 활동·산출물이 자동으로 묶여요</figcaption>
+            </figure>
+            <figure class="mock">
+              <div class="phone"><div class="phone__screen">
+                <div class="app-bar"><span>9:41</span><span>●●● 📶 🔋</span></div>
+                <div class="app-head"><div><small>오늘 · 5교시</small><h4>출석 체크</h4></div><span class="chip-sm">28/30</span></div>
+                <div class="app-body">
+                  <div class="qr" aria-hidden="true"><span></span></div>
+                  <p class="center muted">학생들이 도착하면 QR을 찍어 출석해요</p>
+                  <div class="app-card">
+                    <h5>미출석 2명</h5>
+                    <div class="stu"><span class="avatar">지</span><div><b>정지호</b><small>보건실 (담임 확인)</small></div></div>
+                    <div class="stu"><span class="avatar">유</span><div><b>최유나</b><small>미확인</small></div><span class="chip-sm chip-sm--warn">연락</span></div>
+                  </div>
+                </div>
+                <nav class="app-tabbar"><span class="on">📊<i>현황</i></span><span>🧾<i>리포트</i></span><span>📝<i>생기부</i></span><span>📅<i>일정</i></span></nav>
+              </div></div>
+              <figcaption><b>QR 출석</b> 현장 도착과 동시에 출결 기록</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 학부모 -->
+        <section class="tabs__panel" role="tabpanel" data-panel="parent" hidden>
+          <p class="mock-lead">아이가 농장에서 무엇을 했는지 사진과 함께 받아 보고, 가족 체험도 바로 예약해요.</p>
+          <div class="mocks">
+            <figure class="mock">
+              <div class="phone"><div class="phone__screen">
+                <div class="app-bar"><span>9:41</span><span>●●● 📶 🔋</span></div>
+                <div class="app-head"><div><small>서윤이 보호자님</small><h4>오늘의 소식</h4></div><span class="avatar">🔔</span></div>
+                <div class="app-body">
+                  <div class="feed">
+                    <img src="assets/img/adopt-tree-1.jpg" alt="">
+                    <div><b>🌳 서윤이가 나무에 물을 줬어요</b><p>오늘 푸름이 새잎이 4장 났어요. 서윤이가 직접 사진을 찍고 일지를 썼어요.</p><small>오늘 14:20</small></div>
+                  </div>
+                  <div class="feed">
+                    <img src="assets/img/forest-pause-1.jpg" alt="">
+                    <div><b>🌤️ 이번 주 마음 날씨: 맑음</b><p>숲 걷기 후 서윤이가 ‘맑음’을 골랐어요.</p><small>어제 16:05</small></div>
+                  </div>
+                </div>
+                <nav class="app-tabbar"><span class="on">🔔<i>소식</i></span><span>📅<i>예약</i></span><span>🖼️<i>앨범</i></span><span>🙋<i>나</i></span></nav>
+              </div></div>
+              <figcaption><b>성장 소식 알림</b> 활동 사진과 한 줄 소식을 받아요</figcaption>
+            </figure>
+            <figure class="mock">
+              <div class="phone"><div class="phone__screen">
+                <div class="app-bar"><span>9:41</span><span>●●● 📶 🔋</span></div>
+                <div class="app-head app-head--back"><span>‹</span><h4>가족 주말 농부 예약</h4><span></span></div>
+                <div class="app-body">
+                  <div class="cal">
+                    <b>2027년 5월</b>
+                    <div class="cal__grid"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i><span></span><span></span><span></span><span></span><span></span><span></span><span class="ok">1</span><span class="ok">2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span class="ok on">8</span><span class="ok">9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span class="full">15</span><span class="ok">16</span></div>
+                  </div>
+                  <div class="app-card">
+                    <h5>5월 8일 (토)</h5>
+                    <label class="slot"><input type="radio" name="slot" checked> 10:00 – 13:00 <em>잔여 3가족</em></label>
+                    <label class="slot"><input type="radio" name="slot"> 14:00 – 17:00 <em>잔여 1가족</em></label>
+                  </div>
+                  <button class="app-btn" type="button">예약하기 · 가족 3명</button>
+                </div>
+                <nav class="app-tabbar"><span>🔔<i>소식</i></span><span class="on">📅<i>예약</i></span><span>🖼️<i>앨범</i></span><span>🙋<i>나</i></span></nav>
+              </div></div>
+              <figcaption><b>체험 예약</b> 날짜와 시간을 고르면 바로 예약</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 농장 운영자 -->
+        <section class="tabs__panel" role="tabpanel" data-panel="farm" hidden>
+          <p class="mock-lead">비닐하우스 센서, 오늘의 수업, 예약을 한 화면에서 관리해요.</p>
+          <div class="mocks">
+            <figure class="mock">
+              <div class="phone"><div class="phone__screen">
+                <div class="app-bar"><span>9:41</span><span>●●● 📶 🔋</span></div>
+                <div class="app-head"><div><small>누리팜 운영</small><h4>스마트팜 현황</h4></div><span class="live">● LIVE</span></div>
+                <div class="app-body">
+                  <div class="sensor"><span>🌿 비닐하우스 A</span><b>수분 38%</b><em class="ok">정상</em></div>
+                  <div class="sensor"><span>🌿 비닐하우스 B</span><b>수분 22%</b><em class="warn">물 필요</em></div>
+                  <div class="sensor"><span>🌡️ 하우스 온도</span><b>24.5℃</b><em class="ok">정상</em></div>
+                  <div class="sensor"><span>🌲 나무 입양 구역</span><b>수분 41%</b><em class="ok">정상</em></div>
+                  <button class="app-btn" type="button">💧 하우스 B 자동 관수 켜기</button>
+                </div>
+                <nav class="app-tabbar"><span class="on">📡<i>센서</i></span><span>📅<i>수업</i></span><span>🧾<i>예약</i></span><span>⚙️<i>설정</i></span></nav>
+              </div></div>
+              <figcaption><b>센서 대시보드</b> 하우스별 흙 상태와 경고</figcaption>
+            </figure>
+            <figure class="mock">
+              <div class="phone"><div class="phone__screen">
+                <div class="app-bar"><span>9:41</span><span>●●● 📶 🔋</span></div>
+                <div class="app-head"><div><small>5월 8일 (토)</small><h4>오늘의 일정</h4></div><span class="chip-sm">4건</span></div>
+                <div class="app-body">
+                  <div class="sched"><b>09:30</b><div><span>🏫 가온고 2-3 · 나무 입양 8회차</span><small>30명 · 누리 교실 → 밭</small></div></div>
+                  <div class="sched"><b>10:00</b><div><span>👨‍👩‍👧 가족 주말 농부</span><small>5가족 15명 · 비닐하우스 A</small></div></div>
+                  <div class="sched"><b>13:30</b><div><span>🏫 ○○초 4-1 · 화분 DIY</span><small>26명 · 누리 교실</small></div></div>
+                  <div class="sched"><b>14:00</b><div><span>👨‍👩‍👧 가족 주말 농부</span><small>2가족 6명 · 비닐하우스 A</small></div></div>
+                  <div class="app-card"><h5>📦 준비물 체크</h5><p class="muted" style="margin:0">화분 26개 · 배양토 40L · 묘목 이름표 30장</p></div>
+                </div>
+                <nav class="app-tabbar"><span>📡<i>센서</i></span><span class="on">📅<i>수업</i></span><span>🧾<i>예약</i></span><span>⚙️<i>설정</i></span></nav>
+              </div></div>
+              <figcaption><b>오늘의 수업·예약</b> 공간별 일정과 준비물 자동 계산</figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section section--pine">
+      <div class="container" style="text-align:center">
+        <h2>이 앱, 우리 학교에서 먼저 써 보고 싶다면</h2>
+        <p class="section__lead" style="margin:0 auto 28px">2027년 시범 운영에 함께할 학교와 선생님을 찾고 있어요.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn--accent" href="contact.html#tab-org">🏫 시범 운영 문의</a>
+          <a class="btn btn--ghost" href="vision.html">비전·전략 보기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js?v=20261202b"></script>
+  <script src="assets/js/lib.js?v=20261202b"></script>
+  <script src="assets/js/main.js?v=20261202b"></script>
+</body>
+</html>
