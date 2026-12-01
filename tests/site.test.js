@@ -152,3 +152,13 @@ test('vision page has urgency (why now + D-day) and expanded product lineup in r
   const rev = h.slice(h.indexOf('id="revenue"'), h.indexOf('id="expansion"'));
   for (const k of ['방학 캠프', '내 나무 멤버십', '기업·기관', '1인 주말', '파트너 농장', '3만 원']) assert.ok(rev.includes(k), 'revenue missing ' + k);
 });
+
+test('vision page readability: summary, sticky section nav with valid anchors, collapsible detail tables', () => {
+  const h = read('vision.html');
+  assert.ok(h.includes('id="summary"'), 'missing summary');
+  const nav = h.slice(h.indexOf('class="vnav"'), h.indexOf('</nav>', h.indexOf('class="vnav"')));
+  const anchors = [...nav.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(anchors.length >= 8, 'vnav too short: ' + anchors.length);
+  for (const a of anchors) assert.ok(h.includes('id="' + a + '"'), 'vnav anchor missing target #' + a);
+  assert.ok((h.match(/<details class="more"/g) || []).length >= 2, 'detail tables not collapsible');
+});

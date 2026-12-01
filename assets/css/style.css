@@ -789,3 +789,34 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 .price-note { margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
 .rev-table tr.rev-sub2 td { background: var(--sprout-10); font-weight: 800; }
 .problem__src a { display: inline-block; padding: 8px 2px; }
+
+/* ---------- 비전·전략 가독성 ---------- */
+.vnav { position: sticky; top: var(--header-h); z-index: 30; background: rgba(250, 246, 238, .92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.vnav__inner { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-top: 8px; padding-bottom: 8px; }
+.vnav__inner::-webkit-scrollbar { display: none; }
+.vnav a { flex: 0 0 auto; padding: 8px 14px; border-radius: 999px; font-size: .88rem; font-weight: 700; color: var(--muted); transition: background .2s, color .2s; }
+.vnav a:hover { color: var(--ink); background: rgba(31, 77, 58, .06); }
+.vnav a.is-active { background: var(--pine); color: var(--cream); }
+body[data-page="vision"] [id] { scroll-margin-top: calc(var(--header-h) + 64px); }
+.summary-sec { padding: 48px 0 24px; }
+.summary { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 900px) { .summary { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1200px) { .summary { grid-template-columns: repeat(6, 1fr); } }
+.summary__item { display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow-sm); border-top: 4px solid var(--sprout); transition: transform .2s var(--ease), box-shadow .2s; }
+.summary__item:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.summary__item span { font-size: .76rem; font-weight: 800; color: var(--sprout); letter-spacing: .02em; }
+.summary__item b { font-size: 1.05rem; line-height: 1.35; color: var(--ink); }
+.summary__item small { font-size: .8rem; color: var(--muted); line-height: 1.45; }
+.summary__item--hot { border-top-color: var(--forsythia); background: var(--forsythia-20); }
+.summary__item--hot b { font-size: 1.8rem; color: var(--pine); }
+details.more { margin-top: 8px; }
+details.more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; margin-bottom: 12px; border-radius: 999px; background: var(--white); box-shadow: var(--shadow-sm); font-weight: 700; font-size: .92rem; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::after { content: "▾"; color: var(--sprout); transition: transform .2s; }
+details.more[open] > summary::after { transform: rotate(180deg); }
+body[data-page="vision"] .section { padding: 64px 0; }
+@media (min-width: 768px) { body[data-page="vision"] .section { padding: 88px 0; } }
+body[data-page="vision"] .section__head { margin-bottom: 28px; max-width: 760px; }
+body[data-page="vision"] .section__lead { line-height: 1.75; }
+body[data-page="vision"] .section__title { font-size: clamp(1.45rem, 3vw, 2.1rem); }
+body[data-page="vision"] .problem p, body[data-page="vision"] .why__item p, body[data-page="vision"] .expand__step p { line-height: 1.7; }

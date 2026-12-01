@@ -614,6 +614,25 @@
     });
   }
 
+  /* ---------- 목차 바: 지금 읽는 섹션 표시 ---------- */
+  function initSectionNav() {
+    var nav = $('.vnav');
+    if (!nav || !('IntersectionObserver' in window)) return;
+    var links = $$('a[href^="#"]', nav);
+    var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var setActive = function (id) {
+      links.forEach(function (a) {
+        var on = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('is-active', on);
+        if (on) a.scrollIntoView({ block: 'nearest', inline: 'center' });
+      });
+    };
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    targets.forEach(function (t) { if (t) io.observe(t); });
+  }
+
   /* ---------- D-day (data-dday="YYYY-MM-DD") ---------- */
   function renderDday() {
     $$('[data-dday]').forEach(function (el) {
@@ -629,6 +648,7 @@
   renderChrome();
   bindSiteValues();
   renderDday();
+  initSectionNav();
   var PAGES = { app: renderApp, edutech: renderEdutech, home: renderHome, programs: renderPrograms, program: renderProgram, research: renderResearch, contact: renderContact };
   if (PAGES[page]) PAGES[page]();
   initTabs(document);
