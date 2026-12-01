@@ -467,6 +467,20 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 .done .ico { width: 80px; height: 80px; margin: 0 auto 20px; border-radius: 50%; display: grid; place-items: center; font-size: 2.2rem; background: var(--sprout-10); animation: pop .6s var(--ease); }
 .done small { display: block; margin-top: 8px; color: var(--muted); }
 
+/* ---------- 생기부 연계 ---------- */
+.record-grid { display: grid; gap: 16px; grid-template-columns: 1fr; margin-bottom: 20px; }
+@media (min-width: 640px) { .record-grid { grid-template-columns: 1fr 1fr; } }
+.record-box { padding: 20px; border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow-sm); }
+.record-box h4 { margin-bottom: 14px; }
+.record-box .list-check { margin: 0; }
+.record-sample { padding: 22px; border-radius: var(--radius); background: var(--forsythia-20); border: 1px dashed #E3C04A; }
+.record-sample__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 800; margin-bottom: 10px; }
+.record-sample p { margin: 0 0 10px; font-size: 1.02rem; line-height: 1.75; }
+.record-sample small { color: #6B5100; }
+.record-areas { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .record-areas { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .record-areas { grid-template-columns: repeat(4, 1fr); } }
+
 /* ---------- 에듀테크 ---------- */
 .tech { padding: 28px 24px; border-radius: var(--radius-lg); background: var(--cream); border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .3s var(--ease), box-shadow .3s, background .3s; }
 .tech:hover { transform: translateY(-4px); box-shadow: var(--shadow); background: var(--white); }

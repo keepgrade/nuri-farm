@@ -58,3 +58,17 @@ test('ai-garden program is a 4-session school course for middle/high', () => {
   assert.strictEqual(p.format, 'short4');
   assert.strictEqual(p.school, true);
 });
+
+test('every school program has a record (생기부 연계) with areas, subjects, sample, outputs', () => {
+  for (const p of D.PROGRAMS.filter((x) => x.school)) {
+    const r = p.record;
+    assert.ok(r, `${p.id} missing record`);
+    assert.ok(r.areas.length >= 1 && r.subjects.length >= 1 && r.outputs.length >= 1, p.id);
+    assert.ok(r.sample.length > 40, `${p.id} sample too short`);
+  }
+});
+
+test('record copy never promises guaranteed entry or admissions', () => {
+  const s = JSON.stringify(D.PROGRAMS.map((p) => p.record || {}));
+  assert.ok(!/보장|무조건|입시에 유리|합격/.test(s), s.match(/.{15}(보장|무조건|입시에 유리|합격).{15}/)?.[0]);
+});

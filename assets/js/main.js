@@ -290,6 +290,21 @@
       '<p>' + esc(r.summary) + '</p>' +
       '<a class="evidence__link" href="' + r.url + '" target="_blank" rel="noopener">원문 보기 ↗</a></article>';
   }
+  function recordPanel(p) {
+    var r = p.record;
+    if (!r) return '';
+    var li = function (arr) { return arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); };
+    return '<section class="tabs__panel" role="tabpanel" data-panel="record" hidden>' +
+      '<div class="disclaimer">📝 학교 교육계획에 따라 운영하면 담당 선생님이 학교생활기록부에 기재하실 수 있도록 근거 자료를 제공합니다. 기재 여부와 문구는 선생님이 결정합니다.</div>' +
+      '<div class="record-grid">' +
+      '<div class="record-box"><h4>🏫 연계 영역</h4><ul class="list-check">' + li(r.areas) + '</ul></div>' +
+      '<div class="record-box"><h4>📚 교과 세특 연계</h4><ul class="list-check">' + li(r.subjects) + '</ul></div>' +
+      '</div>' +
+      '<div class="record-sample"><div class="record-sample__head"><span>✍️ 기재 예시 문구</span><button class="btn btn--ghost btn--sm" type="button" data-copy>복사</button></div><p data-sample>' + esc(r.sample) + '</p><small>참고용 예시입니다. 실제 기재는 학생 개인의 활동 관찰을 바탕으로 선생님이 작성합니다.</small></div>' +
+      '<h4 style="margin-top:28px">📦 가온팜이 제공하는 근거 자료</h4><ul class="list-check">' + li(r.outputs) + '</ul>' +
+      '<a class="btn btn--primary" href="contact.html?program=' + p.id + '#tab-org">🏫 학교 연계 운영 문의</a>' +
+      '</section>';
+  }
   function techCard(t, i) {
     var progs = t.programs.map(function (id) { var p = L.getProgramById(D.PROGRAMS, id); return p ? '<a class="badge" href="program.html?id=' + id + '">' + p.emoji + ' ' + esc(p.title) + '</a>' : ''; }).join(' ');
     return '<article class="tech reveal" data-delay="' + ((i || 0) % 4) + '"><div class="tech__ico" aria-hidden="true">' + t.icon + '</div>' +
@@ -386,6 +401,7 @@
       '<button class="tabs__tab" role="tab" data-tab="intro">프로그램 소개</button>' +
       '<button class="tabs__tab" role="tab" data-tab="curriculum">회차별 커리큘럼</button>' +
       '<button class="tabs__tab" role="tab" data-tab="safety">준비물·안전</button>' +
+      (p.record ? '<button class="tabs__tab" role="tab" data-tab="record">📝 생기부 연계</button>' : '') +
       '<button class="tabs__tab" role="tab" data-tab="evidence">연구 근거</button>' +
       '<button class="tabs__tab" role="tab" data-tab="reviews">후기</button></div>' +
       '<section class="tabs__panel" role="tabpanel" data-panel="intro"><p style="font-size:1.05rem">' + esc(p.intro) + '</p>' +
@@ -401,6 +417,7 @@
       '<section class="tabs__panel" role="tabpanel" data-panel="safety" hidden><h3>준비물</h3><ul class="list-check">' +
       (function () { var m = []; p.sessions.forEach(function (s) { s.materials.forEach(function (x) { if (m.indexOf(x) === -1) m.push(x); }); }); return (m.length ? m : ['별도 준비물 없음 (모든 재료 제공)']).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); })() +
       '</ul><h3>안전 수칙</h3><ul class="list-check">' + p.safety.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>' +
+      recordPanel(p) +
       '<section class="tabs__panel" role="tabpanel" data-panel="evidence" hidden><div class="disclaimer">🌿 연구에서 효과가 확인된 활동을 바탕으로 설계했습니다. 개인에 따라 효과는 다를 수 있습니다.</div><div class="grid" style="grid-template-columns:1fr">' + research.map(researchCard).join('') + '</div><p style="margin-top:20px"><a class="btn btn--ghost btn--sm" href="research.html">연구 근거 전체 보기 →</a></p></section>' +
       '<section class="tabs__panel" role="tabpanel" data-panel="reviews" hidden><div class="grid" style="grid-template-columns:1fr">' + p.reviews.map(function (r) {
         return '<blockquote class="review"><p>“' + esc(r.text) + '”</p><cite>— ' + esc(r.who) + (r.temp ? TEMP : '') + '</cite></blockquote>';
@@ -417,6 +434,12 @@
       '<a class="btn btn--kakao btn--sm" href="' + SITE.kakao + '" target="_blank" rel="noopener" aria-label="카카오톡 문의">💬</a>' +
       '<a class="btn btn--primary btn--sm" href="contact.html?program=' + p.id + '#tab-' + (p.school ? 'org' : 'personal') + '">문의하기</a></div></div>' +
       '</aside></div></div>';
+    var copyBtn = $('[data-copy]', main);
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      var text = $('[data-sample]', main).textContent;
+      var done = function () { copyBtn.textContent = '복사됨 ✓'; setTimeout(function () { copyBtn.textContent = '복사'; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+    });
     $$('.gallery button', main).forEach(function (b) { b.addEventListener('click', function () { openLightbox(p.images, Number(b.getAttribute('data-i')), p.title); }); });
     var related = L.filterPrograms(D.PROGRAMS, {}).filter(function (x) { return x.id !== p.id && x.ages.some(function (a) { return p.ages.indexOf(a) !== -1; }); });
     if (!related.length) related = D.PROGRAMS.filter(function (x) { return x.id !== p.id; });
