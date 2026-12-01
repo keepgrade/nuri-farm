@@ -852,3 +852,14 @@ body[data-page="vision"] .problem p, body[data-page="vision"] .why__item p, body
 .problem-row__body p { margin: 0 0 8px; color: #3B3F3C; line-height: 1.75; font-size: .96rem; }
 .problem-row__body .problem__src { display: block; }
 @media (max-width: 899px) { .problem-row__head { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; } .problem-row__head h3 { flex-direction: row; align-items: baseline; gap: 8px; } }
+
+/* 왜 지금 — 밝은 배경 */
+.why-light { background: linear-gradient(180deg, var(--forsythia-20), var(--cream)); }
+.why-light .section__eyebrow { color: #A0760A; }
+.why-light .why__item { background: var(--white); border: 1px solid #F0E2B0; box-shadow: var(--shadow-sm); }
+.why-light .why__item span { color: #A0760A; }
+.why-light .why__item h3 { color: var(--ink); }
+.why-light .why__item p { color: #3B3F3C; }
+.why-light .dday { background: var(--pine); color: var(--cream); }
+.why-light .sprint { background: var(--pine); color: var(--cream); }
+.why-light .sprint b { color: var(--forsythia); }
