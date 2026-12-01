@@ -665,3 +665,5 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 .ftag--start { background: #E6EEFB; color: #2C5AA0; }
 .ftag--invest { background: var(--forsythia-20); color: #7A5D00; }
 .ftag--cert { background: var(--soil-10); color: var(--soil); }
+.fund-table tr.fund-hl { background: #FFFBEA; }
+.fund-table tr.fund-hl td:nth-child(3) b { color: var(--pine); }
