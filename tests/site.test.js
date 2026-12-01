@@ -168,7 +168,7 @@ test('vision page readability: summary, sticky section nav with valid anchors, c
 test('MOU section lists 단국대 and 한경국립대 with 교사양성과정 linkage and 치유농업사 2급 hiring', () => {
   const h = read('vision.html');
   const m = h.slice(h.indexOf('id="mou"'), h.indexOf('<!-- 연혁 -->'));
-  for (const k of ['단국대학교', '한경국립대학교', '교사양성과정', '치유농업사 2급', '시니어', '강의할 곳']) assert.ok(m.includes(k), 'MOU missing ' + k);
+  for (const k of ['단국대학교', '한경국립대학교', '치유농업사 양성', '치유농업사 2급', '시니어', '강의할 곳', '자격 취득']) assert.ok(m.includes(k), 'MOU missing ' + k);
 });
 
 test('each problem row has a claim, so-what, and answer link to a valid section', () => {

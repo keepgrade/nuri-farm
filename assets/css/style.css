@@ -903,3 +903,7 @@ details.evidence-more p { margin: 6px 0 !important; font-size: .9rem; color: #3B
 .summary__item--problem { border-top-color: #D9826B; }
 .summary__item--problem span { color: #C2492F; }
 @media (min-width: 1200px) { .summary__item--problem { grid-column: span 2; } .summary { grid-template-columns: repeat(7, 1fr); } }
+.pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 16px; }
+.pipeline span { padding: 8px 12px; border-radius: 10px; background: var(--pine); color: var(--cream); font-weight: 700; font-size: .86rem; }
+.pipeline span small { display: block; font-weight: 500; font-size: .72rem; opacity: .8; }
+.pipeline i { font-style: normal; color: var(--sprout); font-weight: 800; }
