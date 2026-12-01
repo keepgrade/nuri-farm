@@ -429,6 +429,10 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 
 /* ---------- 공간·오시는 길 ---------- */
 .map-box { aspect-ratio: 16 / 9; border-radius: var(--radius-lg); background: linear-gradient(135deg, #DDE7D8, #EFE8DA); display: grid; place-items: center; text-align: center; color: var(--muted); border: 1px dashed #C9C2B3; }
+.map-box--live { display: block; overflow: hidden; border: 0; box-shadow: var(--shadow-sm); }
+.map-box--live iframe { width: 100%; height: 100%; border: 0; display: block; }
+.map-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn--naver { background: #03C75A; color: #fff; }
 .info-list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
 .info-list li { display: flex; gap: 14px; }
 .info-list b { min-width: 80px; color: var(--pine); }
