@@ -45,3 +45,10 @@
 .lg { width: 14px; height: 14px; border-radius: 4px; border: 2px solid #2A332E; display: inline-block; }
 .lg--wc { background: #E6EEFB; } .lg--store { background: #F3EAE1; } .lg--lab { background: #EEF5EA; } .lg--class { background: #FFF7DA; }
 @media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
+
+/* 공간 탭 안 배치도 */
+.fp-inline { margin-top: 40px; padding-top: 32px; border-top: 1px dashed var(--line); }
+.fp-inline__title { font-size: 1.3rem; margin-bottom: 6px; }
+.fp-inline__title small { display: block; margin-top: 4px; font-size: .85rem; font-weight: 600; color: var(--muted); }
+.fp-inline__lead { color: var(--muted); margin-bottom: 16px; }
+.fp-inline details.more { margin-top: 16px; }

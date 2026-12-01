@@ -17,7 +17,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- /공유 미리보기 -->
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261202q">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202r">
+  <link rel="stylesheet" href="assets/css/floorplan.css?v=20261202r">
 </head>
 <body data-page="about">
   <div id="site-header"></div>
@@ -169,7 +170,6 @@
           <div class="section__head">
             <h2>누리팜에듀텍 공간</h2>
             <p class="section__lead">실내 교실, 비닐하우스, 넓은 밭까지. 이론은 교실에서, 실습은 하우스와 밭에서. 날씨와 계절에 상관없이 수업할 수 있어요.</p>
-            <a class="btn btn--primary btn--sm" href="floorplan.html">📐 누리 교실 배치도 보기 <span class="arrow">→</span></a>
           </div>
           <div class="grid grid--3">
             <figure class="card" style="margin:0"><img src="assets/img/my-pot-4.jpg" alt="실내 교육장에서 화분을 만드는 손" style="aspect-ratio:4/3;object-fit:cover;width:100%" loading="lazy"><figcaption class="card__body"><h3>🏫 누리 교실 (실내 교육장)</h3><p style="margin:0;color:var(--muted)">큰 창고를 고쳐 만든 교실. 이론·발표·화분 DIY·데이터 분석 수업, 비 오는 날 대체 수업 공간</p></figcaption></figure>
@@ -177,6 +177,136 @@
             <figure class="card" style="margin:0"><img src="assets/img/about-space-3.jpg" alt="넓은 밭" style="aspect-ratio:4/3;object-fit:cover;width:100%" loading="lazy"><figcaption class="card__body"><h3>🌲 텃밭 · 나무 입양 구역</h3><p style="margin:0;color:var(--muted)">학교·학급별 텃밭 구역과 학생들이 입양한 나무가 자라는 밭</p></figcaption></figure>
           </div>
           <p style="margin-top:16px;color:var(--muted);font-size:.9rem">※ 데모용 참고 사진입니다. 실제 농장 사진으로 교체 예정입니다.</p>
+            <div class="fp-inline">
+              <h3 class="fp-inline__title">📐 누리 교실 배치도 <small>창고 약 85평(28m × 10m) 리모델링 시안</small></h3>
+              <p class="fp-inline__lead">가운데 미닫이문으로 들어와 왼쪽은 화장실·자재 창고, 가운데는 흙 실습 공간, 오른쪽은 30명이 앉는 교실입니다. 각 공간을 누르면 설명이 나옵니다.</p>
+              <div class="fp-tools" role="group" aria-label="보기 옵션">
+        <button type="button" class="fp-toggle" data-layer="flow" aria-pressed="true">🚶 수업 동선</button>
+        <button type="button" class="fp-toggle" data-layer="dims" aria-pressed="true">📏 치수</button>
+        <button type="button" class="fp-toggle" data-layer="safety" aria-pressed="true">🧯 안전 시설</button>
+      </div>
+              <div class="fp-wrap">
+        <svg class="fp" id="fp" viewBox="-30 -90 2940 1230" role="img" aria-labelledby="fp-title fp-desc">
+          <title id="fp-title">누리 교실 배치도</title>
+          <desc id="fp-desc">가로 28미터, 세로 10미터 창고. 왼쪽부터 남녀 화장실, 손 씻는 곳과 자재 창고 선반, 가운데 흙 실습 공간과 작업대 4개, 오른쪽 책상 12개 30명 교실과 칠판·TV. 아래쪽 가운데에 큰 미닫이문.</desc>
+          <defs>
+            <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#E7E1D4" stroke-width="2"/></pattern>
+            <pattern id="soilpat" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3" fill="#C9A98A"/><circle cx="18" cy="16" r="2.5" fill="#D8BEA4"/></pattern>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E08A1E"/></marker>
+          </defs>
+
+          <!-- 바닥 격자 (1칸 = 1m) -->
+          <rect x="0" y="0" width="2800" height="1000" fill="url(#grid)"/>
+
+          <!-- 구역 -->
+          <g class="zone" data-zone="wc" tabindex="0">
+            <rect x="0" y="0" width="380" height="460" class="z z--wc"/>
+            <line x1="0" y1="230" x2="380" y2="230" class="wall-in"/>
+            <text x="190" y="120" class="zl">🚹 남자 화장실</text>
+            <text x="190" y="350" class="zl">🚺 여자 화장실</text>
+          </g>
+          <g class="zone" data-zone="sink" tabindex="0">
+            <rect x="0" y="460" width="380" height="200" class="z z--sink"/>
+            <rect x="40" y="590" width="300" height="50" rx="10" class="fx"/>
+            <text x="190" y="540" class="zl">🚰 손 씻는 곳</text>
+          </g>
+          <g class="zone" data-zone="storage" tabindex="0">
+            <rect x="0" y="660" width="380" height="340" class="z z--store"/>
+            <rect x="20" y="690" width="340" height="60" class="shelf"/><rect x="20" y="920" width="340" height="60" class="shelf"/>
+            <text x="190" y="840" class="zl">📦 자재 창고</text>
+          </g>
+          <g class="zone" data-zone="tools" tabindex="0">
+            <rect x="380" y="0" width="220" height="1000" class="z z--tools"/>
+            <rect x="400" y="40" width="70" height="900" class="shelf"/>
+            <text x="535" y="470" class="zl zl--v">🧰 선반·도구 벽</text>
+          </g>
+          <g class="zone" data-zone="lab" tabindex="0">
+            <rect x="600" y="0" width="1120" height="1000" class="z z--lab"/>
+            <rect x="700" y="160" width="360" height="160" rx="14" class="bench"/><rect x="1260" y="160" width="360" height="160" rx="14" class="bench"/>
+            <rect x="700" y="480" width="360" height="160" rx="14" class="bench"/><rect x="1260" y="480" width="360" height="160" rx="14" class="bench"/>
+            <rect x="900" y="760" width="520" height="130" rx="14" fill="url(#soilpat)" class="soil"/>
+            <text x="1160" y="80" class="zl">🌱 흙 실습 공간</text>
+            <text x="880" y="250" class="sm">작업대 1</text><text x="1440" y="250" class="sm">작업대 2</text>
+            <text x="880" y="570" class="sm">작업대 3</text><text x="1440" y="570" class="sm">작업대 4</text>
+            <text x="1160" y="835" class="sm">흙·퇴비 배합 구역</text>
+          </g>
+          <g class="zone" data-zone="mat" tabindex="0">
+            <rect x="1720" y="0" width="180" height="1000" class="z z--tools"/>
+            <rect x="1740" y="40" width="60" height="420" class="shelf"/><rect x="1740" y="540" width="60" height="420" class="shelf"/>
+            <text x="1850" y="500" class="zl zl--v">🪴 모종삽·화분 선반</text>
+          </g>
+          <g class="zone" data-zone="class" tabindex="0">
+            <rect x="1900" y="0" width="900" height="1000" class="z z--class"/>
+            <g class="desks"></g>
+            <rect x="2730" y="200" width="40" height="600" rx="8" class="board"/>
+            <rect x="2700" y="380" width="24" height="240" rx="6" class="tv"/>
+            <text x="2300" y="60" class="zl">🏫 교실 (30명)</text>
+            <text x="2690" y="160" class="sm" text-anchor="end">칠판 · TV</text>
+          </g>
+
+          <!-- 외벽 -->
+          <rect x="0" y="0" width="2800" height="1000" class="wall"/>
+          <!-- 미닫이문 (아래쪽 가운데) -->
+          <g class="door">
+            <rect x="1120" y="985" width="400" height="30" fill="#FAF6EE"/>
+            <line x1="1120" y1="1000" x2="1320" y2="1000" class="door-leaf"/>
+            <line x1="1320" y1="1012" x2="1520" y2="1012" class="door-leaf"/>
+            <text x="1320" y="1075" class="sm sm--door">⬆ 큰 미닫이문 (입구 4m)</text>
+          </g>
+
+          <!-- 안전 시설 -->
+          <g class="layer" data-layer="safety">
+            <g transform="translate(1080 940)"><circle r="28" class="safe"/><text y="9" class="ico">🧯</text></g>
+            <g transform="translate(2650 940)"><circle r="28" class="safe"/><text y="9" class="ico">🧯</text></g>
+            <g transform="translate(330 500)"><circle r="28" class="safe"/><text y="9" class="ico">⛑️</text></g>
+            <g transform="translate(1560 940)"><circle r="28" class="safe safe--exit"/><text y="9" class="ico">🚪</text></g>
+          </g>
+
+          <!-- 수업 동선 -->
+          <g class="layer" data-layer="flow">
+            <path d="M1320 1070 L1320 900 L1100 700 L380 560" class="flow"/>
+            <path d="M380 560 L700 400 L1160 400" class="flow flow--2"/>
+            <path d="M1660 400 L2050 400" class="flow flow--3"/>
+            <g class="flow-tag" transform="translate(760 760)"><rect x="-110" y="-30" width="220" height="48" rx="24"/><text y="2">① 도착 → 손 씻기</text></g>
+            <g class="flow-tag" transform="translate(1160 450)"><rect x="-110" y="-30" width="220" height="48" rx="24"/><text y="2">② 흙 실습</text></g>
+            <g class="flow-tag" transform="translate(2050 470)"><rect x="-110" y="-30" width="220" height="48" rx="24"/><text y="2">③ 기록·발표</text></g>
+          </g>
+
+          <!-- 치수 -->
+          <g class="layer" data-layer="dims">
+            <line x1="0" y1="-24" x2="2800" y2="-24" class="dim" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+            <text x="1400" y="-30" class="dimt">28 m</text>
+            <line x1="2830" y1="0" x2="2830" y2="1000" class="dim" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+            <text x="2860" y="500" class="dimt" transform="rotate(90 2860 500)">10 m</text>
+            <text x="190" y="1110" class="dimt dimt--s">3.8 m</text><text x="490" y="1110" class="dimt dimt--s">2.2 m</text>
+            <text x="1160" y="1110" class="dimt dimt--s">11.2 m</text><text x="1810" y="1110" class="dimt dimt--s">1.8 m</text><text x="2350" y="1110" class="dimt dimt--s">9 m</text>
+          </g>
+        </svg>
+      </div>
+              <div class="fp-info" id="fp-info" aria-live="polite">
+        <b>공간을 선택해 보세요</b>
+        <p>도면의 각 구역에 마우스를 올리거나 눌러서 용도와 설비를 확인할 수 있어요.</p>
+      </div>
+              <div class="fp-legend">
+        <span><i class="lg lg--wc"></i>화장실·위생</span><span><i class="lg lg--store"></i>창고·선반</span><span><i class="lg lg--lab"></i>흙 실습</span><span><i class="lg lg--class"></i>교실</span><span>🧯 소화기</span><span>⛑️ 구급함</span><span>🚪 비상구</span>
+      </div>
+              <details class="more"><summary>📋 공간별 크기·용도·필요 설비 표</summary>
+              <div class="fp-table fund-table">
+          <table>
+            <thead><tr><th scope="col">공간</th><th scope="col">크기 (약)</th><th scope="col">용도</th><th scope="col">필요 설비</th></tr></thead>
+            <tbody>
+              <tr><td>🚹🚺 화장실</td><td>3.8 × 4.6m</td><td>남녀 분리 화장실</td><td>유아용 발판, 비누·종이타월</td></tr>
+              <tr><td>🚰 손 씻는 곳</td><td>3.8 × 2m</td><td>실습 전후 손 씻기 (품질인증 위생 요건)</td><td>3–4인 동시 세면대, 온수</td></tr>
+              <tr><td>📦 자재 창고 · 🧰 도구 벽</td><td>3.8 × 3.4m + 2.2 × 10m</td><td>배양토·화분·키트 보관, 공구 잠금 보관</td><td>철제 선반, 잠금장치, 라벨</td></tr>
+              <tr><td>🌱 흙 실습 공간</td><td>11.2 × 10m</td><td>흙 만들기·화분 DIY·모둠 실습</td><td>작업대 4개(모둠 6–8명), 바닥 방수, 흙 배합 구역</td></tr>
+              <tr><td>🪴 모종삽·화분 선반</td><td>1.8 × 10m</td><td>수업 직전 꺼내 쓰는 도구·모종</td><td>이동식 선반, 앞치마·장갑 걸이</td></tr>
+              <tr><td>🏫 교실</td><td>9 × 10m</td><td>이론·기록·발표, 30명 수용</td><td>2–3인용 책상 12개, 칠판·TV, 냉난방</td></tr>
+            </tbody>
+          </table>
+        </div>
+              </details>
+              <p class="auto-note" style="color:var(--muted)">※ 설명을 바탕으로 그린 시안이며, 실제 치수는 현장 실측 후 맞춥니다.</p>
+            </div>
         </section>
 
         <section class="tabs__panel" role="tabpanel" data-panel="location" hidden>
@@ -208,8 +338,9 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="assets/js/data.js?v=20261202q"></script>
-  <script src="assets/js/lib.js?v=20261202q"></script>
-  <script src="assets/js/main.js?v=20261202q"></script>
+  <script src="assets/js/data.js?v=20261202r"></script>
+  <script src="assets/js/lib.js?v=20261202r"></script>
+  <script src="assets/js/main.js?v=20261202r"></script>
+  <script src="assets/js/floorplan.js?v=20261202r"></script>
 </body>
 </html>

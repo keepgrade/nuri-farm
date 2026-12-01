@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const PAGES = ['index.html', 'about.html', 'vision.html', 'app.html', 'floorplan.html', 'programs.html', 'program.html', 'edutech.html', 'research.html', 'cases.html', 'case-gaon.html', 'contact.html'];
+const PAGES = ['index.html', 'about.html', 'vision.html', 'app.html', 'programs.html', 'program.html', 'edutech.html', 'research.html', 'cases.html', 'case-gaon.html', 'contact.html'];
 
 test('no html page contains 치료|완치|의학적으로 증명', () => {
   for (const p of PAGES) assert.ok(!/치료|완치|의학적으로 증명/.test(read(p)), p);
@@ -91,7 +91,7 @@ test('vision page has a funding & support schedule with at least 8 external link
   const sec = h.slice(start, h.indexOf('</section>', start));
   const links = (sec.match(/href="https?:\/\//g) || []).length;
   assert.ok(links >= 8, 'only ' + links + ' links');
-  for (const s of ['스마트팜 ICT', '데이터 기반 스마트농업', '모두의 창업', '예비창업패키지', '농촌교육농장', '치유농업', '6차산업', '투자']) assert.ok(sec.includes(s), 'funding missing ' + s);
+  for (const s of ['청년농업인 영농정착지원', '청년 소규모 스마트팜', '스마트팜 ICT', '데이터 기반 스마트농업', '모두의 창업', '예비창업패키지', '농촌교육농장', '치유농업', '6차산업', '투자']) assert.ok(sec.includes(s), 'funding missing ' + s);
 });
 
 test('every page has Open Graph tags with absolute image URL for KakaoTalk previews', () => {
@@ -127,11 +127,13 @@ test('vision page follows PSS (problem / solution / scale-up) with per-student p
   assert.ok(h.indexOf('id="expansion"') < h.indexOf('id="roadmap-title"'), 'roadmap should follow expansion');
 });
 
-test('floor plan page has all zones, a sliding door, and is linked from about', () => {
-  const h = read('floorplan.html');
-  for (const z of ['wc', 'sink', 'storage', 'tools', 'lab', 'mat', 'class']) assert.ok(h.includes('data-zone="' + z + '"'), 'missing zone ' + z);
-  assert.ok(h.includes('미닫이문'), 'missing door');
-  assert.ok(read('about.html').includes('floorplan.html'), 'about does not link floor plan');
+test('floor plan is shown inside about > space tab with all zones and a sliding door', () => {
+  const h = read('about.html');
+  const panel = h.slice(h.indexOf('data-panel="space"'), h.indexOf('data-panel="location"'));
+  for (const z of ['wc', 'sink', 'storage', 'tools', 'lab', 'mat', 'class']) assert.ok(panel.includes('data-zone="' + z + '"'), 'missing zone ' + z);
+  assert.ok(panel.includes('미닫이문'), 'missing door');
+  assert.ok(h.includes('assets/js/floorplan.js') && h.includes('assets/css/floorplan.css'), 'floorplan assets not loaded');
+  assert.ok(!fs.existsSync(path.join(ROOT, 'floorplan.html')), 'separate floorplan page should be removed');
 });
 
 test('app prototype loads app.js, shows the logo inside mockups, and has a splash screen', () => {
