@@ -107,7 +107,7 @@ test('vision page has revenue plan, unified vision statement, and MOU plan marke
   const h = read('vision.html');
   assert.ok(h.includes('id="revenue"'), 'missing revenue section');
   for (const y of ['2027', '2028', '2029', '2030']) assert.ok(h.includes('rev-' + y), 'missing revenue year ' + y);
-  assert.ok(h.includes('피부로 느끼며 자라는 세상'), 'vision statement not unified');
+  assert.ok(h.includes('손끝으로 세상을 느끼며 자라는 아이들') && read('about.html').includes('손끝으로 세상을 느끼며 자라는 아이들'), 'vision statement not unified');
   assert.ok(h.includes('id="mou"') && h.includes('성균관대학교') && h.includes('한경국립대학교') && h.includes('추진'), 'MOU section missing or not marked as planned');
 });
 
