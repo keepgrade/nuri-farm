@@ -91,7 +91,7 @@ test('vision page has a funding & support schedule with at least 8 external link
   const sec = h.slice(start, h.indexOf('</section>', start));
   const links = (sec.match(/href="https?:\/\//g) || []).length;
   assert.ok(links >= 8, 'only ' + links + ' links');
-  for (const s of ['모두의 창업', '예비창업패키지', '농촌교육농장', '치유농업', '6차산업', '투자']) assert.ok(sec.includes(s), 'funding missing ' + s);
+  for (const s of ['스마트팜 ICT', '데이터 기반 스마트농업', '모두의 창업', '예비창업패키지', '농촌교육농장', '치유농업', '6차산업', '투자']) assert.ok(sec.includes(s), 'funding missing ' + s);
 });
 
 test('every page has Open Graph tags with absolute image URL for KakaoTalk previews', () => {
