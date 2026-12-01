@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const PAGES = ['index.html', 'about.html', 'vision.html', 'app.html', 'programs.html', 'program.html', 'edutech.html', 'research.html', 'cases.html', 'case-gaon.html', 'contact.html'];
+const PAGES = ['index.html', 'about.html', 'team.html', 'vision.html', 'app.html', 'programs.html', 'program.html', 'edutech.html', 'research.html', 'cases.html', 'case-gaon.html', 'contact.html'];
 
 test('no html page contains 치료|완치|의학적으로 증명', () => {
   for (const p of PAGES) assert.ok(!/치료|완치|의학적으로 증명/.test(read(p)), p);
@@ -63,9 +63,11 @@ test('vision page covers 6th-industry model, 4 strategies, roadmap; nav links it
   assert.ok(read('assets/js/main.js').includes("'vision.html'"), 'nav missing vision');
 });
 
-test('about page lists CTO 신태선 with main career', () => {
-  const h = read('about.html');
-  for (const s of ['CTO', '신태선', '드림에이스', 'HL클레무브', '가비아', '네이버파이낸셜']) assert.ok(h.includes(s), `about missing ${s}`);
+test('team page lists CTO 신태선 with career; about greeting no longer has CTO', () => {
+  const h = read('team.html');
+  for (const s of ['CTO', '신태선', '신재준', '드림에이스', 'HL클레무브', '가비아', '네이버파이낸셜', '국민대학교']) assert.ok(h.includes(s), `team missing ${s}`);
+  assert.ok(!read('about.html').includes('career--cto'), 'CTO block still on about page');
+  assert.ok(read('assets/js/main.js').includes("'team.html'"), 'nav missing team');
 });
 
 test('app mockup page has 4 persona tabs, is labeled 시안, and is linked from vision and edutech', () => {
@@ -75,4 +77,14 @@ test('app mockup page has 4 persona tabs, is labeled 시안, and is linked from 
   assert.ok(h.includes('id="mood-picker"') && h.includes('id="report-gen"'), 'missing interactive demos');
   assert.ok(read('vision.html').includes('app.html'), 'vision does not link app');
   assert.ok(read('edutech.html').includes('app.html'), 'edutech does not link app');
+});
+
+test('vision page has a funding & support schedule with at least 8 external links', () => {
+  const h = read('vision.html');
+  const start = h.indexOf('id="funding"');
+  assert.ok(start > 0, 'missing funding section');
+  const sec = h.slice(start, h.indexOf('</section>', start));
+  const links = (sec.match(/href="https?:\/\//g) || []).length;
+  assert.ok(links >= 8, 'only ' + links + ' links');
+  for (const s of ['예비창업패키지', '농촌교육농장', '치유농업', '6차산업', '투자']) assert.ok(sec.includes(s), 'funding missing ' + s);
 });

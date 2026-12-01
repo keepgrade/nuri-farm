@@ -625,3 +625,43 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 .history__item.is-done .history__year { background: var(--pine); border-color: var(--pine); color: var(--cream); }
 .history__item h3 { margin: 4px 0 8px; }
 .history__item ul { margin: 0; padding-left: 18px; color: #3B3F3C; font-size: .95rem; }
+
+/* ---------- TEAM ---------- */
+.bond { display: flex; gap: 16px; align-items: flex-start; padding: 22px 24px; border-radius: var(--radius-lg); background: var(--forsythia-20); border: 1px dashed #E3C04A; }
+.bond__ico { font-size: 1.8rem; line-height: 1; }
+.bond p { margin: 0; color: #4A3D00; }
+.bond b { display: block; color: var(--ink); margin-bottom: 4px; }
+.team { display: grid; gap: 24px; grid-template-columns: 1fr; }
+@media (min-width: 1000px) { .team { grid-template-columns: 1fr 1fr; } }
+.member { display: flex; flex-direction: column; border-radius: var(--radius-lg); background: var(--white); box-shadow: var(--shadow-sm); overflow: hidden; }
+.member__photo { aspect-ratio: 16 / 10; overflow: hidden; background: var(--sprout-10); }
+.member__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.member__photo--initial { display: grid; place-items: center; background: linear-gradient(135deg, var(--pine), #2F7A55); }
+.member__photo--initial span { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 800; color: var(--cream); letter-spacing: .1em; opacity: .9; }
+.member__body { padding: 24px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.member__body h2 { margin: 8px 0 0; font-size: 1.7rem; }
+.member__role { margin: 0 0 8px; font-weight: 700; color: var(--sprout); }
+.member__body > p { color: #3B3F3C; }
+.member__body .career-table { margin: 8px 0 20px; }
+.member__body .btn { align-self: flex-start; margin-top: auto; }
+.join { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; margin-top: 40px; padding: 32px 28px; border-radius: var(--radius-lg); background: var(--pine); color: var(--cream); }
+.join h2 { color: var(--cream); margin-bottom: 8px; }
+.join p { margin: 0; opacity: .88; max-width: 620px; }
+.join .section__eyebrow { color: var(--forsythia); }
+
+/* ---------- 투자·지원사업 표 ---------- */
+.fund-table { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fund-table table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: .9rem; }
+.fund-table th, .fund-table td { padding: 14px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.fund-table thead th { position: sticky; top: 0; background: var(--cream); font-size: .78rem; color: var(--muted); border-bottom: 2px solid var(--pine); }
+.fund-table td:first-child { white-space: nowrap; font-weight: 800; color: var(--pine); font-variant-numeric: tabular-nums; }
+.fund-table td:nth-child(3) b { font-weight: 700; }
+.fund-table td:last-child { white-space: nowrap; }
+.fund-table a { color: var(--sprout); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.fund-table tbody tr:hover { background: #FCFAF4; }
+.ftag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .74rem; font-weight: 800; white-space: nowrap; }
+.ftag--base { background: #ECECEA; color: #55585A; }
+.ftag--edu { background: var(--sprout-10); color: var(--pine); }
+.ftag--start { background: #E6EEFB; color: #2C5AA0; }
+.ftag--invest { background: var(--forsythia-20); color: #7A5D00; }
+.ftag--cert { background: var(--soil-10); color: var(--soil); }
