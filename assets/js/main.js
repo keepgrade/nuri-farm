@@ -29,7 +29,7 @@
     var header = $('#site-header');
     if (header) {
       header.outerHTML =
-        '<header class="header' + (page === 'home' ? ' header--dark' : '') + '" id="top">' +
+        '<header class="header' + (page === 'home' ? ' header--dark' : ' is-solid') + '" id="top">' +
         '<div class="container header__inner">' + LOGO +
         '<nav class="nav" aria-label="주 메뉴">' + links + '</nav>' +
         '<a class="btn btn--primary btn--sm header__cta" href="contact.html">문의하기</a>' +

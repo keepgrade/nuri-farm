@@ -182,6 +182,7 @@ body { padding-bottom: 76px; }
 @media (min-width: 768px) { body { padding-bottom: 0; } }
 
 /* ---------- 탭 ---------- */
+.tabs, [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .tabs__list { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
 .tabs__list::-webkit-scrollbar { display: none; }
 .tabs__tab { position: relative; flex: 0 0 auto; padding: 14px 18px; font-weight: 700; color: var(--muted); transition: color .2s; }
@@ -380,7 +381,7 @@ body { padding-bottom: 76px; }
 .list-check { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; }
 .list-check li { padding-left: 30px; position: relative; }
 .list-check li::before { content: '✓'; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--sprout-10); color: var(--pine); display: grid; place-items: center; font-size: .78rem; font-weight: 800; }
-.review { padding: 22px; border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow-sm); }
+.review { margin: 0; padding: 22px; border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow-sm); }
 .review p { margin: 0 0 10px; }
 .review cite { font-style: normal; font-size: .88rem; color: var(--muted); }
 .notfound { text-align: center; padding: calc(var(--header-h) + 96px) 16px 96px; }

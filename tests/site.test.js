@@ -5,6 +5,36 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const PAGES = ['index.html', 'about.html', 'programs.html', 'program.html', 'edutech.html', 'research.html', 'cases.html', 'case-gaon.html', 'contact.html'];
+
+test('no html page contains 치료|완치|의학적으로 증명', () => {
+  for (const p of PAGES) assert.ok(!/치료|완치|의학적으로 증명/.test(read(p)), p);
+});
+
+test('every html page has data-page, #site-header, #site-footer and loads data.js, lib.js, main.js in order', () => {
+  for (const p of PAGES) {
+    const h = read(p);
+    assert.match(h, /<body[^>]*data-page="[a-z]+"/, p);
+    assert.ok(h.includes('id="site-header"') && h.includes('id="site-footer"'), p);
+    const a = h.indexOf('assets/js/data.js'), b = h.indexOf('assets/js/lib.js'), c = h.indexOf('assets/js/main.js');
+    assert.ok(a > 0 && a < b && b < c, `${p} script order`);
+    assert.ok(h.includes('name="viewport"'), `${p} viewport`);
+  }
+});
+
+test('every local href/src in html files points to an existing file', () => {
+  const nav = read('assets/js/main.js').match(/'([a-z-]+\.html)'/g).map((s) => s.slice(1, -1));
+  for (const p of PAGES) {
+    const refs = [...read(p).matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+    for (const r of refs.concat(nav)) {
+      if (/^(https?:|tel:|mailto:|#|data:)/.test(r)) continue;
+      const file = r.split(/[?#]/)[0];
+      if (!file) continue;
+      assert.ok(fs.existsSync(path.join(ROOT, file)), `${p}: broken ${r}`);
+    }
+  }
+  for (const f of nav) assert.ok(PAGES.includes(f), `nav ${f} not in page list`);
+});
 
 test('every image referenced in data.js exists on disk', () => {
   const D = require('../assets/js/data.js');
