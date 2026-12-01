@@ -54,7 +54,19 @@ var GF_LIB = (function () {
 
   function formatCount(n) { return Number(n).toLocaleString('en-US'); }
 
-  return { filterPrograms: filterPrograms, getProgramById: getProgramById, searchFaq: searchFaq, normalizePhone: normalizePhone, validateInquiry: validateInquiry, formatCount: formatCount };
+  var safeStorage = {
+    get: function (key, fallback) {
+      try {
+        var raw = localStorage.getItem(key);
+        return raw === null ? fallback : JSON.parse(raw);
+      } catch (e) { return fallback; }
+    },
+    set: function (key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* 저장 불가 환경: 무시 */ }
+    },
+  };
+
+  return { safeStorage: safeStorage, filterPrograms: filterPrograms, getProgramById: getProgramById, searchFaq: searchFaq, normalizePhone: normalizePhone, validateInquiry: validateInquiry, formatCount: formatCount };
 })();
 
 if (typeof module !== 'undefined') module.exports = GF_LIB;

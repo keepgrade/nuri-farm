@@ -1,0 +1,522 @@
+/* 가온팜 화면 동작 — 공통 크롬 + 페이지별 렌더 */
+(function () {
+  'use strict';
+  var D = window.GF_DATA, L = window.GF_LIB, SITE = D.SITE;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var page = document.body.getAttribute('data-page');
+  var params = new URLSearchParams(location.search);
+  var TEMP = '<span class="tag-temp">임시</span>';
+
+  /* ---------- 공통 크롬 ---------- */
+  var NAV = [
+    ['about.html', '가온팜 소개', ['about']],
+    ['programs.html', '프로그램', ['programs', 'program']],
+    ['research.html', '연구 근거', ['research']],
+    ['cases.html', '협업 사례', ['cases', 'case']],
+    ['contact.html', '문의', ['contact']],
+  ];
+  var LOGO = '<a class="logo" href="index.html" aria-label="가온팜 홈"><img src="assets/img/logo.svg" alt="" width="30" height="30">가온팜</a>';
+
+  function renderChrome() {
+    var links = NAV.map(function (n) {
+      var cur = n[2].indexOf(page) !== -1 ? ' aria-current="page"' : '';
+      return '<a href="' + n[0] + '"' + cur + '>' + n[1] + '</a>';
+    }).join('');
+    var header = $('#site-header');
+    if (header) {
+      header.outerHTML =
+        '<header class="header' + (page === 'home' ? ' header--dark' : '') + '" id="top">' +
+        '<div class="container header__inner">' + LOGO +
+        '<nav class="nav" aria-label="주 메뉴">' + links + '</nav>' +
+        '<a class="btn btn--primary btn--sm header__cta" href="contact.html">문의하기</a>' +
+        '<button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>' +
+        '</div></header>' +
+        '<nav class="mobile-menu" id="mobile-menu" aria-label="모바일 메뉴"><a href="index.html">홈</a>' + links +
+        '<a class="btn btn--primary btn--block" href="contact.html">문의하기</a></nav>';
+    }
+    var footer = $('#site-footer');
+    if (footer) {
+      footer.outerHTML =
+        '<footer class="footer"><div class="container"><div class="footer__grid">' +
+        '<div>' + LOGO + '<p>아이들이 흙을 만지고 나무를 돌보며<br>스스로 숨 고를 수 있는 곳, 농업법인 가온팜입니다.</p>' +
+        '<p>대표 ' + esc(SITE.ceo) + ' · ' + esc(SITE.address) + '<br>사업자등록번호 000-00-00000 ' + TEMP + '</p></div>' +
+        '<div><h4>바로가기</h4><ul>' + NAV.map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + '</a></li>'; }).join('') + '</ul></div>' +
+        '<div><h4>문의</h4><ul><li><a href="' + SITE.tel + '">📞 ' + esc(SITE.phone) + '</a></li>' +
+        '<li><a href="' + SITE.kakao + '" target="_blank" rel="noopener">💬 카카오톡 채널</a></li>' +
+        '<li>' + esc(SITE.hours) + '</li></ul></div>' +
+        '</div><div class="footer__bottom">© 2026 가온팜. 데모 사이트입니다 — 사진: Pixabay (자세한 출처는 assets/img/CREDITS.md)</div></div></footer>';
+    }
+    // 플로팅 문의 버튼 (데스크톱) + 하단 바 (모바일)
+    var fab = document.createElement('div');
+    fab.className = 'fab';
+    fab.innerHTML =
+      '<div class="fab__items" id="fab-items">' +
+      '<a class="fab__item" href="' + SITE.tel + '">📞 전화 걸기</a>' +
+      '<a class="fab__item fab__item--kakao" href="' + SITE.kakao + '" target="_blank" rel="noopener">💬 카카오톡 문의</a>' +
+      '<a class="fab__item" href="contact.html">✍️ 문의 남기기</a></div>' +
+      '<span class="fab__label">궁금한 점이 있으신가요?</span>' +
+      '<button class="fab__main" type="button" aria-label="문의 메뉴 열기" aria-expanded="false" aria-controls="fab-items">💬</button>';
+    document.body.appendChild(fab);
+    var bar = document.createElement('nav');
+    bar.className = 'mobile-bar';
+    bar.setAttribute('aria-label', '빠른 문의');
+    bar.innerHTML =
+      '<a href="' + SITE.tel + '">📞 전화</a>' +
+      '<a class="kakao" href="' + SITE.kakao + '" target="_blank" rel="noopener">💬 카톡</a>' +
+      '<a class="primary" href="contact.html">✍️ 문의하기</a>';
+    document.body.appendChild(bar);
+
+    var fabBtn = $('.fab__main');
+    fabBtn.addEventListener('click', function () {
+      var open = fab.classList.toggle('is-open');
+      fabBtn.setAttribute('aria-expanded', String(open));
+      fabBtn.setAttribute('aria-label', open ? '문의 메뉴 닫기' : '문의 메뉴 열기');
+    });
+    document.addEventListener('click', function (e) { if (!fab.contains(e.target)) { fab.classList.remove('is-open'); fabBtn.setAttribute('aria-expanded', 'false'); } });
+
+    var menuBtn = $('.menu-btn');
+    if (menuBtn) menuBtn.addEventListener('click', function () {
+      var open = document.body.classList.toggle('menu-open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      fab.classList.remove('is-open');
+      if (document.body.classList.contains('menu-open')) menuBtn.click();
+    });
+
+    var hdr = $('.header');
+    var onScroll = function () { hdr.classList.toggle('is-scrolled', window.scrollY > 20); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- 탭 ---------- */
+  function initTabs(root) {
+    $$('.tabs', root).forEach(function (tabs) {
+      var list = $('.tabs__list', tabs);
+      if (!list) return;
+      var btns = $$('.tabs__tab', list);
+      var ink = document.createElement('span');
+      ink.className = 'tabs__ink';
+      list.appendChild(ink);
+      btns.forEach(function (b) {
+        var id = b.getAttribute('data-tab');
+        b.id = b.id || 'tab-btn-' + id;
+        var panel = $('[data-panel="' + id + '"]', tabs);
+        if (panel) { panel.id = panel.id || 'tab-' + id; b.setAttribute('aria-controls', panel.id); panel.setAttribute('aria-labelledby', b.id); }
+      });
+      var moveInk = function (b) { ink.style.width = b.offsetWidth + 'px'; ink.style.transform = 'translateX(' + b.offsetLeft + 'px)'; };
+      var select = function (id, focus) {
+        btns.forEach(function (b) {
+          var on = b.getAttribute('data-tab') === id;
+          b.setAttribute('aria-selected', String(on));
+          b.tabIndex = on ? 0 : -1;
+          if (on) { moveInk(b); if (focus) b.focus(); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+        });
+        $$('.tabs__panel', tabs).forEach(function (p) { if (p.parentElement.closest('.tabs') === tabs) p.hidden = p.getAttribute('data-panel') !== id; });
+        tabs.dispatchEvent(new CustomEvent('tabchange', { detail: id }));
+      };
+      tabs._select = select;
+      btns.forEach(function (b, i) {
+        b.addEventListener('click', function () {
+          select(b.getAttribute('data-tab'));
+          history.replaceState(null, '', location.pathname + location.search + '#tab-' + b.getAttribute('data-tab'));
+        });
+        b.addEventListener('keydown', function (e) {
+          var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!n) return;
+          e.preventDefault();
+          var next = btns[(i + n + btns.length) % btns.length];
+          select(next.getAttribute('data-tab'), true);
+        });
+      });
+      var fromHash = function () {
+        var m = location.hash.match(/^#tab-(.+)$/);
+        var hit = m && btns.filter(function (b) { return b.getAttribute('data-tab') === m[1]; })[0];
+        return hit ? hit.getAttribute('data-tab') : null;
+      };
+      var initial = fromHash() || btns[0].getAttribute('data-tab');
+      select(initial);
+      if (fromHash()) setTimeout(function () { tabs.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }, 50);
+      window.addEventListener('hashchange', function () { var h = fromHash(); if (h) select(h); });
+      window.addEventListener('resize', function () { var cur = btns.filter(function (b) { return b.getAttribute('aria-selected') === 'true'; })[0]; if (cur) moveInk(cur); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { var cur = btns.filter(function (b) { return b.getAttribute('aria-selected') === 'true'; })[0]; if (cur) moveInk(cur); });
+    });
+  }
+
+  /* ---------- 등장 애니메이션 · 카운트업 ---------- */
+  function countUp(el) {
+    var target = Number(el.getAttribute('data-count'));
+    if (reduceMotion) { el.textContent = L.formatCount(target); return; }
+    var start = null, dur = 1400;
+    var step = function (t) {
+      if (!start) start = t;
+      var k = Math.min(1, (t - start) / dur);
+      el.textContent = L.formatCount(Math.round(target * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function initReveal(root) {
+    var els = $$('.reveal:not(.is-in)', root);
+    var counts = $$('[data-count]', root);
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      els.forEach(function (e) { e.classList.add('is-in'); });
+      counts.forEach(countUp);
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (e) { io.observe(e); });
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    counts.forEach(function (c) { cio.observe(c); });
+  }
+
+  /* ---------- 프로그램 카드 ---------- */
+  var likes = L.safeStorage.get('gf:likes', []);
+  if (!Array.isArray(likes)) likes = [];
+  var ageLabel = function (p) { return p.ages.map(function (a) { return D.CATEGORIES[a]; }).join('·'); };
+
+  function programCard(p, i) {
+    var liked = likes.indexOf(p.id) !== -1;
+    return '<article class="pcard reveal" data-delay="' + ((i || 0) % 4) + '" data-id="' + p.id + '">' +
+      '<div class="pcard__media" data-slide="0">' +
+      '<a href="program.html?id=' + p.id + '" aria-label="' + esc(p.title) + ' 자세히 보기"><div class="pcard__track">' +
+      p.images.map(function (src, k) { return '<img src="' + src + '" alt="' + esc(p.title) + ' 사진 ' + (k + 1) + '" loading="lazy" decoding="async">'; }).join('') +
+      '</div></a>' +
+      '<span class="badge pcard__badge">' + p.emoji + ' ' + esc(ageLabel(p)) + '</span>' +
+      '<button class="pcard__like" type="button" aria-label="관심 프로그램 저장" aria-pressed="' + liked + '">' + (liked ? '♥' : '♡') + '</button>' +
+      '<button class="pcard__nav pcard__nav--prev" type="button" aria-label="이전 사진">‹</button>' +
+      '<button class="pcard__nav pcard__nav--next" type="button" aria-label="다음 사진">›</button>' +
+      '<div class="pcard__dots" aria-hidden="true">' + p.images.map(function (_, k) { return '<i' + (k === 0 ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
+      '</div>' +
+      '<a class="pcard__info" href="program.html?id=' + p.id + '">' +
+      '<div class="pcard__title"><span>' + esc(p.title) + '</span>' + (p.school ? '<span class="badge badge--yellow">🏫 학교</span>' : '') + '</div>' +
+      '<p class="pcard__meta">' + esc(D.FORMATS[p.format]) + ' · ' + esc(p.capacity) + '</p>' +
+      '<p class="pcard__summary">' + esc(p.summary) + '</p></a></article>';
+  }
+
+  function initCards(root) {
+    $$('.pcard', root).forEach(function (card) {
+      if (card._ready) return;
+      card._ready = true;
+      var media = $('.pcard__media', card), track = $('.pcard__track', card), dots = $$('.pcard__dots i', card);
+      var n = dots.length, cur = 0;
+      var go = function (k) {
+        cur = (k + n) % n;
+        track.style.transform = 'translateX(' + (-100 * cur) + '%)';
+        dots.forEach(function (d, j) { d.classList.toggle('on', j === cur); });
+      };
+      $('.pcard__nav--prev', card).addEventListener('click', function (e) { e.preventDefault(); go(cur - 1); });
+      $('.pcard__nav--next', card).addEventListener('click', function (e) { e.preventDefault(); go(cur + 1); });
+      var x0 = null, moved = false;
+      media.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; moved = false; }, { passive: true });
+      media.addEventListener('touchmove', function (e) { if (x0 !== null && Math.abs(e.touches[0].clientX - x0) > 10) moved = true; }, { passive: true });
+      media.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+      $('a', media).addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } });
+      var like = $('.pcard__like', card);
+      like.addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = card.getAttribute('data-id');
+        var on = likes.indexOf(id) === -1;
+        likes = on ? likes.concat(id) : likes.filter(function (x) { return x !== id; });
+        L.safeStorage.set('gf:likes', likes);
+        like.setAttribute('aria-pressed', String(on));
+        like.textContent = on ? '♥' : '♡';
+      });
+    });
+  }
+
+  /* ---------- 라이트박스 ---------- */
+  function openLightbox(images, start, title) {
+    var lb = $('.lightbox');
+    if (!lb) {
+      lb = document.createElement('div');
+      lb.className = 'lightbox';
+      lb.setAttribute('role', 'dialog');
+      lb.setAttribute('aria-modal', 'true');
+      lb.innerHTML = '<img alt=""><button class="lightbox__close" type="button" aria-label="닫기">✕</button>' +
+        '<button class="lightbox__prev" type="button" aria-label="이전 사진">‹</button><button class="lightbox__next" type="button" aria-label="다음 사진">›</button><div class="lightbox__count"></div>';
+      document.body.appendChild(lb);
+    }
+    var i = start, img = $('img', lb), count = $('.lightbox__count', lb), last = document.activeElement;
+    var show = function () { img.src = images[i]; img.alt = title + ' 사진 ' + (i + 1); count.textContent = (i + 1) + ' / ' + images.length; };
+    var close = function () { lb.classList.remove('is-open'); document.removeEventListener('keydown', key); document.body.style.overflow = ''; if (last) last.focus(); };
+    var key = function (e) {
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') { i = (i + 1) % images.length; show(); }
+      if (e.key === 'ArrowLeft') { i = (i - 1 + images.length) % images.length; show(); }
+    };
+    $('.lightbox__close', lb).onclick = close;
+    $('.lightbox__prev', lb).onclick = function () { i = (i - 1 + images.length) % images.length; show(); };
+    $('.lightbox__next', lb).onclick = function () { i = (i + 1) % images.length; show(); };
+    lb.onclick = function (e) { if (e.target === lb) close(); };
+    var x0 = null;
+    lb.ontouchstart = function (e) { x0 = e.touches[0].clientX; };
+    lb.ontouchend = function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { i = (i + (dx < 0 ? 1 : -1) + images.length) % images.length; show(); } x0 = null; };
+    document.addEventListener('keydown', key);
+    show();
+    document.body.style.overflow = 'hidden';
+    lb.classList.add('is-open');
+    $('.lightbox__close', lb).focus();
+  }
+
+  /* ---------- 공용 조각 ---------- */
+  function researchCard(r) {
+    var animal = r.level === '동물실험';
+    return '<article class="evidence reveal' + (animal ? ' evidence--animal' : '') + '">' +
+      '<div><span class="badge ' + (animal ? 'badge--gray' : r.level === '예비연구' ? 'badge--yellow' : '') + '">' + esc(r.level) + '</span></div>' +
+      '<h3>' + esc(r.title) + '</h3><div class="evidence__subject">' + esc(r.subject) + '</div>' +
+      (animal ? '<div class="evidence__warn">🐭 동물실험 결과입니다. 아직 사람을 대상으로 확인된 연구는 없어요.</div>' : '') +
+      '<p>' + esc(r.summary) + '</p>' +
+      '<a class="evidence__link" href="' + r.url + '" target="_blank" rel="noopener">원문 보기 ↗</a></article>';
+  }
+  function faqItem(f) {
+    return '<details><summary><span class="cat">' + esc(f.cat) + '</span>' + esc(f.q) + '</summary><div class="faq__a">' + esc(f.a) + '</div></details>';
+  }
+  function catButtons(keys, active) {
+    return keys.map(function (k) {
+      return '<button class="catbar__item" type="button" data-cat="' + k + '" aria-pressed="' + (k === active) + '"><span class="ico" aria-hidden="true">' + D.CATEGORY_ICONS[k] + '</span>' + D.CATEGORIES[k] + '</button>';
+    }).join('');
+  }
+
+  /* ---------- 페이지: 홈 ---------- */
+  function renderHome() {
+    var bar = $('#home-cats'), grid = $('#home-programs'), more = $('#home-more');
+    var keys = ['all', 'infant', 'elementary', 'middle', 'high', 'family'];
+    var draw = function (cat) {
+      bar.innerHTML = catButtons(keys, cat);
+      var list = L.filterPrograms(D.PROGRAMS, { category: cat }).slice(0, 4);
+      grid.innerHTML = list.map(programCard).join('');
+      more.href = 'programs.html' + (cat === 'all' ? '' : '?cat=' + cat);
+      initCards(grid);
+      initReveal(grid);
+    };
+    bar.addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (b) draw(b.getAttribute('data-cat')); });
+    draw('all');
+    var c = D.CASES[0];
+    $('#home-case-img').src = c.images[0];
+    $('#home-faq').innerHTML = D.FAQS.filter(function (_, i) { return [0, 4, 7, 11, 13].indexOf(i) !== -1; }).map(faqItem).join('');
+  }
+
+  /* ---------- 페이지: 프로그램 목록 ---------- */
+  function renderPrograms() {
+    var state = {
+      category: D.CATEGORIES[params.get('cat')] ? params.get('cat') : 'all',
+      format: D.FORMATS[params.get('fmt')] ? params.get('fmt') : 'all',
+    };
+    var bar = $('#cat-list'), seg = $('#fmt-seg'), grid = $('#program-grid'), count = $('#result-count');
+    var keys = Object.keys(D.CATEGORIES);
+    var draw = function () {
+      bar.innerHTML = catButtons(keys, state.category);
+      $$('button', seg).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-fmt') === state.format)); });
+      var list = L.filterPrograms(D.PROGRAMS, state);
+      count.textContent = list.length + '개 프로그램';
+      grid.innerHTML = list.length ? list.map(programCard).join('') :
+        '<div class="empty" style="grid-column:1/-1"><div class="ico">🌾</div><h3>조건에 맞는 프로그램이 없어요</h3><p>다른 연령이나 회차를 골라 보거나, 원하는 프로그램을 문의해 주세요. 맞춤으로 설계해 드립니다.</p>' +
+        '<button class="btn btn--primary" type="button" id="reset-filter">필터 초기화</button></div>';
+      initCards(grid);
+      initReveal(grid);
+      var q = new URLSearchParams();
+      if (state.category !== 'all') q.set('cat', state.category);
+      if (state.format !== 'all') q.set('fmt', state.format);
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+      var active = $('[aria-pressed="true"]', bar);
+      if (active) active.scrollIntoView({ block: 'nearest', inline: 'center' });
+    };
+    bar.addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (b) { state.category = b.getAttribute('data-cat'); draw(); } });
+    seg.addEventListener('click', function (e) { var b = e.target.closest('[data-fmt]'); if (b) { state.format = b.getAttribute('data-fmt'); draw(); } });
+    grid.addEventListener('click', function (e) { if (e.target.id === 'reset-filter') { state.category = 'all'; state.format = 'all'; draw(); } });
+    draw();
+  }
+
+  /* ---------- 페이지: 프로그램 상세 ---------- */
+  function renderProgram() {
+    var p = L.getProgramById(D.PROGRAMS, params.get('id'));
+    var main = $('#program-main');
+    if (!p) {
+      document.title = '프로그램을 찾을 수 없어요 | 가온팜';
+      main.innerHTML = '<div class="notfound container"><div class="ico">🍂</div><h1>프로그램을 찾을 수 없어요</h1><p>주소가 바뀌었거나 종료된 프로그램일 수 있어요.</p><a class="btn btn--primary" href="programs.html">전체 프로그램 보기 <span class="arrow">→</span></a></div>';
+      return;
+    }
+    document.title = p.title + ' | 가온팜';
+    var research = p.researchIds.map(function (id) { return D.RESEARCH.filter(function (r) { return r.id === id; })[0]; });
+    main.innerHTML =
+      '<div class="detail container">' +
+      '<nav class="crumbs" aria-label="현재 위치"><a href="index.html">홈</a> › <a href="programs.html">프로그램</a> › ' + esc(p.title) + '</nav>' +
+      '<div class="detail__head"><h1>' + p.emoji + ' ' + esc(p.title) + '</h1>' +
+      '<div class="detail__badges"><span class="badge">' + esc(ageLabel(p)) + '</span><span class="badge badge--soil">' + esc(D.FORMATS[p.format]) + '</span>' +
+      (p.school ? '<span class="badge badge--yellow">🏫 학교 단체 가능</span>' : '') + '<span class="badge badge--gray">⏱ ' + esc(p.duration) + '</span></div></div>' +
+      '<div class="gallery">' + p.images.map(function (src, i) {
+        return '<button type="button" class="' + (i === 0 ? 'gallery__first' : '') + '" data-i="' + i + '" aria-label="사진 ' + (i + 1) + ' 크게 보기"><img src="' + src + '" alt="' + esc(p.title) + ' 사진 ' + (i + 1) + '"' + (i ? ' loading="lazy"' : '') + '>' +
+          (i === 0 ? '<span class="gallery__all">📷 사진 ' + p.images.length + '장 모두 보기</span>' : '') + '</button>';
+      }).join('') + '</div>' +
+      '<div class="detail__layout"><div>' +
+      '<p class="section__lead" style="margin-bottom:32px">' + esc(p.summary) + '</p>' +
+      '<div class="tabs" data-tabs="program"><div class="tabs__list" role="tablist" aria-label="프로그램 정보">' +
+      '<button class="tabs__tab" role="tab" data-tab="intro">프로그램 소개</button>' +
+      '<button class="tabs__tab" role="tab" data-tab="curriculum">회차별 커리큘럼</button>' +
+      '<button class="tabs__tab" role="tab" data-tab="safety">준비물·안전</button>' +
+      '<button class="tabs__tab" role="tab" data-tab="evidence">연구 근거</button>' +
+      '<button class="tabs__tab" role="tab" data-tab="reviews">후기</button></div>' +
+      '<section class="tabs__panel" role="tabpanel" data-panel="intro"><p style="font-size:1.05rem">' + esc(p.intro) + '</p>' +
+      '<div class="facts"><div class="fact"><span>대상</span><strong>' + esc(ageLabel(p)) + '</strong></div><div class="fact"><span>회차</span><strong>' + esc(D.FORMATS[p.format]) + '</strong></div>' +
+      '<div class="fact"><span>정원</span><strong>' + esc(p.capacity) + '</strong></div><div class="fact"><span>시간</span><strong>' + esc(p.duration) + '</strong></div></div></section>' +
+      '<section class="tabs__panel" role="tabpanel" data-panel="curriculum" hidden><div class="timeline">' + p.sessions.map(function (s) {
+        return '<div class="timeline__item"><h4><small>' + s.no + '회차</small>' + esc(s.title) + '</h4><p>🎯 ' + esc(s.goal) + '</p><ul>' + s.activities.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div></section>' +
+      '<section class="tabs__panel" role="tabpanel" data-panel="safety" hidden><h3>준비물</h3><ul class="list-check">' +
+      (function () { var m = []; p.sessions.forEach(function (s) { s.materials.forEach(function (x) { if (m.indexOf(x) === -1) m.push(x); }); }); return (m.length ? m : ['별도 준비물 없음 (모든 재료 제공)']).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); })() +
+      '</ul><h3>안전 수칙</h3><ul class="list-check">' + p.safety.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>' +
+      '<section class="tabs__panel" role="tabpanel" data-panel="evidence" hidden><div class="disclaimer">🌿 연구에서 효과가 확인된 활동을 바탕으로 설계했습니다. 개인에 따라 효과는 다를 수 있습니다.</div><div class="grid" style="grid-template-columns:1fr">' + research.map(researchCard).join('') + '</div><p style="margin-top:20px"><a class="btn btn--ghost btn--sm" href="research.html">연구 근거 전체 보기 →</a></p></section>' +
+      '<section class="tabs__panel" role="tabpanel" data-panel="reviews" hidden><div class="grid" style="grid-template-columns:1fr">' + p.reviews.map(function (r) {
+        return '<blockquote class="review"><p>“' + esc(r.text) + '”</p><cite>— ' + esc(r.who) + (r.temp ? TEMP : '') + '</cite></blockquote>';
+      }).join('') + '</div></section>' +
+      '</div></div>' +
+      '<aside class="booking" aria-label="문의하기">' +
+      '<div class="booking__price">' + esc(p.price) + ' <span style="font-size:.9rem;font-weight:600;color:var(--muted)">/ 맞춤 견적</span>' + TEMP + '</div>' +
+      '<dl><dt>대상</dt><dd>' + esc(ageLabel(p)) + '</dd><dt>회차</dt><dd>' + esc(D.FORMATS[p.format]) + '</dd><dt>정원</dt><dd>' + esc(p.capacity) + '</dd><dt>시간</dt><dd>' + esc(p.duration) + '</dd></dl>' +
+      '<a class="btn btn--kakao btn--block" href="' + SITE.kakao + '" target="_blank" rel="noopener">💬 카카오톡 문의</a>' +
+      '<a class="btn btn--primary btn--block" href="contact.html?program=' + p.id + '#tab-' + (p.school ? 'org' : 'personal') + '">' + (p.school ? '🏫 단체 문의하기' : '✍️ 체험 문의하기') + '</a>' +
+      '<a class="btn btn--ghost btn--block" href="' + SITE.tel + '">📞 ' + esc(SITE.phone) + '</a>' +
+      '<p class="booking__note">문의 후 영업일 1일 이내 연락드려요</p>' +
+      '<div class="booking__bar"><div><strong>' + esc(p.title) + '</strong><span>' + esc(D.FORMATS[p.format]) + ' · 견적 문의</span></div><div class="btns">' +
+      '<a class="btn btn--kakao btn--sm" href="' + SITE.kakao + '" target="_blank" rel="noopener" aria-label="카카오톡 문의">💬</a>' +
+      '<a class="btn btn--primary btn--sm" href="contact.html?program=' + p.id + '#tab-' + (p.school ? 'org' : 'personal') + '">문의하기</a></div></div>' +
+      '</aside></div></div>';
+    $$('.gallery button', main).forEach(function (b) { b.addEventListener('click', function () { openLightbox(p.images, Number(b.getAttribute('data-i')), p.title); }); });
+    var related = L.filterPrograms(D.PROGRAMS, {}).filter(function (x) { return x.id !== p.id && x.ages.some(function (a) { return p.ages.indexOf(a) !== -1; }); });
+    if (!related.length) related = D.PROGRAMS.filter(function (x) { return x.id !== p.id; });
+    var rel = $('#related');
+    if (rel) { rel.innerHTML = related.slice(0, 3).map(programCard).join(''); initCards(rel); }
+  }
+
+  /* ---------- 페이지: 연구 근거 ---------- */
+  function renderResearch() {
+    ['garden', 'forest', 'soil'].forEach(function (t) {
+      var el = $('#research-' + t);
+      if (el) el.innerHTML = D.RESEARCH.filter(function (r) { return r.tab === t; }).map(researchCard).join('');
+    });
+    var refs = $('#research-refs');
+    if (refs) refs.innerHTML = D.RESEARCH.map(function (r) {
+      return '<li><strong>' + esc(r.title) + '</strong> <span class="badge ' + (r.level === '동물실험' ? 'badge--gray' : '') + '">' + esc(r.level) + '</span><br><span style="color:var(--muted)">' + esc(r.subject) + '</span><br>' +
+        '<a href="' + r.url + '" target="_blank" rel="noopener">' + r.url + '</a>' + (r.extraUrl ? '<br><a href="' + r.extraUrl + '" target="_blank" rel="noopener">' + r.extraUrl + '</a>' : '') + '</li>';
+    }).join('');
+  }
+
+  /* ---------- 페이지: 문의 ---------- */
+  function renderContact() {
+    var selects = $$('select[name="program"]');
+    selects.forEach(function (sel) {
+      sel.insertAdjacentHTML('beforeend', D.PROGRAMS.map(function (p) { return '<option value="' + p.id + '">' + p.emoji + ' ' + esc(p.title) + '</option>'; }).join(''));
+      var want = params.get('program');
+      if (L.getProgramById(D.PROGRAMS, want)) sel.value = want;
+    });
+    $$('select[name="format"]').forEach(function (sel) {
+      sel.insertAdjacentHTML('beforeend', Object.keys(D.FORMATS).map(function (k) { return '<option value="' + k + '">' + D.FORMATS[k] + '</option>'; }).join('') + '<option value="custom">잘 모르겠어요 · 상담 후 결정</option>');
+      var p = L.getProgramById(D.PROGRAMS, params.get('program'));
+      if (p) sel.value = p.format;
+    });
+
+    $$('form[data-inquiry]').forEach(function (form) {
+      var type = form.getAttribute('data-inquiry');
+      var original = form.innerHTML;
+      var bind = function () {
+        $$('input, select, textarea', form).forEach(function (el) {
+          el.addEventListener('input', function () { var f = el.closest('.field'); if (f) f.classList.remove('has-error'); });
+          el.addEventListener('change', function () { var f = el.closest('.field') || el.closest('.agree'); if (f) f.classList.remove('has-error'); });
+        });
+        var phone = $('input[name="phone"]', form);
+        if (phone) phone.addEventListener('blur', function () {
+          var d = L.normalizePhone(phone.value);
+          if (/^01\d{8,9}$/.test(d)) phone.value = d.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+        });
+      };
+      bind();
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var values = {};
+        $$('input, select, textarea', form).forEach(function (el) { if (el.name) values[el.name] = el.type === 'checkbox' ? el.checked : el.value; });
+        var r = L.validateInquiry(type, values);
+        $$('.field, .agree', form).forEach(function (f) { f.classList.remove('has-error'); });
+        if (!r.ok) {
+          var first = null;
+          Object.keys(r.errors).forEach(function (name) {
+            var el = form.elements[name];
+            if (!el) return;
+            var wrap = el.closest('.field') || el.closest('.agree');
+            wrap.classList.add('has-error');
+            var msg = $('.field__error', wrap);
+            if (msg) msg.textContent = r.errors[name];
+            el.setAttribute('aria-invalid', 'true');
+            if (!first) first = el;
+          });
+          if (first) { first.focus({ preventScroll: true }); first.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); }
+          return;
+        }
+        form.innerHTML = '<div class="done" role="status"><div class="ico">🌱</div><h3>문의가 접수되었습니다</h3><p>영업일 1일 이내에 ' + esc(values.phone) + '로 연락드릴게요.<br>급하신 경우 카카오톡이나 전화로 문의해 주세요.</p>' +
+          '<small>데모 사이트: 실제로 전송되지 않습니다</small><p style="margin-top:24px"><button class="btn btn--ghost" type="button" data-again>다시 작성하기</button></p></div>';
+        $('[data-again]', form).addEventListener('click', function () { form.innerHTML = original; bind(); renderContactSelectsAgain(form); });
+        form.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      });
+    });
+    function renderContactSelectsAgain(form) {
+      $$('select[name="program"]', form).forEach(function (sel) { if (sel.options.length < 2) sel.insertAdjacentHTML('beforeend', D.PROGRAMS.map(function (p) { return '<option value="' + p.id + '">' + p.emoji + ' ' + esc(p.title) + '</option>'; }).join('')); });
+      $$('select[name="format"]', form).forEach(function (sel) { if (sel.options.length < 2) sel.insertAdjacentHTML('beforeend', Object.keys(D.FORMATS).map(function (k) { return '<option value="' + k + '">' + D.FORMATS[k] + '</option>'; }).join('') + '<option value="custom">잘 모르겠어요 · 상담 후 결정</option>'); });
+    }
+
+    // FAQ
+    var input = $('#faq-search'), chips = $('#faq-chips'), list = $('#faq-list');
+    if (input) {
+      var cat = '전체';
+      var cats = ['전체', '프로그램', '비용', '안전', '위치·교통', '단체'];
+      var draw = function () {
+        chips.innerHTML = cats.map(function (c) { return '<button class="chip" type="button" aria-pressed="' + (c === cat) + '" data-c="' + c + '">' + c + '</button>'; }).join('');
+        var r = L.searchFaq(D.FAQS, input.value, cat);
+        list.innerHTML = r.length ? r.map(faqItem).join('') :
+          '<div class="empty"><div class="ico">🤔</div><h3>찾는 답이 없나요?</h3><p>카카오톡으로 물어보시면 바로 답해 드릴게요.</p><a class="btn btn--kakao" href="' + SITE.kakao + '" target="_blank" rel="noopener">💬 카카오톡으로 물어보기</a></div>';
+      };
+      input.addEventListener('input', draw);
+      chips.addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (b) { cat = b.getAttribute('data-c'); draw(); } });
+      draw();
+    }
+  }
+
+  /* ---------- 공통: 연락처 바인딩 ---------- */
+  function bindSiteValues() {
+    $$('[data-site]').forEach(function (el) {
+      var k = el.getAttribute('data-site');
+      if (k === 'tel') el.href = SITE.tel;
+      else if (k === 'kakao') { el.href = SITE.kakao; el.target = '_blank'; el.rel = 'noopener'; }
+      else el.textContent = SITE[k];
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+  renderChrome();
+  bindSiteValues();
+  var PAGES = { home: renderHome, programs: renderPrograms, program: renderProgram, research: renderResearch, contact: renderContact };
+  if (PAGES[page]) PAGES[page]();
+  initTabs(document);
+  initCards(document);
+  initReveal(document);
+  window.GF_UI = { programCard: programCard, openLightbox: openLightbox };
+})();

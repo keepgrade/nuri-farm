@@ -72,6 +72,29 @@ test('validateInquiry treats whitespace-only as empty', () => {
   assert.strictEqual(L.validateInquiry('personal', { name: '   ' }).errors.name, '필수 항목이에요');
 });
 
+test('safeStorage works when localStorage throws', () => {
+  const desc = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new Error('blocked'); } });
+  try {
+    assert.doesNotThrow(() => L.safeStorage.set('x', [1]));
+    assert.strictEqual(L.safeStorage.get('x', 'd'), 'd');
+  } finally {
+    if (desc) Object.defineProperty(globalThis, 'localStorage', desc); else delete globalThis.localStorage;
+  }
+});
+
+test('safeStorage round-trips JSON when storage works', () => {
+  const mem = {};
+  const desc = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = v; } } });
+  try {
+    L.safeStorage.set('likes', ['a']);
+    assert.deepStrictEqual(L.safeStorage.get('likes', []), ['a']);
+  } finally {
+    if (desc) Object.defineProperty(globalThis, 'localStorage', desc); else delete globalThis.localStorage;
+  }
+});
+
 test('formatCount', () => {
   assert.strictEqual(L.formatCount(1200), '1,200');
   assert.strictEqual(L.formatCount(12), '12');

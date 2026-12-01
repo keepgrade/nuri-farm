@@ -127,6 +127,17 @@ p { margin: 0 0 1em; }
 .menu-open .menu-btn span { background: transparent; }
 .menu-open .menu-btn span::before { transform: translateY(7px) rotate(45deg); }
 .menu-open .menu-btn span::after { transform: translateY(-7px) rotate(-45deg); }
+.header--dark:not(.is-scrolled) .logo,
+.header--dark:not(.is-scrolled) .nav a { color: var(--cream); }
+.header--dark:not(.is-scrolled) .nav a:hover { background: rgba(250, 246, 238, .12); }
+.header--dark:not(.is-scrolled) .menu-btn span,
+.header--dark:not(.is-scrolled) .menu-btn span::before,
+.header--dark:not(.is-scrolled) .menu-btn span::after { background: var(--cream); }
+.header--dark:not(.is-scrolled) .header__cta { background: var(--forsythia); color: var(--ink); }
+.menu-open .header { background: var(--cream); }
+.menu-open .header .logo { color: var(--pine); }
+.menu-open .header .menu-btn span::before, .menu-open .header .menu-btn span::after { background: var(--ink); }
+.pcard__info { display: block; }
 .mobile-menu { position: fixed; inset: var(--header-h) 0 0 0; background: var(--cream); z-index: 49; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; transform: translateY(-8px); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s var(--ease); }
 .menu-open .mobile-menu { opacity: 1; transform: none; pointer-events: auto; }
 .mobile-menu a { padding: 16px 8px; font-size: 1.2rem; font-weight: 700; border-bottom: 1px solid var(--line); }
