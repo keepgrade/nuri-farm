@@ -5,8 +5,8 @@ var GF_DATA = (function () {
 
   var SITE = {
     name: '누리팜에듀텍',
-    phone: '031-000-0000',
-    tel: 'tel:0310000000',
+    phone: '010-9780-7601',
+    tel: 'tel:01097807601',
     kakao: 'https://pf.kakao.com/_NURIFARM/chat',
     address: '경기도 안성시 샛터길 87',
     hours: '평일 09:00–18:00 · 주말 체험 운영',
