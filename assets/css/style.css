@@ -467,6 +467,17 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 .done .ico { width: 80px; height: 80px; margin: 0 auto 20px; border-radius: 50%; display: grid; place-items: center; font-size: 2.2rem; background: var(--sprout-10); animation: pop .6s var(--ease); }
 .done small { display: block; margin-top: 8px; color: var(--muted); }
 
+/* ---------- 트렌드 · 몸으로 배우기 ---------- */
+.trend { display: flex; flex-direction: column; padding: 26px 24px; border-radius: var(--radius-lg); background: var(--white); box-shadow: var(--shadow-sm); transition: transform .3s var(--ease), box-shadow .3s; }
+.trend:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.trend__ico { font-size: 1.8rem; margin-bottom: 10px; }
+.trend__fig { display: inline-block; align-self: flex-start; padding: 4px 10px; border-radius: 8px; background: var(--forsythia-20); color: #6B5100; font-weight: 800; font-size: .85rem; margin-bottom: 10px; }
+.trend p { color: var(--muted); font-size: .94rem; }
+.learn-proof { display: grid; gap: 16px; grid-template-columns: 1fr; margin: 32px 0; }
+@media (min-width: 768px) { .learn-proof { grid-template-columns: 1fr 1fr; } }
+.learn-proof .stat { box-shadow: var(--shadow-sm); }
+.section--pine .learn-proof .stat { color: var(--ink); }
+
 /* ---------- 생기부 연계 ---------- */
 .record-grid { display: grid; gap: 16px; grid-template-columns: 1fr; margin-bottom: 20px; }
 @media (min-width: 640px) { .record-grid { grid-template-columns: 1fr 1fr; } }

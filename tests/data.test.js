@@ -38,7 +38,7 @@ test('FAQS covers 5 categories with 3-4 each', () => {
 });
 
 test('no copy contains 치료|완치|의학적으로 증명', () => {
-  const s = JSON.stringify([D.PROGRAMS, D.RESEARCH, D.FAQS, D.CASES, D.EDUTECH]);
+  const s = JSON.stringify([D.PROGRAMS, D.RESEARCH, D.FAQS, D.CASES, D.EDUTECH, D.TRENDS, D.LEARNING]);
   assert.ok(!/치료|완치|의학적으로 증명/.test(s), s.match(/.{20}(치료|완치|의학적으로 증명).{20}/)?.[0]);
 });
 
@@ -71,4 +71,31 @@ test('every school program has a record (생기부 연계) with areas, subjects,
 test('record copy never promises guaranteed entry or admissions', () => {
   const s = JSON.stringify(D.PROGRAMS.map((p) => p.record || {}));
   assert.ok(!/보장|무조건|입시에 유리|합격/.test(s), s.match(/.{15}(보장|무조건|입시에 유리|합격).{15}/)?.[0]);
+});
+
+test('RESEARCH has 10 studies, valid tabs, https sources, unique ids', () => {
+  const tabs = ['garden', 'forest', 'soil', 'learning', 'carefarm'];
+  assert.strictEqual(D.RESEARCH.length, 10);
+  assert.strictEqual(new Set(D.RESEARCH.map((r) => r.id)).size, 10);
+  for (const r of D.RESEARCH) {
+    assert.ok(tabs.includes(r.tab), `${r.id}: ${r.tab}`);
+    assert.match(r.url, /^https:\/\//, r.id);
+    assert.ok(r.level && r.subject && r.summary, r.id);
+  }
+  for (const t of tabs) assert.ok(D.RESEARCH.some((r) => r.tab === t), `empty tab ${t}`);
+});
+
+test('TRENDS lists 4 trends each with a figure and https source', () => {
+  assert.strictEqual(D.TRENDS.length, 4);
+  for (const t of D.TRENDS) {
+    assert.ok(t.title && t.summary && t.figure && t.icon, t.title);
+    assert.match(t.url, /^https:\/\//, t.title);
+  }
+});
+
+test('LEARNING concept has 4 steps and 4 bio-farm knowledge areas linked to programs', () => {
+  assert.strictEqual(D.LEARNING.steps.length, 4);
+  assert.strictEqual(D.LEARNING.areas.length, 4);
+  const ids = new Set(D.PROGRAMS.map((p) => p.id));
+  for (const a of D.LEARNING.areas) for (const p of a.programs) assert.ok(ids.has(p), `${a.title}: ${p}`);
 });

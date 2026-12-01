@@ -61,6 +61,85 @@ var GF_DATA = (function () {
     },
   ];
 
+  RESEARCH.push(
+    {
+      id: 'school-garden-academic', tab: 'learning', level: '체계적 문헌고찰',
+      title: '학교 텃밭 활동과 학업 성취',
+      subject: '1990–2010년 연구 48편 종합 · Review of Educational Research (2013)',
+      summary: '학교 텃밭 활동은 학업 성취에 대체로 긍정적인 영향을 보였고, 그중 과학 과목에서 효과가 가장 컸으며 수학·언어가 뒤를 이었습니다. 연구 설계의 엄밀성은 더 보완이 필요하다고 지적했습니다.',
+      url: 'https://journals.sagepub.com/doi/10.3102/0034654313475824',
+    },
+    {
+      id: 'active-learning', tab: 'learning', level: '메타분석',
+      title: '듣기만 하는 수업 vs 직접 참여하는 수업',
+      subject: '연구 225편 종합 · 대학 과학·공학·수학 수업 · PNAS (2014)',
+      summary: '학생이 직접 참여하는 능동 학습에서 시험 성적이 약 0.5 표준편차 높았고, 낙제율은 강의식 33.8%에서 능동 학습 21.8%로 낮았습니다. 대학 수업 대상 연구이지만, “몸으로 참여할 때 더 잘 배운다”는 원리를 보여 줍니다.',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4060654/',
+    },
+    {
+      id: 'garden-veg', tab: 'learning', level: '메타분석',
+      title: '직접 기른 채소는 더 잘 먹는다',
+      subject: '학령기 아동 대상 연구 종합 · HortTechnology (2012)',
+      summary: '텃밭에서 직접 기르는 활동은 아이들의 채소 섭취를 늘렸지만, 교실에서 영양 지식만 가르친 프로그램의 효과는 미미했습니다. 아는 것보다 해 본 경험이 행동을 바꾼다는 결과입니다.',
+      url: 'https://doi.org/10.21273/HORTTECH.22.4.430',
+    },
+    {
+      id: 'green-attention', tab: 'forest', level: '대규모 관찰연구',
+      title: '초록 공간과 아이들의 주의집중',
+      subject: '미국 아동 약 12,000명 추적 데이터(ABCD) · 미국 워싱턴대 (2026)',
+      summary: '사는 곳 가까이에 녹지가 많을수록 아이들이 객관적인 주의력 검사에서 더 좋은 결과를 보였습니다. 녹지에 있으면서 SNS를 하면 회복 효과가 약해진다는 점도 함께 보고했습니다.',
+      url: 'https://source.washu.edu/?p=734665',
+    },
+    {
+      id: 'rda-carefarm', tab: 'carefarm', level: '국내 실증 (전후 비교)',
+      title: '농촌진흥청 치유농업 프로그램 실증',
+      subject: '위기 청소년·스트레스 고위험 대학생 · 각 12회 식물·텃밭 활동 · 농촌진흥청',
+      summary: '위기 청소년 대상 12회 식물 활동 후 우울 점수가 39.2% 줄고 학교 적응력이 높아졌습니다. 스트레스 고위험 대학생 대상 12회 텃밭 프로그램 후에는 스트레스 점수가 48.9% 낮아졌습니다. 대조군 없는 전후 비교라 일반화에는 주의가 필요합니다.',
+      url: 'https://m.korea.kr/briefing/pressReleaseView.do?newsId=156532935',
+      extraUrl: 'https://m.korea.kr/briefing/pressReleaseView.do?newsId=156564607',
+    }
+  );
+
+  /* 원예·농업 트렌드 */
+  var TRENDS = [
+    {
+      icon: '🏡', title: '치유농업의 제도화', figure: '2021 · 치유농업법 시행',
+      summary: '「치유농업 연구개발 및 육성에 관한 법률」이 시행되며 치유농업사 국가자격이 생겼고, 2025년에는 우수 치유농업시설 인증제가 처음 도입됐습니다. 농업이 ‘먹거리 생산’을 넘어 마음 건강 서비스로 확장되고 있습니다.',
+      url: 'https://www.rda.go.kr/webzine/2021/04/sub1-4.html',
+    },
+    {
+      icon: '🪴', title: '반려식물의 시대', figure: '100억 → 1조 원',
+      summary: '가정용 식물재배기 시장은 2019년 약 100억 원에서 2025년 약 1조 원 규모로 커질 전망입니다. 경기도는 2025–2029 반려식물 활성화 기본계획을 세우고 반려식물 교육을 운영하고 있습니다.',
+      url: 'https://nongup.gg.go.kr/wp-content/uploads/sites/2/2025/01/2025년-경기도-반려식물-활성화-및-산업-지원시행계획.pdf',
+    },
+    {
+      icon: '🤖', title: '스마트농업 인재 양성', figure: '2025–2029 · 국가 기본계획',
+      summary: '정부는 제1차 스마트농업 육성 기본계획을 세우고 스마트농업관리사 자격 도입과 전문 교육기관 지정을 추진하고 있습니다. 데이터와 센서로 농사짓는 역량이 미래 진로가 되고 있습니다.',
+      url: 'https://www.mafra.go.kr/bbs/home/792/572703/artclView.do',
+    },
+    {
+      icon: '🌍', title: '웰빙을 위한 원예', figure: '실내식물 시장 연 4.4% 성장',
+      summary: '세계 실내식물 시장은 2021년 61억 달러에서 2029년 86억 달러로 성장할 전망입니다. 해외 원예 단체들도 식물을 집과 학교, 일터의 웰빙 요소로 주목하고 있습니다.',
+      url: 'https://phsonline.org/for-gardeners/gardeners-blog/2025-gardening-trends',
+    },
+  ];
+
+  /* 몸으로 배우는 바이오팜 학습 콘셉트 */
+  var LEARNING = {
+    steps: [
+      { icon: '👀', title: '관찰하기', desc: '흙 속 생물, 뿌리, 잎의 변화를 돋보기와 눈으로 직접 봅니다.' },
+      { icon: '🙌', title: '만지고 기르기', desc: '흙을 배합하고, 씨앗과 묘목을 심고, 물과 햇빛을 조절합니다.' },
+      { icon: '📊', title: '기록하고 분석하기', desc: '관찰 일지와 센서 데이터로 변화를 기록하고 이유를 찾습니다.' },
+      { icon: '🗣️', title: '나누고 돌아보기', desc: '발표와 마음 기록으로 배운 것과 달라진 나를 정리합니다.' },
+    ],
+    areas: [
+      { icon: '🟫', title: '토양 과학', desc: '흙의 구성, 배수와 통기, 좋은 흙의 조건', programs: ['my-pot', 'little-soil'] },
+      { icon: '🦠', title: '흙 속 미생물·바이오', desc: '분해자와 미생물, 퇴비가 만들어지는 생명 순환', programs: ['soil-friends'] },
+      { icon: '🌱', title: '식물 생장', desc: '광합성, 뿌리와 잎의 역할, 생장 조건 실험', programs: ['adopt-tree', 'ai-garden'] },
+      { icon: '♻️', title: '생태와 지속가능성', desc: '숲 생태계, 탄소와 나무, 지속가능한 농업', programs: ['forest-pause', 'family-farmer'] },
+    ],
+  };
+
   var s = function (no, title, goal, activities, materials) {
     return { no: no, title: title, goal: goal, activities: activities, materials: materials || [] };
   };
@@ -133,7 +212,7 @@ var GF_DATA = (function () {
         s(12, '나무 이야기 발표회', '성취를 나누고 마무리한다', ['나무 이야기 발표', '수료증·나무 사진 카드 전달'], []),
       ],
       safety: ['삽·전정가위 등 도구는 시범 후 짝 활동으로만 사용합니다', '야외 활동 전 날씨·진드기 안전 교육을 합니다', '여름철에는 그늘 휴식과 물 마시기 시간을 지정합니다', '응급 처치 키트와 비상 연락망을 갖춥니다'],
-      researchIds: ['ms-12', 'forest-meta', 'kids-activities-2024'],
+      researchIds: ['ms-12', 'school-garden-academic', 'forest-meta', 'kids-activities-2024'],
       reviews: [{ who: '가온고등학교 2학년 학생', text: '시험 기간에도 나무 보러 가는 시간이 제일 기다려졌어요. 내 나무에 새잎 난 날 사진을 아직도 갖고 있어요.', temp: true }],
     },
     {
@@ -150,7 +229,7 @@ var GF_DATA = (function () {
         s(4, '우리 텃밭 데이터 발표회', '배운 것을 나누고 성찰한다', ['수확과 성장 비교', '데이터 스토리 발표', '나의 마음 변화 돌아보기'], []),
       ],
       safety: ['전자 기기는 방수 케이스에 넣어 사용합니다', '학생 사진·데이터는 수업 목적 외에 쓰지 않으며 학기 후 삭제합니다', '화면 사용 시간은 회당 30분 이내로 제한하고 나머지는 흙 활동으로 채웁니다'],
-      researchIds: ['kids-activities-2024', 'ms-12'],
+      researchIds: ['active-learning', 'school-garden-academic', 'kids-activities-2024'],
       reviews: [{ who: '중학교 정보 교사', text: '코딩 수업보다 아이들이 훨씬 몰입했어요. 데이터가 진짜 내 식물 이야기라서 그런 것 같아요.', temp: true }],
     },
     {
@@ -167,7 +246,7 @@ var GF_DATA = (function () {
         s(4, '나에게 쓰는 편지', '쉼을 일상으로 가져간다', ['숲 명상 걷기', '3개월 뒤 나에게 편지 쓰기'], []),
       ],
       safety: ['코스는 경사가 완만한 산책로만 사용합니다', '진드기 예방 복장을 안내합니다', '참여를 원하지 않는 활동은 언제든 쉬어도 됩니다'],
-      researchIds: ['forest-meta', 'ms-12'],
+      researchIds: ['forest-meta', 'rda-carefarm', 'green-attention', 'ms-12'],
       reviews: [{ who: '중학교 상담교사', text: '말이 없던 학생이 마지막 날 편지를 읽어 주겠다고 해서 모두 놀랐어요.', temp: true }],
     },
     {
@@ -181,7 +260,7 @@ var GF_DATA = (function () {
         s(1, '우리 가족 농부의 하루', '가족이 함께 몸으로 자연을 경험한다', ['제철 텃밭 수확', '나뭇가지·솔방울 공예', '가족 화분 함께 만들기', '수확물 나눠 담기'], ['장화 또는 운동화', '모자']),
       ],
       safety: ['영유아 동반 시 별도 놀이 공간을 운영합니다', '농기구는 보호자와 함께 사용합니다', '우천 시 실내 온실 프로그램으로 대체합니다'],
-      researchIds: ['kids-activities-2024', 'forest-meta'],
+      researchIds: ['garden-veg', 'kids-activities-2024', 'forest-meta'],
       reviews: [{ who: '초등 2학년·5세 남매 가족', text: '아이들보다 저희 부부가 더 힐링하고 왔어요. 수확한 상추로 저녁까지 해 먹었습니다.', temp: true }],
     },
   ];
@@ -280,7 +359,7 @@ var GF_DATA = (function () {
 
   PROGRAMS.forEach(function (p) { if (RECORDS[p.id]) p.record = RECORDS[p.id]; });
 
-  return { EDUTECH: EDUTECH, SITE: SITE, CATEGORIES: CATEGORIES, CATEGORY_ICONS: CATEGORY_ICONS, FORMATS: FORMATS, PROGRAMS: PROGRAMS, RESEARCH: RESEARCH, FAQS: FAQS, CASES: CASES };
+  return { TRENDS: TRENDS, LEARNING: LEARNING, EDUTECH: EDUTECH, SITE: SITE, CATEGORIES: CATEGORIES, CATEGORY_ICONS: CATEGORY_ICONS, FORMATS: FORMATS, PROGRAMS: PROGRAMS, RESEARCH: RESEARCH, FAQS: FAQS, CASES: CASES };
 })();
 
 if (typeof module !== 'undefined') module.exports = GF_DATA;

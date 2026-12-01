@@ -284,11 +284,20 @@
   function researchCard(r) {
     var animal = r.level === '동물실험';
     return '<article class="evidence reveal' + (animal ? ' evidence--animal' : '') + '">' +
-      '<div><span class="badge ' + (animal ? 'badge--gray' : r.level === '예비연구' ? 'badge--yellow' : '') + '">' + esc(r.level) + '</span></div>' +
+      '<div><span class="badge ' + (animal ? 'badge--gray' : (r.level === '예비연구' || r.level.indexOf('전후 비교') !== -1) ? 'badge--yellow' : '') + '">' + esc(r.level) + '</span></div>' +
       '<h3>' + esc(r.title) + '</h3><div class="evidence__subject">' + esc(r.subject) + '</div>' +
       (animal ? '<div class="evidence__warn">🐭 동물실험 결과입니다. 아직 사람을 대상으로 확인된 연구는 없어요.</div>' : '') +
       '<p>' + esc(r.summary) + '</p>' +
       '<a class="evidence__link" href="' + r.url + '" target="_blank" rel="noopener">원문 보기 ↗</a></article>';
+  }
+  function trendCard(t, i) {
+    return '<article class="trend reveal" data-delay="' + ((i || 0) % 4) + '"><div class="trend__ico" aria-hidden="true">' + t.icon + '</div>' +
+      '<div class="trend__fig">' + esc(t.figure) + '</div><h3>' + esc(t.title) + '</h3><p>' + esc(t.summary) + '</p>' +
+      '<a class="evidence__link" href="' + t.url + '" target="_blank" rel="noopener">출처 보기 ↗</a></article>';
+  }
+  function learnArea(a, i) {
+    var progs = a.programs.map(function (id) { var p = L.getProgramById(D.PROGRAMS, id); return p ? '<a class="badge" href="program.html?id=' + id + '">' + p.emoji + ' ' + esc(p.title) + '</a>' : ''; }).join(' ');
+    return '<article class="tech reveal" data-delay="' + ((i || 0) % 4) + '"><div class="tech__ico" aria-hidden="true">' + a.icon + '</div><h3>' + esc(a.title) + '</h3><p>' + esc(a.desc) + '</p><div class="tech__progs">' + progs + '</div></article>';
   }
   function recordPanel(p) {
     var r = p.record;
@@ -335,6 +344,11 @@
     draw('all');
     var c = D.CASES[0];
     $('#home-case-img').src = c.images[0];
+    var steps = $('#learn-steps'), areas = $('#learn-areas');
+    if (steps) steps.innerHTML = D.LEARNING.steps.map(function (s, i) {
+      return '<div class="step reveal" data-delay="' + i + '"><div class="step__no">' + s.icon + ' STEP 0' + (i + 1) + '</div><h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p></div>';
+    }).join('');
+    if (areas) areas.innerHTML = D.LEARNING.areas.map(learnArea).join('');
     var tech = $('#home-tech');
     if (tech) tech.innerHTML = D.EDUTECH.map(techCard).join('');
     $('#home-faq').innerHTML = D.FAQS.filter(function (_, i) { return [0, 4, 7, 11, 13].indexOf(i) !== -1; }).map(faqItem).join('');
@@ -468,10 +482,12 @@
 
   /* ---------- 페이지: 연구 근거 ---------- */
   function renderResearch() {
-    ['garden', 'forest', 'soil'].forEach(function (t) {
+    ['garden', 'forest', 'soil', 'learning', 'carefarm'].forEach(function (t) {
       var el = $('#research-' + t);
       if (el) el.innerHTML = D.RESEARCH.filter(function (r) { return r.tab === t; }).map(researchCard).join('');
     });
+    var tr = $('#research-trends');
+    if (tr) tr.innerHTML = D.TRENDS.map(trendCard).join('');
     var refs = $('#research-refs');
     if (refs) refs.innerHTML = D.RESEARCH.map(function (r) {
       return '<li><strong>' + esc(r.title) + '</strong> <span class="badge ' + (r.level === '동물실험' ? 'badge--gray' : '') + '">' + esc(r.level) + '</span><br><span style="color:var(--muted)">' + esc(r.subject) + '</span><br>' +
