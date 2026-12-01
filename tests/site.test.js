@@ -99,7 +99,7 @@ test('every page has Open Graph tags with absolute image URL for KakaoTalk previ
     const h = read(p);
     assert.match(h, /<meta property="og:title" content="[^"]+">/, p + ' og:title');
     assert.match(h, /<meta property="og:description" content="[^"]+">/, p + ' og:description');
-    assert.match(h, /<meta property="og:image" content="https:\/\/nurifarm-edutech\.netlify\.app\/assets\/img\/[^"]+">/, p + ' og:image');
+    assert.match(h, /<meta property="og:image" content="https:\/\/keepgrade\.github\.io\/gaon-farm\/assets\/img\/[^"]+">/, p + ' og:image');
   }
 });
 
