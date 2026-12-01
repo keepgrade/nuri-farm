@@ -908,3 +908,47 @@ details.evidence-more p { margin: 6px 0 !important; font-size: .9rem; color: #3B
 .pipeline span small { display: block; font-weight: 500; font-size: .72rem; opacity: .8; }
 .pipeline i { font-style: normal; color: var(--sprout); font-weight: 800; }
 .partner__sub { font-size: .78rem; font-weight: 700; color: var(--muted); margin-left: 4px; }
+
+/* 해외 사례 */
+.ov { display: flex; flex-direction: column; gap: 10px; padding: 24px 22px; border-radius: var(--radius-lg); background: var(--white); box-shadow: var(--shadow-sm); min-width: 0; }
+.ov__top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ov__flag { font-size: 1.6rem; line-height: 1; }
+.ov__country { font-weight: 800; color: var(--pine); font-size: .82rem; padding: 3px 10px; border-radius: 999px; background: var(--cream); }
+.ov__top .badge { margin-left: auto; }
+.ov h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+.ov__model { margin: 0; color: var(--muted); font-size: .93rem; }
+.ov__stats { list-style: none; margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--cream); font-size: .86rem; font-weight: 700; }
+.ov__stats li { padding: 2px 0 2px 14px; position: relative; }
+.ov__stats li::before { content: ''; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--sprout); }
+.ov__lesson { padding: 10px 12px; border-left: 3px solid var(--forsythia); background: var(--forsythia-20); border-radius: 0 10px 10px 0; }
+.ov__lesson span { font-size: .74rem; font-weight: 800; color: var(--pine); }
+.ov__lesson p { margin: 2px 0 0; font-size: .9rem; }
+.ov__links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.ov-insight { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+.ov-insight div { padding: 16px; border-radius: 14px; background: var(--white); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 4px; }
+.ov-insight b { color: var(--pine); }
+.ov-insight span { color: var(--muted); font-size: .86rem; }
+.ov-gap { margin-top: 28px; display: flex; gap: 14px; align-items: flex-start; padding: 20px 22px; border-radius: var(--radius-lg); background: var(--pine); color: var(--cream); }
+.ov-gap span { flex: 0 0 auto; padding: 3px 10px; border-radius: 6px; background: var(--forsythia); color: var(--ink); font-size: .78rem; font-weight: 800; }
+.ov-gap p { margin: 0; }
+@media (max-width: 860px) { .ov-insight { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ov-gap { flex-direction: column; } }
+
+/* 정부 위탁기관 로드맵 */
+.gov-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 24px 0 16px; counter-reset: g; }
+.gov-step { position: relative; padding: 20px; border-radius: var(--radius-lg); background: var(--white); box-shadow: var(--shadow-sm); border-top: 4px solid var(--sprout); display: flex; flex-direction: column; gap: 6px; }
+.gov-step--goal { border-top-color: var(--forsythia); background: #FFFBEA; }
+.gov-step__yr { font-weight: 800; color: var(--sprout); font-variant-numeric: tabular-nums; }
+.gov-step b { font-size: 1.12rem; color: var(--pine); }
+.gov-step p { margin: 0; color: var(--muted); font-size: .92rem; }
+.gov-step small { margin-top: auto; font-weight: 700; color: var(--pine); }
+.gov-world { display: flex; gap: 12px; align-items: flex-start; padding: 14px 18px; border-radius: 12px; background: var(--cream); margin-bottom: 16px; }
+.gov-world span { flex: 0 0 auto; padding: 2px 8px; border-radius: 6px; background: var(--pine); color: var(--cream); font-size: .74rem; font-weight: 800; margin-top: 3px; }
+.gov-world p { margin: 0; }
+.gov-world a { color: var(--sprout); font-weight: 700; }
+@media (max-width: 760px) { .gov-steps { grid-template-columns: 1fr; } .gov-world { flex-direction: column; } }
+
+/* 참고문헌 분야 묶음 */
+.refs .refs__group { counter-increment: none; background: none; box-shadow: none; border-radius: 0; margin: 20px 0 0; padding: 8px 0 6px; border-bottom: 2px solid var(--pine); font-weight: 800; color: var(--pine); font-size: 1.02rem; }
+.refs .refs__group:first-child { margin-top: 0; }
+.refs .refs__group small { color: var(--muted); font-weight: 700; margin-left: 6px; }
+.refs .refs__group::before { content: none; }

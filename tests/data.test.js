@@ -73,10 +73,10 @@ test('record copy never promises guaranteed entry or admissions', () => {
   assert.ok(!/보장|무조건|입시에 유리|합격/.test(s), s.match(/.{15}(보장|무조건|입시에 유리|합격).{15}/)?.[0]);
 });
 
-test('RESEARCH has 10 studies, valid tabs, https sources, unique ids', () => {
+test('RESEARCH has 30+ studies, valid tabs, https sources, unique ids', () => {
   const tabs = ['garden', 'forest', 'soil', 'learning', 'carefarm'];
-  assert.strictEqual(D.RESEARCH.length, 10);
-  assert.strictEqual(new Set(D.RESEARCH.map((r) => r.id)).size, 10);
+  assert.ok(D.RESEARCH.length >= 30, String(D.RESEARCH.length));
+  assert.strictEqual(new Set(D.RESEARCH.map((r) => r.id)).size, D.RESEARCH.length);
   for (const r of D.RESEARCH) {
     assert.ok(tabs.includes(r.tab), `${r.id}: ${r.tab}`);
     assert.match(r.url, /^https:\/\//, r.id);
@@ -98,4 +98,12 @@ test('LEARNING concept has 4 steps and 4 bio-farm knowledge areas linked to prog
   assert.strictEqual(D.LEARNING.areas.length, 4);
   const ids = new Set(D.PROGRAMS.map((p) => p.id));
   for (const a of D.LEARNING.areas) for (const p of a.programs) assert.ok(ids.has(p), `${a.title}: ${p}`);
+});
+
+test('OVERSEAS cases have https sources and lessons', () => {
+  assert.ok(D.OVERSEAS.length >= 8);
+  for (const c of D.OVERSEAS) {
+    assert.match(c.url, /^https:\/\//, c.id);
+    assert.ok(c.name && c.country && c.model && c.lesson && c.stats.length >= 2, c.id);
+  }
 });

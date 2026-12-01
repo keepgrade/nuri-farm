@@ -100,6 +100,199 @@ var GF_DATA = (function () {
     }
   );
 
+  /* 흙·나무 연구 확장 (2026-12 확인) */
+  RESEARCH.push.apply(RESEARCH, [
+    {
+      "id": "soil-daycare-2020",
+      "tab": "soil",
+      "level": "준실험연구",
+      "title": "어린이집 마당에 숲 흙을 깔았더니 — 피부 미생물과 면역 지표의 변화",
+      "subject": "핀란드 어린이집 10곳 · 3–5세 75명 · 28일 · Science Advances (2020)",
+      "summary": "마당에 숲 바닥 흙과 잔디를 깔고 28일간 놀게 하자 아이들의 피부 미생물 다양성이 늘고, 면역 조절과 관련된 혈액 지표(IL-10, 조절 T세포 등)가 높아졌습니다. 연구진은 예비적인 결과라고 밝혔습니다.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7556828/"
+    },
+    {
+      "id": "soil-daycare-2021",
+      "tab": "soil",
+      "level": "준실험연구",
+      "title": "2년간의 “생물다양성 마당”과 도시 아이들의 미생물",
+      "subject": "핀란드 도시 어린이집 · 2년 추적 · Environment International (2021)",
+      "summary": "흙과 식물이 풍부한 마당에서 2년을 보낸 아이들은 일반 어린이집 아이들보다 피부의 유익한 미생물이 많고, 잠재적 병원성 세균의 비율은 낮았습니다.",
+      "url": "https://doi.org/10.1016/j.envint.2021.106811"
+    },
+    {
+      "id": "biodiversity-2012",
+      "tab": "soil",
+      "level": "관찰연구",
+      "title": "자연과 멀어질수록 면역 균형도 약해진다 — 생물다양성 가설",
+      "subject": "핀란드 청소년 무작위 표본 · PNAS (2012)",
+      "summary": "알레르기 체질이 있는 청소년은 집 주변 자연의 생물다양성과 피부 미생물 다양성이 모두 낮았습니다. 흙·식물과의 접촉 감소가 면역 조절에 불리할 수 있다는 ‘생물다양성 가설’의 핵심 근거입니다.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3361383/"
+    },
+    {
+      "id": "amish-2016",
+      "tab": "soil",
+      "level": "관찰연구",
+      "title": "흙과 가축 곁에서 자란 아이들 — 아미시와 후터라이트 비교",
+      "subject": "미국 농촌 아동 60명 · 동물실험 병행 · New England Journal of Medicine (2016)",
+      "summary": "유전 배경이 비슷해도 전통 농사를 짓는 아미시 아이들의 천식 유병률은 후터라이트 아이들의 약 4분의 1이었습니다. 아미시 집 먼지에는 미생물 성분이 6.8배 많았고, 이 먼지는 쥐 실험에서 알레르기성 기도 반응을 억제했습니다.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5137793/"
+    },
+    {
+      "id": "farm-microbe-2011",
+      "tab": "soil",
+      "level": "관찰연구",
+      "title": "다양한 농장 미생물에 노출된 아이일수록 천식 위험이 낮았다",
+      "subject": "유럽 농촌 아동 대규모 연구 2건(PARSIFAL·GABRIELA) · NEJM (2011)",
+      "summary": "농장에서 자란 아이들은 더 다양한 환경 미생물에 노출되어 있었고, 노출된 미생물이 다양할수록 천식 위험이 낮았습니다.",
+      "url": "https://doi.org/10.1056/NEJMoa1007302"
+    },
+    {
+      "id": "farm-early-2001",
+      "tab": "soil",
+      "level": "관찰연구",
+      "title": "어릴수록, 오래 자연과 닿을수록 — 농장 노출 시기와 알레르기",
+      "subject": "오스트리아·독일·스위스 6–13세 2,618명 · The Lancet (2001)",
+      "summary": "1세 이전부터 축사·농장 환경에 노출된 아이들은 늦게 노출된 아이들보다 천식(1% 대 11%)과 알레르기가 적었고, 5세까지 노출이 이어진 경우 가장 낮았습니다. 일찍, 꾸준히 자연과 닿는 경험이 중요하다는 근거입니다.",
+      "url": "https://doi.org/10.1016/S0140-6736(01)06252-3"
+    },
+    {
+      "id": "play-grow-2020",
+      "tab": "soil",
+      "level": "무작위대조연구",
+      "title": "10주 자연 놀이 — 자연 연결감은 높아지고, 짜증은 줄었다",
+      "subject": "홍콩 2–5세 54가족 · 주 1회 10주 · Scientific Reports (2020)",
+      "summary": "공원에서 흙·식물과 노는 10주 프로그램 뒤 아이들의 자연 연결감이 유의하게 높아지고, 부모가 보고한 스트레스(화내는 빈도)가 줄었습니다. 장내 미생물 변화도 관찰됐지만 기전은 더 확인이 필요합니다.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7738543/"
+    },
+    {
+      "id": "kr-soil-play-2009",
+      "tab": "soil",
+      "level": "국내 실험연구",
+      "title": "흙놀이가 유아의 자연친화적 태도와 감성에 미치는 영향",
+      "subject": "만 5세 유아 50명 · 실험·통제집단 · 아동학회지 (2009) · 소규모 연구",
+      "summary": "흙놀이 프로그램에 참여한 유아는 통제집단보다 자연친화적 태도와 정서지능이 더 많이 향상됐습니다.",
+      "url": "https://koreascience.kr/article/JAKO200927964151502.page"
+    },
+    {
+      "id": "dk-green-2019",
+      "tab": "forest",
+      "level": "대규모 관찰연구",
+      "title": "어린 시절 초록이 많을수록 이후 정신건강 위험이 낮았다",
+      "subject": "덴마크 약 100만 명 · 출생–10세 거주지 녹지 · PNAS (2019)",
+      "summary": "어린 시절 녹지가 가장 적은 곳에서 자란 사람은 가장 많은 곳에서 자란 사람보다 이후 정신질환 위험이 최대 55% 높았습니다. 소득·도시화 등을 보정해도 유지됐으나, 관련성 연구로 인과를 뜻하지는 않습니다.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6421415/"
+    },
+    {
+      "id": "woodland-2021",
+      "tab": "forest",
+      "level": "대규모 관찰연구",
+      "title": "잔디밭이 아니라 “숲”이었다 — 런던 청소년 3,568명 추적",
+      "subject": "런던 31개 학교 9–15세 · 종단 코호트 · Nature Sustainability (2021)",
+      "summary": "일상에서 숲(나무)에 더 많이 노출된 청소년은 인지 발달 점수가 높고, 2년 뒤 정서·행동 문제 위험이 16% 낮았습니다. 잔디밭 같은 초지에서는 이런 관련성이 나타나지 않았습니다.",
+      "url": "https://www.imperial.ac.uk/news/226853/living-near-woodlands-good-children-young/"
+    },
+    {
+      "id": "adhd-green-2004",
+      "tab": "forest",
+      "level": "관찰연구",
+      "title": "같은 활동도 초록 야외에서 하면 — ADHD 아동 전국 조사",
+      "subject": "미국 ADHD 아동 부모 보고 · American Journal of Public Health (2004)",
+      "summary": "같은 활동이라도 나무와 풀이 있는 야외에서 했을 때 실내나 인공 야외보다 ADHD 증상이 더 줄었다고 부모들이 평가했습니다. 나이·성별·소득·지역과 관계없이 같은 경향이었습니다.",
+      "url": "https://doi.org/10.2105/AJPH.94.9.1580"
+    },
+    {
+      "id": "park-walk-2009",
+      "tab": "forest",
+      "level": "통제실험",
+      "title": "20분 공원 산책 뒤 집중력이 더 좋았다",
+      "subject": "ADHD 7–12세 17명 · 공원·도심·주택가 산책 비교 · Journal of Attention Disorders (2009)",
+      "summary": "같은 아이가 세 곳을 무작위 순서로 걸었을 때, 공원 산책 뒤 집중력 검사 점수가 다른 두 곳보다 유의하게 높았습니다. 소규모 단기 실험입니다.",
+      "url": "https://doi.org/10.1177/1087054708323000"
+    },
+    {
+      "id": "school-green-2015",
+      "tab": "forest",
+      "level": "대규모 관찰연구",
+      "title": "학교 안 녹지가 많을수록 작업기억이 더 자랐다",
+      "subject": "바르셀로나 36개 초등학교 7–10세 2,593명 · 12개월 · PNAS (2015)",
+      "summary": "학교 안팎에 녹지가 많을수록 1년 동안 작업기억이 더 많이 향상되고 부주의는 더 많이 줄었습니다. 학교 가까운 자연 공간의 가치를 보여 줍니다.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4491800/"
+    },
+    {
+      "id": "nature-ece-2022",
+      "tab": "forest",
+      "level": "체계적 문헌고찰",
+      "title": "숲유치원 등 자연 기반 유아교육과 발달",
+      "subject": "자연 기반 유아교육 연구 종합 · IJERPH (2022)",
+      "summary": "자기조절, 사회성, 사회정서 발달, 자연 친밀감과 긍정적 관련이 보고됐습니다. 다만 근거의 확실성은 낮게 평가됐고 주의력 결과는 일관되지 않았습니다.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9142068/"
+    },
+    {
+      "id": "nature-play-2020",
+      "tab": "forest",
+      "level": "체계적 문헌고찰",
+      "title": "자유로운 자연 놀이와 2–12세 아동의 발달",
+      "subject": "연구 16편 종합 · PLoS ONE (2020)",
+      "summary": "자연 놀이는 신체활동과 상상놀이 같은 인지적 놀이 행동에 일관되게 긍정적이었습니다. 연구마다 정의와 질이 달라 더 엄밀한 연구가 필요하다고 지적했습니다.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7018039/"
+    },
+    {
+      "id": "kr-teen-forest-2015",
+      "tab": "forest",
+      "level": "국내 실험연구",
+      "title": "산림 체험 프로그램과 청소년의 우울·불안",
+      "subject": "서울 14–19세 47명 · 사전·사후 비교 · 한국산림과학회지 (2015) · 소규모 연구",
+      "summary": "프로그램 후 우울감과 불안감이 유의하게 낮아지고 자신감 점수가 높아졌습니다. 대조군이 없는 사전·사후 비교입니다.",
+      "url": "https://koreascience.kr/article/JAKO201516351715431.page?lang=ko"
+    },
+    {
+      "id": "kr-probation-forest-2021",
+      "tab": "forest",
+      "level": "준실험연구",
+      "title": "1박 2일 숲 프로그램과 위기 청소년의 심리·자율신경",
+      "subject": "국내 15–20세 보호관찰 청소년 50명 · 숲 33 / 강의실 17 · IJERPH (2021)",
+      "summary": "숲 프로그램 참가군은 강의실 프로그램 대조군보다 심리적 안녕감이 개선됐고, 심박변이도에서 부교감신경 활성이 높아지는 등 자율신경 균형이 좋아졌습니다.",
+      "url": "https://www.mdpi.com/1660-4601/18/10/5467"
+    },
+    {
+      "id": "kr-hs-forest-2019",
+      "tab": "forest",
+      "level": "국내 실험연구",
+      "title": "도시숲·학교숲 체험과 고등학생의 학업 스트레스",
+      "subject": "경기 화성 고등학생 26명 · 주 1회 2시간 × 5회 · 한국환경생태학회지 (2019) · 소규모 연구",
+      "summary": "도시숲 체험 집단은 심리적 안녕감이 유의하게 높아지고 학업 스트레스가 유의하게 낮아졌습니다. 학교숲 집단도 같은 방향이었지만 유의하지는 않았습니다.",
+      "url": "https://db.koreascholar.com/Article/Detail/373146"
+    },
+    {
+      "id": "kr-kinder-forest-2019",
+      "tab": "forest",
+      "level": "국내 실험연구",
+      "title": "숲 놀이 후 유치원생의 코티솔이 낮아지고 긍정 어휘가 늘었다",
+      "subject": "만 4–5세 36명 · 실험 19 / 통제 17 · 인간식물환경학회지 (2019) · 소규모 연구",
+      "summary": "숲 놀이에 참여한 아이들은 긍정 정서 어휘가 늘고 부정 어휘가 줄었으며, 침 속 스트레스 호르몬(코티솔)도 유의하게 낮아졌습니다. 통제집단은 변화가 유의하지 않았습니다.",
+      "url": "https://koreascience.kr/article/JAKO201923636428408.page?lang=ko"
+    },
+    {
+      "id": "kr-school-forest-2019",
+      "tab": "forest",
+      "level": "국내 실증 (전후 비교)",
+      "title": "학교숲을 만든 뒤 초등학생에게 생긴 변화",
+      "subject": "서울 초등학교 6학년 · 학교숲 조성 전후 · 국립산림과학원 · 한국산림과학회지 (2019)",
+      "summary": "학교 안에 숲을 조성한 뒤 아이들의 환경 감수성과 숲에 대한 태도가 좋아지고, 신체적 공격성과 불안은 줄었습니다.",
+      "url": "https://koreascience.kr/article/JAKO201910163509144.page?lang=ko"
+    },
+    {
+      "id": "nature-learning-2019",
+      "tab": "learning",
+      "level": "통합적 문헌고찰",
+      "title": "자연 속 수업은 학습을 돕는가 — 인과 근거 종합",
+      "subject": "관련 연구 종합 · Frontiers in Psychology (2019)",
+      "summary": "자연 기반 수업이 전통 수업보다 학업 성과가 좋다는 근거가 실험연구를 포함해 쌓이고 있으며, 끈기·문제해결·자연에 대한 정서적 연결에도 긍정적이라고 정리했습니다.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6401598/"
+    }
+  ]);
+
   /* 원예·농업 트렌드 */
   var TRENDS = [
     {
@@ -359,7 +552,169 @@ var GF_DATA = (function () {
 
   PROGRAMS.forEach(function (p) { if (RECORDS[p.id]) p.record = RECORDS[p.id]; });
 
-  return { TRENDS: TRENDS, LEARNING: LEARNING, EDUTECH: EDUTECH, SITE: SITE, CATEGORIES: CATEGORIES, CATEGORY_ICONS: CATEGORY_ICONS, FORMATS: FORMATS, PROGRAMS: PROGRAMS, RESEARCH: RESEARCH, FAQS: FAQS, CASES: CASES };
+  /* 해외 사례 (공식 사이트 확인: 2026-12) */
+  var OVERSEAS = [
+    {
+      "id": "norway-ipt",
+      "flag": "🇳🇴",
+      "country": "노르웨이",
+      "gov": true,
+      "name": "Inn på tunet (농장마당으로)",
+      "model": "국가 인증을 받은 농장이 학교·복지 서비스를 제공하고, 지자체가 학급 단위 교육 프로그램이나 학생 맞춤 교육을 구매합니다.",
+      "stats": [
+        "인증 농장 약 425곳 (2026.1)",
+        "2012년부터 국가 인증제 운영",
+        "국가 전략 2026–2036 (농식품부)"
+      ],
+      "lesson": "“교육과정 연계 + 국가 인증 + 지자체 구매” 구조. 누리팜 수업을 교과 성취기준에 맞추고 인증을 받아 교육청·시가 구매하도록 만듭니다.",
+      "url": "https://www.landbruksdirektoratet.no/nb/jordbruk/inn-pa-tunet",
+      "extra": {
+        "label": "초등 시범사업 평가 보고서 (2023)",
+        "url": "https://ruralis.no/wp-content/uploads/2024/06/nf-rapport-09-2023-inn-pa-tunet-sluttrapport-24-januar-2024.pdf"
+      }
+    },
+    {
+      "id": "uk-gcf",
+      "flag": "🇬🇧",
+      "country": "영국",
+      "gov": true,
+      "name": "Growing Care Farming (케어팜 확대사업)",
+      "model": "학교·대안교육기관·지역 보건의가 아동을 농장으로 의뢰하는 “케어팜”을, 정부의 아동·자연 프로그램(1,000만 파운드) 예산으로 키웠습니다.",
+      "stats": [
+        "영국 케어팜 약 400곳",
+        "교육부 재원 · 환경식품농무부 지원 · Natural England 운영",
+        "2019–2022 사업 · 에식스대 평가"
+      ],
+      "lesson": "정부 사업 안에 “농장 교육 이용 정원”을 정량 목표로 넣고, 행동강령 기반 품질 기준으로 의뢰 기관의 신뢰를 얻습니다.",
+      "url": "https://www.farmgarden.org.uk/care-farming",
+      "extra": {
+        "label": "에식스대 평가 보고서 (2022)",
+        "url": "https://www.farmgarden.org.uk/sites/farmgarden.org.uk/files/gcf_insight_report_final_0.pdf"
+      }
+    },
+    {
+      "id": "nl-zorg",
+      "flag": "🇳🇱",
+      "country": "네덜란드",
+      "gov": false,
+      "name": "Onderwijs-zorgboerderijen (교육형 케어팜)",
+      "model": "학교를 떠나 집에 머물던 아이들이 농장에서 공부와 정서 회복을 함께하며 학교로 돌아갈 준비를 합니다. 협회가 품질 마크를 운영합니다.",
+      "stats": [
+        "교육형 케어팜 50곳 이상",
+        "학업 중단 학생 평균 약 400명 수용",
+        "9가지 핵심 가치 품질 기준 (2022)"
+      ],
+      "lesson": "학교 적응이 어려운 학생을 명확한 대상으로 잡으면 Wee센터·대안교육 위탁기관으로 연결될 수 있습니다.",
+      "url": "https://www.zorgboeren.nl/onderwijs-zorgboerderijen"
+    },
+    {
+      "id": "at-sab",
+      "flag": "🇦🇹",
+      "country": "오스트리아",
+      "gov": true,
+      "name": "Schule am Bauernhof (농장 위의 학교)",
+      "model": "교육을 받은 농업인이 “세미나 농부” 강사가 되어 자기 농장에서 직접 체험 수업을 합니다. 농업 예산(EU 공동농업정책)으로 운영됩니다.",
+      "stats": [
+        "참여 농장 약 400곳",
+        "25년간 정부 지원",
+        "연방 농업부 지원 · 2025 정책 자료"
+      ],
+      "lesson": "농업인을 교육 강사로 양성·인증하는 구조. 누리팜의 시니어·치유농업사 강사 양성 모델과 같은 방향입니다.",
+      "url": "https://www.schuleambauernhof.at/"
+    },
+    {
+      "id": "jp-nagano",
+      "flag": "🇯🇵",
+      "country": "일본",
+      "gov": true,
+      "name": "信州やまほいく (나가노현 자연보육 인증)",
+      "model": "현이 24개 기준으로 자연보육 단체를 인증하고(주 15시간 이상 특화형 · 주 5시간 이상 보급형), 보육료 경감과 단체 보조금을 지원합니다.",
+      "stats": [
+        "인증 단체 324곳 (2026.10)",
+        "인증과 보조금 연계",
+        "전국 지자체 네트워크 128곳 (2024)"
+      ],
+      "lesson": "“주당 자연체험 시간”으로 등급을 나누는 지자체 인증 + 보조금. 경기도·안성시에 제안할 수 있는 조례 모델입니다.",
+      "url": "https://www.pref.nagano.lg.jp/kodomo-katei/kyoiku/kodomo/shisaku/shizenhoiku-ninteiseido.html"
+    },
+    {
+      "id": "us-foodcorps",
+      "flag": "🇺🇸",
+      "country": "미국",
+      "gov": true,
+      "name": "FoodCorps (푸드코어)",
+      "model": "정부 봉사단(AmeriCorps) 단원이 1년간 학교에 머물며 텃밭·요리 수업을 하고, 학교는 서비스 이용료를 냅니다.",
+      "stats": [
+        "학생 528,943명 · 수업 19,776회 (2023–24)",
+        "220개 학교·교육구 · 학교 텃밭 218곳",
+        "학교 담당자 만족도 98%"
+      ],
+      "lesson": "“정부 일자리 재원(강사 인건비) + 학교 이용료” 구조. 노인일자리 사업으로 시니어 강사를 고용하는 누리팜 모델과 같습니다.",
+      "url": "https://foodcorps.org/2024-annual-report/"
+    },
+    {
+      "id": "uk-fsa",
+      "flag": "🇬🇧",
+      "country": "영국",
+      "gov": false,
+      "name": "Forest School (숲학교)",
+      "model": "같은 아이들이 오랜 기간 정기적으로 숲에서 배우고, 자격을 갖춘 실천가가 매 회기 관찰·계획·검토를 반복합니다.",
+      "stats": [
+        "회당 2시간 이상",
+        "1년 24주(두 계절) 또는 2년간 각 12주",
+        "일회성 체험은 숲학교로 인정하지 않음"
+      ],
+      "lesson": "“정기형 · 같은 그룹 · 회기별 관찰 기록”이라는 기준이 누리팜 12회 정규 과정과 AI 관찰 일지의 근거가 됩니다.",
+      "url": "https://forestschoolassociation.org/what-is-forest-school/"
+    },
+    {
+      "id": "uk-rhs",
+      "flag": "🇬🇧",
+      "country": "영국",
+      "gov": false,
+      "name": "RHS Campaign for School Gardening",
+      "model": "왕립원예협회가 학교에 무료 원예 교육 자료와 연수를 제공하고, 5단계 학교 정원 인증으로 성장을 인정합니다.",
+      "stats": [
+        "학교·단체 30,800곳 이상",
+        "누적 어린이 210만 명",
+        "5단계 학교 인증"
+      ],
+      "lesson": "단계형 인증 배지는 학생·학교의 기록을 남기는 누리팜 앱과 바로 연결되고, 학교가 다시 참여하게 만듭니다.",
+      "url": "https://www.rhs.org.uk/education-learning/school-gardening"
+    },
+    {
+      "id": "us-esy",
+      "flag": "🇺🇸",
+      "country": "미국",
+      "gov": false,
+      "name": "The Edible Schoolyard Project",
+      "model": "공립 중학교 한 곳에서 텃밭·주방 수업을 교과와 통합해 검증한 뒤, 교육과정과 교사 연수를 전 세계로 보급했습니다.",
+      "stats": [
+        "1995년 버클리 공립중학교에서 시작",
+        "전 세계 프로그램 5,800곳 이상",
+        "75개국 네트워크"
+      ],
+      "lesson": "시범학교 한 곳에서 검증한 커리큘럼을 연수·네트워크로 확산. 가온고 → 경기 남부 → 전국 파트너 농장 확장 전략과 같습니다.",
+      "url": "https://edibleschoolyard.org/network"
+    },
+    {
+      "id": "uk-ffcc",
+      "flag": "🇬🇧",
+      "country": "영국",
+      "gov": false,
+      "name": "Farms for City Children",
+      "model": "도시 학교 학급이 실제 농장에서 5일간 머물며 농장 일을 함께합니다. 동화작가 마이클 모퍼고 부부가 1976년 시작했습니다.",
+      "stats": [
+        "2024/25년 3,553명 참여",
+        "누적 10만 명 이상",
+        "농장 3곳 운영"
+      ],
+      "lesson": "숙박형 집중 프로그램과 창업자 이야기가 기부·후원을 만듭니다. 방학 캠프 상품으로 응용할 수 있습니다.",
+      "url": "https://farmsforcitychildren.org/about-us/"
+    }
+  ];
+
+  return { OVERSEAS: OVERSEAS, TRENDS: TRENDS, LEARNING: LEARNING, EDUTECH: EDUTECH, SITE: SITE, CATEGORIES: CATEGORIES, CATEGORY_ICONS: CATEGORY_ICONS, FORMATS: FORMATS, PROGRAMS: PROGRAMS, RESEARCH: RESEARCH, FAQS: FAQS, CASES: CASES };
 })();
 
 if (typeof module !== 'undefined') module.exports = GF_DATA;

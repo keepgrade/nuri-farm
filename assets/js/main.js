@@ -490,10 +490,30 @@
     var tr = $('#research-trends');
     if (tr) tr.innerHTML = D.TRENDS.map(trendCard).join('');
     var refs = $('#research-refs');
-    if (refs) refs.innerHTML = D.RESEARCH.map(function (r) {
-      return '<li><strong>' + esc(r.title) + '</strong> <span class="badge ' + (r.level === '동물실험' ? 'badge--gray' : '') + '">' + esc(r.level) + '</span><br><span style="color:var(--muted)">' + esc(r.subject) + '</span><br>' +
-        '<a href="' + r.url + '" target="_blank" rel="noopener">' + r.url + '</a>' + (r.extraUrl ? '<br><a href="' + r.extraUrl + '" target="_blank" rel="noopener">' + r.extraUrl + '</a>' : '') + '</li>';
-    }).join('');
+    if (refs) {
+      var GROUPS = [['garden', '🪴 원예활동과 스트레스'], ['forest', '🌲 나무·숲과 회복'], ['soil', '🐛 흙과 미생물·면역'], ['learning', '🙌 몸으로 배우기'], ['carefarm', '🏡 치유농업']];
+      var n = 0;
+      var refItem = function (r) {
+        n++;
+        return '<li value="' + n + '"><strong>' + esc(r.title) + '</strong> <span class="badge ' + (r.level === '동물실험' ? 'badge--gray' : '') + '">' + esc(r.level) + '</span><br><span style="color:var(--muted)">' + esc(r.subject) + '</span><br>' +
+          '<a href="' + r.url + '" target="_blank" rel="noopener">' + r.url + '</a>' + (r.extraUrl ? '<br><a href="' + r.extraUrl + '" target="_blank" rel="noopener">' + r.extraUrl + '</a>' : '') + '</li>';
+      };
+      var html = GROUPS.map(function (g) {
+        var items = D.RESEARCH.filter(function (r) { return r.tab === g[0]; });
+        return '<li class="refs__group" aria-hidden="true">' + g[1] + ' <small>' + items.length + '편</small></li>' + items.map(refItem).join('');
+      }).join('');
+      if (D.OVERSEAS) html += '<li class="refs__group" aria-hidden="true">🌍 해외 사례 출처 <small>' + D.OVERSEAS.length + '곳</small></li>' + D.OVERSEAS.map(function (c) {
+        n++;
+        return '<li value="' + n + '"><strong>' + esc(c.name) + '</strong> <span class="badge">' + esc(c.country) + '</span><br><a href="' + c.url + '" target="_blank" rel="noopener">' + c.url + '</a>' + (c.extra ? '<br><a href="' + c.extra.url + '" target="_blank" rel="noopener">' + esc(c.extra.label) + '</a>' : '') + '</li>';
+      }).join('');
+      html += '<li class="refs__group" aria-hidden="true">📈 원예·농업 트렌드 출처 <small>' + D.TRENDS.length + '건</small></li>' + D.TRENDS.map(function (t) {
+        n++;
+        return '<li value="' + n + '"><strong>' + esc(t.title) + '</strong> <span style="color:var(--muted)">' + esc(t.figure) + '</span><br><a href="' + t.url + '" target="_blank" rel="noopener">' + t.url + '</a></li>';
+      }).join('');
+      refs.innerHTML = html;
+    }
+    var cnt = $('#research-count');
+    if (cnt) cnt.textContent = D.RESEARCH.length;
   }
 
   /* ---------- 페이지: 문의 ---------- */
@@ -649,7 +669,22 @@
   bindSiteValues();
   renderDday();
   initSectionNav();
-  var PAGES = { app: renderApp, edutech: renderEdutech, home: renderHome, programs: renderPrograms, program: renderProgram, research: renderResearch, contact: renderContact };
+  /* ---------- 페이지: 협업 사례 (해외 사례) ---------- */
+  function renderCases() {
+    var el = $('#overseas-list');
+    if (!el || !D.OVERSEAS) return;
+    el.innerHTML = D.OVERSEAS.map(function (c, i) {
+      return '<article class="ov reveal" data-delay="' + (i % 3) + '">' +
+        '<div class="ov__top"><span class="ov__country">' + esc(c.country) + '</span>' + (c.gov ? '<span class="badge">정부 연계</span>' : '') + '</div>' +
+        '<h3>' + esc(c.name) + '</h3><p class="ov__model">' + esc(c.model) + '</p>' +
+        '<ul class="ov__stats">' + c.stats.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
+        '<div class="ov__lesson"><span>누리팜 적용</span><p>' + esc(c.lesson) + '</p></div>' +
+        '<div class="ov__links"><a class="evidence__link" href="' + c.url + '" target="_blank" rel="noopener">공식 사이트 ↗</a>' +
+        (c.extra ? '<a class="evidence__link" href="' + c.extra.url + '" target="_blank" rel="noopener">' + esc(c.extra.label) + ' ↗</a>' : '') + '</div></article>';
+    }).join('');
+  }
+
+  var PAGES = { cases: renderCases, app: renderApp, edutech: renderEdutech, home: renderHome, programs: renderPrograms, program: renderProgram, research: renderResearch, contact: renderContact };
   if (PAGES[page]) PAGES[page]();
   initTabs(document);
   initCards(document);
