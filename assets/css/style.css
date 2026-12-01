@@ -115,7 +115,7 @@ p { margin: 0 0 1em; }
 .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.3rem; color: var(--pine); letter-spacing: -0.03em; }
 .logo img { width: 30px; height: 30px; }
-.logo__sub { margin-left: 2px; padding: 2px 7px; border-radius: 6px; font-size: .62em; font-weight: 800; letter-spacing: .02em; background: var(--forsythia); color: var(--ink); vertical-align: middle; }
+.logo__sub { margin-left: 1px; padding: 1px 5px; border-radius: 4px; font-size: .46em; font-weight: 800; letter-spacing: .04em; background: var(--forsythia); color: var(--ink); vertical-align: middle; position: relative; top: -1px; }
 .nav { display: none; gap: 4px; }
 .nav a { padding: 8px 14px; border-radius: 999px; font-weight: 600; color: var(--ink); opacity: .78; transition: opacity .2s, background .2s; }
 .nav a:hover { opacity: 1; background: rgba(31, 77, 58, .07); }
