@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const PAGES = ['index.html', 'about.html', 'vision.html', 'app.html', 'programs.html', 'program.html', 'edutech.html', 'research.html', 'cases.html', 'case-gaon.html', 'contact.html'];
+const PAGES = ['index.html', 'about.html', 'vision.html', 'app.html', 'floorplan.html', 'programs.html', 'program.html', 'edutech.html', 'research.html', 'cases.html', 'case-gaon.html', 'contact.html'];
 
 test('no html page contains 치료|완치|의학적으로 증명', () => {
   for (const p of PAGES) assert.ok(!/치료|완치|의학적으로 증명/.test(read(p)), p);
@@ -125,4 +125,21 @@ test('vision page follows PSS (problem / solution / scale-up) with per-student p
   assert.ok(h.includes('id="expansion"'), 'missing expansion section');
   assert.ok(h.includes('유튜브'), 'missing YouTube');
   assert.ok(h.indexOf('id="expansion"') < h.indexOf('id="roadmap-title"'), 'roadmap should follow expansion');
+});
+
+test('floor plan page has all zones, a sliding door, and is linked from about', () => {
+  const h = read('floorplan.html');
+  for (const z of ['wc', 'sink', 'storage', 'tools', 'lab', 'mat', 'class']) assert.ok(h.includes('data-zone="' + z + '"'), 'missing zone ' + z);
+  assert.ok(h.includes('미닫이문'), 'missing door');
+  assert.ok(read('about.html').includes('floorplan.html'), 'about does not link floor plan');
+});
+
+test('app prototype loads app.js, shows the logo inside mockups, and has a splash screen', () => {
+  const h = read('app.html');
+  const a = h.indexOf('assets/js/app.js'), m = h.indexOf('assets/js/main.js');
+  assert.ok(a > m && m > 0, 'app.js must load after main.js');
+  const mocks = h.slice(h.indexOf('data-tabs="app"'), h.indexOf('section--pine'));
+  assert.ok((mocks.match(/logo\.svg/g) || []).length >= 4, 'logo missing in mockups');
+  assert.ok(h.includes('data-splash'), 'missing splash screen');
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/js/app.js')), 'app.js missing');
 });
