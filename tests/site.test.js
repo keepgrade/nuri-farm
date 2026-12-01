@@ -93,3 +93,36 @@ test('vision page has a funding & support schedule with at least 8 external link
   assert.ok(links >= 8, 'only ' + links + ' links');
   for (const s of ['모두의 창업', '예비창업패키지', '농촌교육농장', '치유농업', '6차산업', '투자']) assert.ok(sec.includes(s), 'funding missing ' + s);
 });
+
+test('every page has Open Graph tags with absolute image URL for KakaoTalk previews', () => {
+  for (const p of PAGES) {
+    const h = read(p);
+    assert.match(h, /<meta property="og:title" content="[^"]+">/, p + ' og:title');
+    assert.match(h, /<meta property="og:description" content="[^"]+">/, p + ' og:description');
+    assert.match(h, /<meta property="og:image" content="https:\/\/nurifarm-edutech\.netlify\.app\/assets\/img\/[^"]+">/, p + ' og:image');
+  }
+});
+
+test('vision page has revenue plan, unified vision statement, and MOU plan marked as planned', () => {
+  const h = read('vision.html');
+  assert.ok(h.includes('id="revenue"'), 'missing revenue section');
+  for (const y of ['2027', '2028', '2029', '2030']) assert.ok(h.includes('rev-' + y), 'missing revenue year ' + y);
+  assert.ok(h.includes('피부로 느끼며 자라는 세상'), 'vision statement not unified');
+  assert.ok(h.includes('id="mou"') && h.includes('성균관대학교') && h.includes('한경국립대학교') && h.includes('추진'), 'MOU section missing or not marked as planned');
+});
+
+test('CTO photo is used in TEAM tab and credited', () => {
+  assert.ok(read('about.html').includes('assets/img/cto.webp'), 'CTO photo not used');
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/img/cto.webp')), 'cto.webp missing');
+});
+
+test('vision page follows PSS (problem / solution / scale-up) with per-student pricing, expansion, YouTube', () => {
+  const h = read('vision.html');
+  const p = h.indexOf('id="problem"'), s = h.indexOf('id="solution"'), u = h.indexOf('id="scaleup"');
+  assert.ok(p > 0 && s > p && u > s, 'PSS order wrong: ' + [p, s, u].join(','));
+  assert.ok(h.includes('id="per-student"'), 'missing per-student pricing');
+  for (const k of ['교육 자료', '식물', 'IoT 센서', '앱']) assert.ok(h.slice(h.indexOf('id="per-student"')).includes(k), 'pricing missing ' + k);
+  assert.ok(h.includes('id="expansion"'), 'missing expansion section');
+  assert.ok(h.includes('유튜브'), 'missing YouTube');
+  assert.ok(h.indexOf('id="expansion"') < h.indexOf('id="roadmap-title"'), 'roadmap should follow expansion');
+});

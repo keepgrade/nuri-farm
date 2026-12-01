@@ -51,3 +51,4 @@
 | ai-garden-3.jpg | Pixabay | https://pixabay.com/photos/ipad-1126136/ | Pixabay 사용자 (원본 페이지 참조) |
 | ai-garden-4.jpg | Pixabay | https://pixabay.com/photos/camera-1284459/ | Pixabay 사용자 (원본 페이지 참조) |
 | ai-garden-5.jpg | Pixabay | https://pixabay.com/photos/greenhouse-2139526/ | Pixabay 사용자 (원본 페이지 참조) |
+| cto.webp | 사용자 제공 | - | 누리팜에듀텍 제공 (CTO 신태선) |
