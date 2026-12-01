@@ -178,7 +178,7 @@ p { margin: 0 0 1em; }
 .mobile-bar a.kakao { background: #FEE500; color: #191919; }
 .mobile-bar a.primary { background: var(--pine); color: var(--cream); }
 @media (min-width: 768px) { .mobile-bar { display: none; } }
-body { padding-bottom: 76px; }
+body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 @media (min-width: 768px) { body { padding-bottom: 0; } }
 
 /* ---------- 탭 ---------- */

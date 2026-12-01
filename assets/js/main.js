@@ -328,8 +328,8 @@
   /* ---------- 페이지: 프로그램 목록 ---------- */
   function renderPrograms() {
     var state = {
-      category: D.CATEGORIES[params.get('cat')] ? params.get('cat') : 'all',
-      format: D.FORMATS[params.get('fmt')] ? params.get('fmt') : 'all',
+      category: Object.prototype.hasOwnProperty.call(D.CATEGORIES, params.get('cat')) ? params.get('cat') : 'all',
+      format: Object.prototype.hasOwnProperty.call(D.FORMATS, params.get('fmt')) ? params.get('fmt') : 'all',
     };
     var bar = $('#cat-list'), seg = $('#fmt-seg'), grid = $('#program-grid'), count = $('#result-count');
     var keys = Object.keys(D.CATEGORIES);
@@ -363,6 +363,9 @@
     if (!p) {
       document.title = '프로그램을 찾을 수 없어요 | 가온팜';
       main.innerHTML = '<div class="notfound container"><div class="ico">🍂</div><h1>프로그램을 찾을 수 없어요</h1><p>주소가 바뀌었거나 종료된 프로그램일 수 있어요.</p><a class="btn btn--primary" href="programs.html">전체 프로그램 보기 <span class="arrow">→</span></a></div>';
+      document.body.classList.remove('detail-page');
+      var relSec = $('[aria-labelledby="related-title"]');
+      if (relSec) relSec.hidden = true;
       return;
     }
     document.title = p.title + ' | 가온팜';
@@ -472,8 +475,9 @@
       var original = form.innerHTML;
       var bind = function () {
         $$('input, select, textarea', form).forEach(function (el) {
-          el.addEventListener('input', function () { var f = el.closest('.field'); if (f) f.classList.remove('has-error'); });
-          el.addEventListener('change', function () { var f = el.closest('.field') || el.closest('.agree'); if (f) f.classList.remove('has-error'); });
+          var clear = function () { var f = el.closest('.field') || el.closest('.agree'); if (f) f.classList.remove('has-error'); el.removeAttribute('aria-invalid'); };
+          el.addEventListener('input', clear);
+          el.addEventListener('change', clear);
         });
         var phone = $('input[name="phone"]', form);
         if (phone) phone.addEventListener('blur', function () {
@@ -488,6 +492,7 @@
         $$('input, select, textarea', form).forEach(function (el) { if (el.name) values[el.name] = el.type === 'checkbox' ? el.checked : el.value; });
         var r = L.validateInquiry(type, values);
         $$('.field, .agree', form).forEach(function (f) { f.classList.remove('has-error'); });
+        $$('[aria-invalid]', form).forEach(function (el) { el.removeAttribute('aria-invalid'); });
         if (!r.ok) {
           var first = null;
           Object.keys(r.errors).forEach(function (name) {
