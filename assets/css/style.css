@@ -907,3 +907,4 @@ details.evidence-more p { margin: 6px 0 !important; font-size: .9rem; color: #3B
 .pipeline span { padding: 8px 12px; border-radius: 10px; background: var(--pine); color: var(--cream); font-weight: 700; font-size: .86rem; }
 .pipeline span small { display: block; font-weight: 500; font-size: .72rem; opacity: .8; }
 .pipeline i { font-style: normal; color: var(--sprout); font-weight: 800; }
+.partner__sub { font-size: .78rem; font-weight: 700; color: var(--muted); margin-left: 4px; }
