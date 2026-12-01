@@ -168,3 +168,15 @@ test('MOU section lists 단국대 and 한경국립대 with 교사양성과정 li
   const m = h.slice(h.indexOf('id="mou"'), h.indexOf('<!-- 연혁 -->'));
   for (const k of ['단국대학교', '한경국립대학교', '교사양성과정', '치유농업사 2급', '시니어', '강의할 곳']) assert.ok(m.includes(k), 'MOU missing ' + k);
 });
+
+test('each problem row has a claim, so-what, and answer link to a valid section', () => {
+  const h = read('vision.html');
+  const rows = h.match(/<li class="problem-row reveal">[\s\S]*?<\/li>/g) || [];
+  assert.strictEqual(rows.length, 5);
+  for (const r of rows) {
+    assert.ok(r.includes('class="sowhat"') && r.includes('class="answer"'), 'row missing so-what/answer');
+    const href = (r.match(/class="answer" href="#([^"]+)"/) || [])[1];
+    assert.ok(href && h.includes('id="' + href + '"'), 'answer link target missing: ' + href);
+  }
+  assert.ok(h.includes('problem-conclusion'), 'missing conclusion');
+});
