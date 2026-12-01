@@ -14,6 +14,7 @@
   var NAV = [
     ['about.html', '가온팜 소개', ['about']],
     ['programs.html', '프로그램', ['programs', 'program']],
+    ['edutech.html', '에듀테크·AI', ['edutech']],
     ['research.html', '연구 근거', ['research']],
     ['cases.html', '협업 사례', ['cases', 'case']],
     ['contact.html', '문의', ['contact']],
@@ -289,6 +290,11 @@
       '<p>' + esc(r.summary) + '</p>' +
       '<a class="evidence__link" href="' + r.url + '" target="_blank" rel="noopener">원문 보기 ↗</a></article>';
   }
+  function techCard(t, i) {
+    var progs = t.programs.map(function (id) { var p = L.getProgramById(D.PROGRAMS, id); return p ? '<a class="badge" href="program.html?id=' + id + '">' + p.emoji + ' ' + esc(p.title) + '</a>' : ''; }).join(' ');
+    return '<article class="tech reveal" data-delay="' + ((i || 0) % 4) + '"><div class="tech__ico" aria-hidden="true">' + t.icon + '</div>' +
+      '<h3>' + esc(t.title) + '</h3><p>' + esc(t.desc) + '</p><div class="tech__progs">' + progs + '</div></article>';
+  }
   function faqItem(f) {
     return '<details><summary><span class="cat">' + esc(f.cat) + '</span>' + esc(f.q) + '</summary><div class="faq__a">' + esc(f.a) + '</div></details>';
   }
@@ -314,6 +320,8 @@
     draw('all');
     var c = D.CASES[0];
     $('#home-case-img').src = c.images[0];
+    var tech = $('#home-tech');
+    if (tech) tech.innerHTML = D.EDUTECH.map(techCard).join('');
     $('#home-faq').innerHTML = D.FAQS.filter(function (_, i) { return [0, 4, 7, 11, 13].indexOf(i) !== -1; }).map(faqItem).join('');
   }
 
@@ -379,7 +387,11 @@
       '<button class="tabs__tab" role="tab" data-tab="reviews">후기</button></div>' +
       '<section class="tabs__panel" role="tabpanel" data-panel="intro"><p style="font-size:1.05rem">' + esc(p.intro) + '</p>' +
       '<div class="facts"><div class="fact"><span>대상</span><strong>' + esc(ageLabel(p)) + '</strong></div><div class="fact"><span>회차</span><strong>' + esc(D.FORMATS[p.format]) + '</strong></div>' +
-      '<div class="fact"><span>정원</span><strong>' + esc(p.capacity) + '</strong></div><div class="fact"><span>시간</span><strong>' + esc(p.duration) + '</strong></div></div></section>' +
+      '<div class="fact"><span>정원</span><strong>' + esc(p.capacity) + '</strong></div><div class="fact"><span>시간</span><strong>' + esc(p.duration) + '</strong></div></div>' +
+      (function () {
+        var ts = D.EDUTECH.filter(function (t) { return t.programs.indexOf(p.id) !== -1; });
+        return ts.length ? '<h3 style="margin-top:32px">함께 쓰는 에듀테크·AI</h3><div class="tech-mini">' + ts.map(function (t) { return '<a href="edutech.html#tab-' + t.id + '"><span aria-hidden="true">' + t.icon + '</span>' + esc(t.title) + '</a>'; }).join('') + '</div>' : '';
+      })() + '</section>' +
       '<section class="tabs__panel" role="tabpanel" data-panel="curriculum" hidden><div class="timeline">' + p.sessions.map(function (s) {
         return '<div class="timeline__item"><h4><small>' + s.no + '회차</small>' + esc(s.title) + '</h4><p>🎯 ' + esc(s.goal) + '</p><ul>' + s.activities.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>';
       }).join('') + '</div></section>' +
@@ -407,6 +419,25 @@
     if (!related.length) related = D.PROGRAMS.filter(function (x) { return x.id !== p.id; });
     var rel = $('#related');
     if (rel) { rel.innerHTML = related.slice(0, 3).map(programCard).join(''); initCards(rel); }
+  }
+
+  /* ---------- 페이지: 에듀테크 ---------- */
+  function renderEdutech() {
+    var grid = $('#tech-grid');
+    if (grid) grid.innerHTML = D.EDUTECH.map(techCard).join('');
+    // 데모 대시보드: 흙 수분 값이 천천히 변하는 시연
+    var gauge = $('#demo-moisture'), val = $('#demo-moisture-val'), tip = $('#demo-tip');
+    if (!gauge) return;
+    var m = 38;
+    var tick = function () {
+      m = Math.max(18, Math.min(72, m + (Math.random() * 8 - 4.5)));
+      gauge.style.setProperty('--v', Math.round(m));
+      val.textContent = Math.round(m) + '%';
+      tip.textContent = m < 30 ? '💧 흙이 말랐어요. 오늘 물을 주세요!' : m > 60 ? '🌧️ 충분히 촉촉해요. 물 주기는 내일로!' : '🌱 딱 좋은 상태예요. 잎을 관찰해 볼까요?';
+    };
+    tick();
+    if (!reduceMotion) setInterval(tick, 2200);
+    $$('.mood-bar').forEach(function (b, i) { setTimeout(function () { b.style.height = b.getAttribute('data-h') + '%'; }, reduceMotion ? 0 : 300 + i * 120); });
   }
 
   /* ---------- 페이지: 연구 근거 ---------- */
@@ -513,7 +544,7 @@
   /* ---------- 시작 ---------- */
   renderChrome();
   bindSiteValues();
-  var PAGES = { home: renderHome, programs: renderPrograms, program: renderProgram, research: renderResearch, contact: renderContact };
+  var PAGES = { edutech: renderEdutech, home: renderHome, programs: renderPrograms, program: renderProgram, research: renderResearch, contact: renderContact };
   if (PAGES[page]) PAGES[page]();
   initTabs(document);
   initCards(document);

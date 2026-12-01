@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF6EE">
+  <title>에듀테크·AI | 가온팜</title>
+  <meta name="description" content="흙을 만지는 경험에 에듀테크와 AI를 더했습니다. AI 성장 관찰 일지, IoT 흙 센서, 마음 날씨 기록, 학교용 리포트.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="edutech">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero page-hero--tech">
+      <div class="container">
+        <span class="section__eyebrow">EDUTECH × NATURE</span>
+        <h1>흙을 만지는 손에,<br>데이터를 보는 눈을 더했어요</h1>
+        <p>가온팜의 에듀테크는 화면을 늘리기 위한 것이 아니라, 흙과 나무에서 경험한 것을 기록하고 돌아보기 위한 도구입니다. 화면 시간은 짧게, 흙 시간은 길게.</p>
+        <div class="temp-note" style="margin-top:20px">🧪 데모 화면입니다. 아래 AI·센서 기능은 시연용 콘셉트이며 실제 서비스는 도입 예정입니다.</div>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom:40px">
+      <div class="tabs" data-tabs="edutech">
+        <div class="tabs__list" role="tablist" aria-label="에듀테크 기능">
+          <button class="tabs__tab" role="tab" data-tab="ai-journal">📸 AI 성장 관찰 일지</button>
+          <button class="tabs__tab" role="tab" data-tab="soil-sensor">📡 IoT 흙 센서</button>
+          <button class="tabs__tab" role="tab" data-tab="mind-weather">🌤️ 마음 날씨 기록</button>
+          <button class="tabs__tab" role="tab" data-tab="teacher-report">📊 학교용 리포트</button>
+        </div>
+
+        <section class="tabs__panel" role="tabpanel" data-panel="ai-journal">
+          <div class="tech-split">
+            <div>
+              <h2>사진 한 장이 성장 기록이 돼요</h2>
+              <p class="section__lead">학생이 자기 나무나 화분을 찍으면 AI가 잎의 수, 색, 크기 변화를 읽어 <b>성장 카드</b>로 정리합니다. 손으로 그린 관찰 일지와 나란히 놓고 비교하며, “AI가 놓친 건 뭘까?”를 함께 이야기해요.</p>
+              <ul class="list-check">
+                <li>주차별 성장 사진 타임랩스 자동 생성</li>
+                <li>잎 색 변화로 물·햇빛 상태 힌트 제공</li>
+                <li>손글씨 관찰 일지와 함께 포트폴리오로 저장</li>
+              </ul>
+              <a class="btn btn--primary" href="program.html?id=adopt-tree">🌲 나무 한 그루 입양하기에서 사용</a>
+            </div>
+            <div class="mock-phone" aria-label="AI 성장 카드 예시 화면">
+              <div class="mock-phone__screen">
+                <img src="assets/img/adopt-tree-3.jpg" alt="학생이 기록한 묘목 사진 예시">
+                <div class="ai-card">
+                  <div class="ai-card__head"><span>🤖 AI 성장 카드</span><span class="badge">5주차</span></div>
+                  <div class="ai-card__row"><span>잎 개수</span><b>3 → 7장</b></div>
+                  <div class="ai-card__row"><span>잎 색</span><b>건강한 초록 🟢</b></div>
+                  <div class="ai-card__row"><span>키</span><b>+4.2cm</b></div>
+                  <p>“새잎이 많이 났어요! 이번 주는 햇빛이 충분했나 봐요.”</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tabs__panel" role="tabpanel" data-panel="soil-sensor" hidden>
+          <div class="tech-split">
+            <div>
+              <h2>“언제 물을 줄까?”를 데이터로</h2>
+              <p class="section__lead">텃밭 상자에 토양 수분·온도 센서를 꽂으면 태블릿 대시보드에 실시간으로 나타나요. 학생들은 그래프를 읽고 물 주기 계획을 세운 뒤, 다시 흙을 손으로 만져 보며 데이터와 감각을 맞춰 봅니다.</p>
+              <ul class="list-check">
+                <li>모둠별 텃밭 상자마다 센서 1개</li>
+                <li>정보·과학 교과 연계 데이터 탐구</li>
+                <li>센서 값과 손 감각 비교 활동</li>
+              </ul>
+              <a class="btn btn--primary" href="program.html?id=ai-garden">🤖 AI 스마트 텃밭 탐구 보기</a>
+            </div>
+            <div class="dash" aria-label="흙 센서 대시보드 예시 화면">
+              <div class="dash__head"><span>📡 3모둠 텃밭 상자</span><span class="live">● LIVE</span></div>
+              <div class="gauge" id="demo-moisture" style="--v:38"><div class="gauge__in"><b id="demo-moisture-val">38%</b><span>토양 수분</span></div></div>
+              <div class="dash__stats"><div><span>흙 온도</span><b>18.4℃</b></div><div><span>햇빛</span><b>보통 ☀️</b></div><div><span>마지막 물 주기</span><b>2일 전</b></div></div>
+              <div class="dash__tip" id="demo-tip" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tabs__panel" role="tabpanel" data-panel="mind-weather" hidden>
+          <div class="tech-split">
+            <div>
+              <h2>오늘 내 마음은 어떤 날씨?</h2>
+              <p class="section__lead">활동 전과 후에 마음을 날씨 아이콘으로 기록해요. 한 학기가 지나면 AI가 변화를 그래프로 보여 주어, 아이 스스로 “자연에서 쉬면 내 마음이 어떻게 달라지는지” 돌아볼 수 있어요.</p>
+              <ul class="list-check">
+                <li>10초면 끝나는 간단한 기록 (부담 없음)</li>
+                <li>점수·진단이 아닌 스스로 돌아보는 도구</li>
+                <li>기록은 본인만 보고, 학교에는 익명 요약만 제공</li>
+              </ul>
+              <a class="btn btn--primary" href="program.html?id=forest-pause">🧘 숲 속 마음 쉼표에서 사용</a>
+            </div>
+            <div class="dash" aria-label="마음 날씨 그래프 예시">
+              <div class="dash__head"><span>🌤️ 나의 마음 날씨 · 한 학기</span></div>
+              <div class="mood">
+                <div class="mood__col"><div class="mood-bar" data-h="35"></div><span>3월</span><i>🌧️</i></div>
+                <div class="mood__col"><div class="mood-bar" data-h="45"></div><span>4월</span><i>☁️</i></div>
+                <div class="mood__col"><div class="mood-bar" data-h="40"></div><span>5월</span><i>☁️</i></div>
+                <div class="mood__col"><div class="mood-bar" data-h="62"></div><span>6월</span><i>⛅</i></div>
+                <div class="mood__col"><div class="mood-bar" data-h="78"></div><span>7월</span><i>☀️</i></div>
+              </div>
+              <div class="dash__tip">🤖 “숲 걷기를 한 주에는 맑은 날이 더 많았어요.”</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tabs__panel" role="tabpanel" data-panel="teacher-report" hidden>
+          <div class="tech-split">
+            <div>
+              <h2>선생님을 위한 학급 리포트</h2>
+              <p class="section__lead">참여도, 활동 기록, 마음 날씨 요약을 학급 단위로 정리해 드려요. 창의적 체험활동·자유학기 활동 기록과 학부모 안내에 바로 활용할 수 있습니다.</p>
+              <ul class="list-check">
+                <li>회차별 참여·활동 요약 자동 정리</li>
+                <li>학생 개인 정보는 익명 처리</li>
+                <li>PDF로 내려받아 학교 보고에 활용</li>
+              </ul>
+              <a class="btn btn--primary" href="contact.html#tab-org">🏫 학교 도입 문의</a>
+            </div>
+            <div class="dash" aria-label="학급 리포트 예시">
+              <div class="dash__head"><span>📊 2학년 3반 · 나무 한 그루 입양하기</span></div>
+              <table class="report">
+                <tr><th>항목</th><th>결과</th></tr>
+                <tr><td>평균 참여율</td><td><b>96%</b></td></tr>
+                <tr><td>관찰 일지 작성</td><td><b>12회 중 평균 11.2회</b></td></tr>
+                <tr><td>마음 날씨 ‘맑음’ 비율</td><td><b>31% → 58%</b></td></tr>
+                <tr><td>가장 좋았던 활동</td><td><b>숲 걷기 II</b></td></tr>
+              </table>
+              <div class="dash__tip">예시 수치입니다 (데모)</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section section--pine">
+      <div class="container">
+        <div class="section__head">
+          <span class="section__eyebrow">OUR PRINCIPLES</span>
+          <h2 class="section__title">가온팜이 기술을 쓰는 원칙</h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><div class="step__no">01</div><h3>흙이 먼저</h3><p>화면 사용은 회당 30분 이내, 나머지는 손과 몸으로 하는 활동이에요.</p></div>
+          <div class="step reveal" data-delay="1"><div class="step__no">02</div><h3>진단하지 않기</h3><p>AI는 기록을 정리할 뿐, 아이의 마음을 평가하거나 점수 매기지 않아요.</p></div>
+          <div class="step reveal" data-delay="2"><div class="step__no">03</div><h3>내 기록은 내 것</h3><p>사진·기록은 수업 목적으로만 쓰고, 학기 후 삭제하거나 본인에게 돌려드려요.</p></div>
+          <div class="step reveal" data-delay="3"><div class="step__no">04</div><h3>교과와 연결</h3><p>과학·정보·국어 교과와 연계해 학교 수업 안에서 운영할 수 있어요.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/lib.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

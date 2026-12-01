@@ -137,6 +137,23 @@ var GF_DATA = (function () {
       reviews: [{ who: '가온고등학교 2학년 학생', text: '시험 기간에도 나무 보러 가는 시간이 제일 기다려졌어요. 내 나무에 새잎 난 날 사진을 아직도 갖고 있어요.', temp: true }],
     },
     {
+      id: 'ai-garden', title: 'AI 스마트 텃밭 탐구', emoji: '🤖',
+      ages: ['middle', 'high'], school: true, format: 'short4',
+      capacity: '20–30명 (태블릿 2인 1대)', duration: '회당 2시간 · 4회', price: '문의',
+      summary: '흙 센서와 AI 식물 인식으로 텃밭을 데이터로 관찰하고, 직접 길러 보는 에듀테크 융합 과정.',
+      intro: '손으로 흙을 만지는 경험에 에듀테크를 더했습니다. 학생들은 토양 수분·온도 센서를 직접 꽂아 데이터를 모으고, AI 식물 인식 앱으로 잎 상태를 관찰하며, 데이터에 따라 물 주기와 돌봄 계획을 세웁니다. 화면만 보는 수업이 아니라, 화면에서 본 것을 다시 흙에서 확인하는 순환 구조로 설계했습니다. 정보·과학 교과와 연계할 수 있습니다.',
+      images: gallery('ai-garden'),
+      sessions: [
+        s(1, '흙 센서 설치하기', '흙의 상태를 숫자로 읽는 법을 배운다', ['모둠별 텃밭 상자 만들기', '토양 수분·온도 센서 꽂기', '실시간 대시보드 연결'], ['태블릿(제공)', '센서 키트(제공)']),
+        s(2, 'AI로 식물 관찰하기', '관찰 기록을 데이터로 남긴다', ['AI 식물 인식 앱으로 잎 사진 찍기', '성장 기록 카드 자동 생성', '손으로 그린 관찰 일지와 비교'], []),
+        s(3, '데이터로 돌봄 계획 세우기', '근거를 갖고 결정한다', ['센서 데이터 그래프 읽기', '물 주기·햇빛 실험 설계', '모둠 토론'], []),
+        s(4, '우리 텃밭 데이터 발표회', '배운 것을 나누고 성찰한다', ['수확과 성장 비교', '데이터 스토리 발표', '나의 마음 변화 돌아보기'], []),
+      ],
+      safety: ['전자 기기는 방수 케이스에 넣어 사용합니다', '학생 사진·데이터는 수업 목적 외에 쓰지 않으며 학기 후 삭제합니다', '화면 사용 시간은 회당 30분 이내로 제한하고 나머지는 흙 활동으로 채웁니다'],
+      researchIds: ['kids-activities-2024', 'ms-12'],
+      reviews: [{ who: '중학교 정보 교사', text: '코딩 수업보다 아이들이 훨씬 몰입했어요. 데이터가 진짜 내 식물 이야기라서 그런 것 같아요.', temp: true }],
+    },
+    {
       id: 'forest-pause', title: '숲 속 마음 쉼표', emoji: '🧘',
       ages: ['middle', 'high'], school: true, format: 'short4',
       capacity: '15–25명', duration: '회당 2시간 · 4회', price: '문의',
@@ -201,7 +218,31 @@ var GF_DATA = (function () {
     },
   ];
 
-  return { SITE: SITE, CATEGORIES: CATEGORIES, CATEGORY_ICONS: CATEGORY_ICONS, FORMATS: FORMATS, PROGRAMS: PROGRAMS, RESEARCH: RESEARCH, FAQS: FAQS, CASES: CASES };
+  /* 에듀테크 × AI — 데모용 콘셉트 (실제 서비스는 도입 예정) */
+  var EDUTECH = [
+    {
+      id: 'ai-journal', icon: '📸', title: 'AI 성장 관찰 일지',
+      desc: '내 식물·나무 사진을 찍으면 AI가 잎의 색과 크기 변화를 정리해 성장 카드로 만들어 줘요. 손으로 쓴 관찰 일지와 함께 남겨 비교합니다.',
+      programs: ['adopt-tree', 'my-pot', 'ai-garden'],
+    },
+    {
+      id: 'soil-sensor', icon: '📡', title: 'IoT 흙 센서 대시보드',
+      desc: '토양 수분·온도 센서 데이터를 태블릿 대시보드로 실시간 확인해요. "언제 물을 줘야 할까?"를 감이 아닌 데이터로 판단합니다.',
+      programs: ['ai-garden', 'soil-friends'],
+    },
+    {
+      id: 'mind-weather', icon: '🌤️', title: '마음 날씨 기록',
+      desc: '활동 전후로 오늘의 마음을 날씨 아이콘으로 기록해요. AI가 한 학기 동안의 변화를 그래프로 보여 주어 아이 스스로 쉼의 효과를 돌아볼 수 있어요.',
+      programs: ['adopt-tree', 'forest-pause'],
+    },
+    {
+      id: 'teacher-report', icon: '📊', title: '학교용 활동 리포트',
+      desc: '참여도, 활동 기록, 마음 날씨 요약을 학급 단위 리포트로 제공해요. 창의적 체험활동·자유학기 기록에 활용할 수 있습니다. (개인 정보는 익명 처리)',
+      programs: ['adopt-tree', 'forest-pause', 'ai-garden'],
+    },
+  ];
+
+  return { EDUTECH: EDUTECH, SITE: SITE, CATEGORIES: CATEGORIES, CATEGORY_ICONS: CATEGORY_ICONS, FORMATS: FORMATS, PROGRAMS: PROGRAMS, RESEARCH: RESEARCH, FAQS: FAQS, CASES: CASES };
 })();
 
 if (typeof module !== 'undefined') module.exports = GF_DATA;

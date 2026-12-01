@@ -46,3 +46,8 @@
 | gaon-3.jpg | Pixabay | https://pixabay.com/photos/soil-8080788/ | Pixabay 사용자 (원본 페이지 참조) |
 | gaon-4.jpg | Pixabay | https://pixabay.com/photos/hands-1838659/ | Pixabay 사용자 (원본 페이지 참조) |
 | ceo.webp | 사용자 제공 | - | 가온팜 제공 (대표 신재준) |
+| ai-garden-1.jpg | Pixabay | https://pixabay.com/photos/coriander-4255400/ | Pixabay 사용자 (원본 페이지 참조) |
+| ai-garden-2.jpg | Pixabay | https://pixabay.com/photos/basil-2053350/ | Pixabay 사용자 (원본 페이지 참조) |
+| ai-garden-3.jpg | Pixabay | https://pixabay.com/photos/ipad-1126136/ | Pixabay 사용자 (원본 페이지 참조) |
+| ai-garden-4.jpg | Pixabay | https://pixabay.com/photos/camera-1284459/ | Pixabay 사용자 (원본 페이지 참조) |
+| ai-garden-5.jpg | Pixabay | https://pixabay.com/photos/greenhouse-2139526/ | Pixabay 사용자 (원본 페이지 참조) |

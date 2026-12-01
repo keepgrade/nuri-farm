@@ -5,7 +5,7 @@ const D = require('../assets/js/data.js');
 test('program ids are unique', () => {
   const ids = D.PROGRAMS.map((p) => p.id);
   assert.strictEqual(new Set(ids).size, ids.length);
-  assert.strictEqual(ids.length, 6);
+  assert.strictEqual(ids.length, 7);
 });
 
 test('every program ages ⊂ CATEGORIES keys excluding all/school', () => {
@@ -38,6 +38,23 @@ test('FAQS covers 5 categories with 3-4 each', () => {
 });
 
 test('no copy contains 치료|완치|의학적으로 증명', () => {
-  const s = JSON.stringify([D.PROGRAMS, D.RESEARCH, D.FAQS, D.CASES]);
+  const s = JSON.stringify([D.PROGRAMS, D.RESEARCH, D.FAQS, D.CASES, D.EDUTECH]);
   assert.ok(!/치료|완치|의학적으로 증명/.test(s), s.match(/.{20}(치료|완치|의학적으로 증명).{20}/)?.[0]);
+});
+
+test('EDUTECH lists 4 features each linked to existing programs', () => {
+  assert.strictEqual(D.EDUTECH.length, 4);
+  const ids = new Set(D.PROGRAMS.map((p) => p.id));
+  for (const t of D.EDUTECH) {
+    assert.ok(t.id && t.title && t.desc && t.icon, t.id);
+    for (const p of t.programs) assert.ok(ids.has(p), `${t.id}: ${p}`);
+  }
+});
+
+test('ai-garden program is a 4-session school course for middle/high', () => {
+  const p = D.PROGRAMS.find((x) => x.id === 'ai-garden');
+  assert.ok(p);
+  assert.deepStrictEqual(p.ages, ['middle', 'high']);
+  assert.strictEqual(p.format, 'short4');
+  assert.strictEqual(p.school, true);
 });
