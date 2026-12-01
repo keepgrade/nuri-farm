@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const PAGES = ['index.html', 'about.html', 'team.html', 'vision.html', 'app.html', 'programs.html', 'program.html', 'edutech.html', 'research.html', 'cases.html', 'case-gaon.html', 'contact.html'];
+const PAGES = ['index.html', 'about.html', 'vision.html', 'app.html', 'programs.html', 'program.html', 'edutech.html', 'research.html', 'cases.html', 'case-gaon.html', 'contact.html'];
 
 test('no html page contains 치료|완치|의학적으로 증명', () => {
   for (const p of PAGES) assert.ok(!/치료|완치|의학적으로 증명/.test(read(p)), p);
@@ -63,11 +63,16 @@ test('vision page covers 6th-industry model, 4 strategies, roadmap; nav links it
   assert.ok(read('assets/js/main.js').includes("'vision.html'"), 'nav missing vision');
 });
 
-test('team page lists CTO 신태선 with career; about greeting no longer has CTO', () => {
-  const h = read('team.html');
-  for (const s of ['CTO', '신태선', '신재준', '드림에이스', 'HL클레무브', '가비아', '네이버파이낸셜', '국민대학교']) assert.ok(h.includes(s), `team missing ${s}`);
-  assert.ok(!read('about.html').includes('career--cto'), 'CTO block still on about page');
-  assert.ok(read('assets/js/main.js').includes("'team.html'"), 'nav missing team');
+test('about page has a TEAM tab with CEO and CTO; greeting tab has no CTO; no separate team nav', () => {
+  const about = read('about.html');
+  assert.ok(about.includes('data-tab="team"'), 'missing TEAM tab');
+  const s0 = about.indexOf('data-panel="team"');
+  const panel = about.slice(s0, about.indexOf('data-panel="mission"'));
+  for (const s of ['CTO', '신태선', '신재준', '드림에이스', 'HL클레무브', '가비아', '네이버파이낸셜', '국민대학교']) assert.ok(panel.includes(s), `TEAM tab missing ${s}`);
+  const greeting = about.slice(about.indexOf('data-panel="greeting"'), s0);
+  assert.ok(!greeting.includes('신태선'), 'CTO still in greeting tab');
+  assert.ok(!read('assets/js/main.js').includes("'team.html'"), 'team.html still in nav');
+  assert.ok(!fs.existsSync(path.join(ROOT, 'team.html')), 'team.html should be removed');
 });
 
 test('app mockup page has 4 persona tabs, is labeled 시안, and is linked from vision and edutech', () => {

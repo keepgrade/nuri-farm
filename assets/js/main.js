@@ -13,7 +13,6 @@
   /* ---------- 공통 크롬 ---------- */
   var NAV = [
     ['about.html', '소개', ['about']],
-    ['team.html', 'TEAM', ['team']],
     ['vision.html', '비전·전략', ['vision']],
     ['programs.html', '프로그램', ['programs', 'program']],
     ['edutech.html', '에듀테크·AI', ['edutech']],
