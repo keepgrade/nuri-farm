@@ -1,4 +1,4 @@
-/* 가온팜 순수 로직 — DOM에 의존하지 않음 (Node 테스트 가능) */
+/* 누리팜에듀텍 순수 로직 — DOM에 의존하지 않음 (Node 테스트 가능) */
 var GF_LIB = (function () {
   function filterPrograms(programs, opts) {
     var category = (opts && opts.category) || 'all';

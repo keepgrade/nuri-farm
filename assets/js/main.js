@@ -1,4 +1,4 @@
-/* 가온팜 화면 동작 — 공통 크롬 + 페이지별 렌더 */
+/* 누리팜에듀텍 화면 동작 — 공통 크롬 + 페이지별 렌더 */
 (function () {
   'use strict';
   var D = window.GF_DATA, L = window.GF_LIB, SITE = D.SITE;
@@ -12,14 +12,14 @@
 
   /* ---------- 공통 크롬 ---------- */
   var NAV = [
-    ['about.html', '가온팜 소개', ['about']],
+    ['about.html', '소개', ['about']],
     ['programs.html', '프로그램', ['programs', 'program']],
     ['edutech.html', '에듀테크·AI', ['edutech']],
     ['research.html', '연구 근거', ['research']],
     ['cases.html', '협업 사례', ['cases', 'case']],
     ['contact.html', '문의', ['contact']],
   ];
-  var LOGO = '<a class="logo" href="index.html" aria-label="가온팜 홈"><img src="assets/img/logo.svg" alt="" width="30" height="30">가온팜</a>';
+  var LOGO = '<a class="logo" href="index.html" aria-label="누리팜에듀텍 홈"><img src="assets/img/logo.svg" alt="" width="30" height="30">누리팜<small class="logo__sub">에듀텍</small></a>';
 
   function renderChrome() {
     var links = NAV.map(function (n) {
@@ -42,13 +42,13 @@
     if (footer) {
       footer.outerHTML =
         '<footer class="footer"><div class="container"><div class="footer__grid">' +
-        '<div>' + LOGO + '<p>아이들이 흙을 만지고 나무를 돌보며<br>스스로 숨 고를 수 있는 곳, 농업법인 가온팜입니다.</p>' +
+        '<div>' + LOGO + '<p>아이들이 흙을 만지고 나무를 돌보며<br>스스로 숨 고를 수 있는 곳, 농업법인 누리팜에듀텍입니다.</p>' +
         '<p>대표 ' + esc(SITE.ceo) + ' · ' + esc(SITE.address) + '<br>사업자등록번호 000-00-00000 ' + TEMP + '</p></div>' +
         '<div><h4>바로가기</h4><ul>' + NAV.map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + '</a></li>'; }).join('') + '</ul></div>' +
         '<div><h4>문의</h4><ul><li><a href="' + SITE.tel + '">📞 ' + esc(SITE.phone) + '</a></li>' +
         '<li><a href="' + SITE.kakao + '" target="_blank" rel="noopener">💬 카카오톡 채널</a></li>' +
         '<li>' + esc(SITE.hours) + '</li></ul></div>' +
-        '</div><div class="footer__bottom">© 2026 가온팜. 데모 사이트입니다 — 사진: Pixabay (자세한 출처는 assets/img/CREDITS.md)</div></div></footer>';
+        '</div><div class="footer__bottom">© 2026 누리팜에듀텍. 데모 사이트입니다 — 사진: Pixabay (자세한 출처는 assets/img/CREDITS.md)</div></div></footer>';
     }
     // 플로팅 문의 버튼 (데스크톱) + 하단 바 (모바일)
     var fab = document.createElement('div');
@@ -310,7 +310,7 @@
       '<div class="record-box"><h4>📚 교과 세특 연계</h4><ul class="list-check">' + li(r.subjects) + '</ul></div>' +
       '</div>' +
       '<div class="record-sample"><div class="record-sample__head"><span>✍️ 기재 예시 문구</span><button class="btn btn--ghost btn--sm" type="button" data-copy>복사</button></div><p data-sample>' + esc(r.sample) + '</p><small>참고용 예시입니다. 실제 기재는 학생 개인의 활동 관찰을 바탕으로 선생님이 작성합니다.</small></div>' +
-      '<h4 style="margin-top:28px">📦 가온팜이 제공하는 근거 자료</h4><ul class="list-check">' + li(r.outputs) + '</ul>' +
+      '<h4 style="margin-top:28px">📦 누리팜에듀텍이 제공하는 근거 자료</h4><ul class="list-check">' + li(r.outputs) + '</ul>' +
       '<a class="btn btn--primary" href="contact.html?program=' + p.id + '#tab-org">🏫 학교 연계 운영 문의</a>' +
       '</section>';
   }
@@ -390,14 +390,14 @@
     var p = L.getProgramById(D.PROGRAMS, params.get('id'));
     var main = $('#program-main');
     if (!p) {
-      document.title = '프로그램을 찾을 수 없어요 | 가온팜';
+      document.title = '프로그램을 찾을 수 없어요 | 누리팜에듀텍';
       main.innerHTML = '<div class="notfound container"><div class="ico">🍂</div><h1>프로그램을 찾을 수 없어요</h1><p>주소가 바뀌었거나 종료된 프로그램일 수 있어요.</p><a class="btn btn--primary" href="programs.html">전체 프로그램 보기 <span class="arrow">→</span></a></div>';
       document.body.classList.remove('detail-page');
       var relSec = $('[aria-labelledby="related-title"]');
       if (relSec) relSec.hidden = true;
       return;
     }
-    document.title = p.title + ' | 가온팜';
+    document.title = p.title + ' | 누리팜에듀텍';
     var research = p.researchIds.map(function (id) { return D.RESEARCH.filter(function (r) { return r.id === id; })[0]; });
     main.innerHTML =
       '<div class="detail container">' +
