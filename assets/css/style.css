@@ -879,3 +879,24 @@ body[data-page="vision"] .problem p, body[data-page="vision"] .why__item p, body
 .problem-conclusion span { flex: 0 0 auto; padding: 4px 10px; border-radius: 8px; background: var(--forsythia); color: var(--ink); font-weight: 800; font-size: .82rem; }
 .problem-conclusion p { margin: 0; line-height: 1.7; }
 .problem-conclusion b { color: var(--forsythia); }
+
+/* ---------- 가독성 2차 ---------- */
+.takeaway { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 4px; padding: 12px 16px; border-radius: 12px; background: var(--forsythia-20); color: var(--ink); font-weight: 700; font-size: 1rem; line-height: 1.6; max-width: 820px; }
+.takeaway span { flex: 0 0 auto; padding: 2px 8px; border-radius: 6px; background: var(--forsythia); font-size: .74rem; font-weight: 800; margin-top: 2px; }
+.section--pine .takeaway { background: rgba(245, 197, 24, .16); color: var(--cream); }
+.section--pine .takeaway span { color: var(--ink); }
+@media (min-width: 900px) { .problem-row { grid-template-columns: 250px 200px 1fr; align-items: center; } }
+.problem-row__stats .problem__stat b { font-size: 1.9rem; }
+details.evidence-more { margin-top: 2px; }
+details.evidence-more > summary { cursor: pointer; list-style: none; display: inline-flex; gap: 6px; align-items: center; font-size: .84rem; font-weight: 700; color: var(--muted); padding: 6px 0; }
+details.evidence-more > summary::-webkit-details-marker { display: none; }
+details.evidence-more > summary::before { content: "＋"; color: var(--sprout); font-weight: 800; }
+details.evidence-more[open] > summary::before { content: "－"; }
+details.evidence-more[open] { padding: 10px 12px; border-radius: 12px; background: var(--cream); }
+details.evidence-more p { margin: 6px 0 !important; font-size: .9rem; color: #3B3F3C; line-height: 1.65; }
+.problem-row__body .sowhat { margin-top: 0; }
+@media (max-width: 899px) {
+  .problem-row__head h3 { flex-basis: 100%; flex-direction: column-reverse; align-items: flex-start; gap: 2px; }
+  .sowhat, .answer { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .answer__go { display: none; }
+}

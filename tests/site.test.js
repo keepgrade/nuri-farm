@@ -180,3 +180,14 @@ test('each problem row has a claim, so-what, and answer link to a valid section'
   }
   assert.ok(h.includes('problem-conclusion'), 'missing conclusion');
 });
+
+test('vision readability: problem rows show one key stat and fold evidence; sections have takeaways', () => {
+  const h = read('vision.html');
+  const rows = h.match(/<li class="problem-row reveal">[\s\S]*?<\/li>/g) || [];
+  for (const r of rows) {
+    const visible = r.slice(0, r.indexOf('<details class="evidence-more"'));
+    assert.strictEqual((visible.match(/class="problem__stat"/g) || []).length, 1, 'more than one visible stat');
+    assert.ok(r.includes('<details class="evidence-more"'), 'evidence not folded');
+  }
+  assert.ok((h.match(/class="takeaway"/g) || []).length >= 8, 'missing takeaways');
+});
