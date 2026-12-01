@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF6EE">
+  <title>프로그램 | 가온팜</title>
+  <meta name="description" content="유아부터 청소년, 가족까지. 흙 만들기, 나무 심기, 숲 체험 프로그램을 연령과 회차별로 찾아보세요.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="programs">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section__eyebrow">PROGRAMS</span>
+        <h1>자연 속 교육 프로그램</h1>
+        <p>연령과 목적에 맞춰 골라 보세요. 하루 체험부터 한 학기 정규 과정까지, 모든 프로그램은 상담을 통해 맞춤으로 조정할 수 있어요.</p>
+      </div>
+    </section>
+
+    <div class="catbar">
+      <div class="container">
+        <div class="catbar__list" id="cat-list" role="group" aria-label="연령 카테고리"></div>
+      </div>
+    </div>
+
+    <section class="container" style="padding-bottom:96px">
+      <div class="filters">
+        <div class="segment" id="fmt-seg" role="group" aria-label="회차">
+          <button type="button" data-fmt="all" aria-pressed="true">전체 회차</button>
+          <button type="button" data-fmt="day" aria-pressed="false">하루 체험</button>
+          <button type="button" data-fmt="short4" aria-pressed="false">4회 단기</button>
+          <button type="button" data-fmt="semester12" aria-pressed="false">12회 학기 정규</button>
+        </div>
+        <span class="result-count" id="result-count" aria-live="polite"></span>
+      </div>
+      <div class="grid grid--3" id="program-grid"></div>
+    </section>
+
+    <section class="section section--pine">
+      <div class="container" style="text-align:center">
+        <h2>찾는 프로그램이 없나요?</h2>
+        <p class="section__lead" style="margin:0 auto 28px">아이들의 연령과 인원, 학교 일정에 맞춰 맞춤 프로그램을 설계해 드려요.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn--accent" href="contact.html#tab-org">🏫 단체 맞춤 문의</a>
+          <a class="btn btn--kakao" data-site="kakao" href="#">💬 카카오톡 상담</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/lib.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

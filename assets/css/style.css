@@ -349,6 +349,7 @@ body { padding-bottom: 76px; }
 .gallery__all { position: absolute; right: 16px; bottom: 16px; z-index: 2; padding: 8px 14px; border-radius: 10px; background: var(--white); font-weight: 700; font-size: .88rem; box-shadow: var(--shadow-sm); }
 .detail__layout { display: grid; gap: 40px; grid-template-columns: 1fr; }
 @media (min-width: 1024px) { .detail__layout { grid-template-columns: 1fr 360px; gap: 64px; } }
+.detail__layout > *, .contact-layout > *, .grid > *, .feature > *, .greeting > * { min-width: 0; }
 .booking { position: sticky; top: calc(var(--header-h) + 24px); align-self: start; padding: 28px; border-radius: var(--radius-lg); background: var(--white); box-shadow: var(--shadow); border: 1px solid var(--line); }
 .booking__price { font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; }
 .booking dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 20px 0; font-size: .95rem; }
