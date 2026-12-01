@@ -1,0 +1,11 @@
+# Netlify 자동 배포 설정
+# 웹사이트 파일(html, assets)만 dist 폴더로 모아 배포합니다.
+# 기획서·계획서(docs)·테스트(tests)는 공개되지 않습니다.
+[build]
+  command = "rm -rf dist && mkdir -p dist && cp *.html dist/ && cp -r assets dist/"
+  publish = "dist"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
