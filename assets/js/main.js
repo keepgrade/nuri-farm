@@ -614,9 +614,21 @@
     });
   }
 
+  /* ---------- D-day (data-dday="YYYY-MM-DD") ---------- */
+  function renderDday() {
+    $$('[data-dday]').forEach(function (el) {
+      var p = el.getAttribute('data-dday').split('-').map(Number);
+      var target = new Date(p[0], p[1] - 1, p[2]);
+      var now = new Date(); now.setHours(0, 0, 0, 0);
+      var d = Math.round((target - now) / 86400000);
+      el.textContent = d > 0 ? 'D-' + d : d === 0 ? 'D-DAY' : 'D+' + (-d);
+    });
+  }
+
   /* ---------- 시작 ---------- */
   renderChrome();
   bindSiteValues();
+  renderDday();
   var PAGES = { app: renderApp, edutech: renderEdutech, home: renderHome, programs: renderPrograms, program: renderProgram, research: renderResearch, contact: renderContact };
   if (PAGES[page]) PAGES[page]();
   initTabs(document);

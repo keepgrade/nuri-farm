@@ -143,3 +143,12 @@ test('app prototype loads app.js, shows the logo inside mockups, and has a splas
   assert.ok(h.includes('data-splash'), 'missing splash screen');
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/js/app.js')), 'app.js missing');
 });
+
+test('vision page has urgency (why now + D-day) and expanded product lineup in revenue plan', () => {
+  const h = read('vision.html');
+  assert.ok(h.includes('id="why-now"'), 'missing why-now section');
+  assert.ok(/data-dday="\d{4}-\d{2}-\d{2}"/.test(h), 'missing D-day target');
+  assert.ok(h.indexOf('id="why-now"') < h.indexOf('id="solution"'), 'why-now should come before solution');
+  const rev = h.slice(h.indexOf('id="revenue"'), h.indexOf('id="expansion"'));
+  for (const k of ['방학 캠프', '내 나무 멤버십', '기업·기관', '1인 주말', '파트너 농장', '3만 원']) assert.ok(rev.includes(k), 'revenue missing ' + k);
+});

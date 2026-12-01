@@ -751,3 +751,41 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 .yt .list-check { margin-bottom: 12px; font-size: .94rem; }
 .muted-note { margin: 0; color: var(--muted); font-size: .9rem; }
 @media (max-width: 560px) { .yt { grid-template-columns: 1fr; padding: 22px; } .pss-head { align-items: flex-start; } }
+
+/* ---------- 문제 근거 · 왜 지금 · 상품 라인업 ---------- */
+.problem { display: flex; flex-direction: column; gap: 4px; }
+.problem h3 { margin-bottom: 8px; }
+.problem__stat { padding: 10px 12px; border-radius: 12px; background: #FFF4EF; margin-bottom: 6px; }
+.problem__stat b { display: block; font-size: 1.5rem; color: #C2492F; line-height: 1.1; letter-spacing: -0.02em; }
+.problem__stat span { font-size: .8rem; color: #6B4A3F; }
+.problem p { margin: 6px 0 10px !important; }
+.problem__src { margin-top: auto; font-size: .75rem; color: var(--muted); }
+.problem__src a { text-decoration: underline; text-underline-offset: 2px; }
+.why-head { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between; margin-bottom: 32px; }
+.why-head .section__title { margin: 0; }
+.dday { padding: 14px 22px; border-radius: 18px; background: var(--forsythia); color: var(--ink); text-align: center; box-shadow: var(--shadow); }
+.dday small { display: block; font-weight: 700; font-size: .8rem; }
+.dday b { font-size: 2.2rem; letter-spacing: -0.03em; line-height: 1; }
+.why { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 24px; }
+@media (min-width: 760px) { .why { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .why { grid-template-columns: repeat(5, 1fr); } }
+.why__item { padding: 22px 20px; border-radius: var(--radius-lg); background: rgba(250, 246, 238, .08); border: 1px solid rgba(250, 246, 238, .18); }
+.why__item span { font-size: .8rem; font-weight: 800; color: var(--forsythia); }
+.why__item h3 { color: var(--cream); margin: 6px 0 8px; font-size: 1.05rem; }
+.why__item p { margin: 0; color: rgba(250, 246, 238, .8); font-size: .9rem; }
+.why__item small { opacity: .7; }
+.sprint { padding: 22px 24px; border-radius: var(--radius-lg); background: var(--cream); color: var(--ink); }
+.sprint h3 { margin-bottom: 10px; }
+.sprint ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: .94rem; }
+.sprint b { color: var(--pine); margin-right: 6px; }
+.lineup { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 24px; }
+@media (min-width: 700px) { .lineup { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .lineup { grid-template-columns: repeat(4, 1fr); } }
+.lineup__col { padding: 20px; border-radius: var(--radius-lg); background: var(--white); box-shadow: var(--shadow-sm); }
+.lineup dl { margin: 12px 0 0; display: grid; gap: 2px; }
+.lineup dt { font-size: .82rem; color: var(--muted); font-weight: 700; margin-top: 8px; }
+.lineup dd { margin: 0; font-weight: 800; color: var(--pine); }
+.lineup dd small { display: block; font-weight: 500; color: var(--muted); font-size: .76rem; }
+.price-note { margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
+.rev-table tr.rev-sub2 td { background: var(--sprout-10); font-weight: 800; }
+.problem__src a { display: inline-block; padding: 8px 2px; }
