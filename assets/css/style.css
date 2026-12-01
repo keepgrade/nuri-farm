@@ -900,3 +900,6 @@ details.evidence-more p { margin: 6px 0 !important; font-size: .9rem; color: #3B
   .sowhat, .answer { flex-direction: column; align-items: flex-start; gap: 6px; }
   .answer__go { display: none; }
 }
+.summary__item--problem { border-top-color: #D9826B; }
+.summary__item--problem span { color: #C2492F; }
+@media (min-width: 1200px) { .summary__item--problem { grid-column: span 2; } .summary { grid-template-columns: repeat(7, 1fr); } }
