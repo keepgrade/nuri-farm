@@ -5,7 +5,18 @@
   command = "rm -rf dist && mkdir -p dist && cp *.html dist/ && cp -r assets dist/"
   publish = "dist"
 
+# 사진은 오래 저장(빠른 로딩), 화면 코드(JS·CSS)는 매번 새 버전 확인
 [[headers]]
-  for = "/assets/*"
+  for = "/assets/img/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
