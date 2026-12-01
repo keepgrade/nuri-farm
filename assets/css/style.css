@@ -820,3 +820,17 @@ body[data-page="vision"] .section__head { margin-bottom: 28px; max-width: 760px;
 body[data-page="vision"] .section__lead { line-height: 1.75; }
 body[data-page="vision"] .section__title { font-size: clamp(1.45rem, 3vw, 2.1rem); }
 body[data-page="vision"] .problem p, body[data-page="vision"] .why__item p, body[data-page="vision"] .expand__step p { line-height: 1.7; }
+
+/* ---------- 강사 채용·일자리 ---------- */
+.talent { margin-top: 24px; padding: 28px; border-radius: var(--radius-lg); background: var(--white); box-shadow: var(--shadow); border-left: 6px solid var(--sprout); }
+.talent__head h3 { margin: 4px 0 18px; font-size: clamp(1.15rem, 2.4vw, 1.4rem); }
+.talent__grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .talent__grid { grid-template-columns: 1.2fr 1fr; } }
+.talent__grid > * { min-width: 0; }
+.talent h4 { margin: 0 0 12px; font-size: 1rem; }
+.talent .list-check { margin: 0; font-size: .93rem; }
+.talent__nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.talent__nums div { padding: 12px 8px; border-radius: 12px; background: var(--sprout-10); text-align: center; }
+.talent__nums b { display: block; font-size: 1.4rem; color: var(--pine); }
+.talent__nums span { font-size: .76rem; color: var(--muted); }
+.talent p { margin: 0; font-size: .92rem; color: #3B3F3C; line-height: 1.7; }
