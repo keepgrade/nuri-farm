@@ -5,7 +5,7 @@ const D = require('../assets/js/data.js');
 test('program ids are unique', () => {
   const ids = D.PROGRAMS.map((p) => p.id);
   assert.strictEqual(new Set(ids).size, ids.length);
-  assert.strictEqual(ids.length, 9);
+  assert.strictEqual(ids.length, 17);
 });
 
 test('every program ages ⊂ CATEGORIES keys excluding all/school', () => {
@@ -42,8 +42,8 @@ test('no copy contains 치료|완치|의학적으로 증명', () => {
   assert.ok(!/치료|완치|의학적으로 증명/.test(s), s.match(/.{20}(치료|완치|의학적으로 증명).{20}/)?.[0]);
 });
 
-test('EDUTECH lists 4 features each linked to existing programs', () => {
-  assert.strictEqual(D.EDUTECH.length, 4);
+test('EDUTECH lists 5 features each linked to existing programs', () => {
+  assert.strictEqual(D.EDUTECH.length, 5);
   const ids = new Set(D.PROGRAMS.map((p) => p.id));
   for (const t of D.EDUTECH) {
     assert.ok(t.id && t.title && t.desc && t.icon, t.id);
@@ -106,4 +106,12 @@ test('OVERSEAS cases have https sources and lessons', () => {
     assert.match(c.url, /^https:\/\//, c.id);
     assert.ok(c.name && c.country && c.model && c.lesson && c.stats.length >= 2, c.id);
   }
+});
+
+test('every program has intensity 1-2 (안전·차분 원칙) and valid seasons', () => {
+  for (const p of D.PROGRAMS) {
+    assert.ok([1, 2].includes(p.intensity), p.id);
+    if (p.seasons) for (const s of p.seasons) assert.ok(D.SEASONS[s], `${p.id}: ${s}`);
+  }
+  assert.ok(D.TEACHER.length >= 5);
 });

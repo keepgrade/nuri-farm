@@ -192,6 +192,18 @@
   if (!Array.isArray(likes)) likes = [];
   var ageLabel = function (p) { return p.ages.map(function (a) { return D.CATEGORIES[a]; }).join('·'); };
 
+  function seasonTag(p) {
+    if (!p.seasons) return '';
+    return '<div class="season-tag">🗓 ' + p.seasons.map(function (s) { return D.SEASONS[s]; }).join('·') + ' 한정 프로그램</div>';
+  }
+  function teacherBox() {
+    return '<div class="teacher-box"><h3>🧑‍🏫 선생님 안심 운영</h3><ul>' + D.TEACHER.map(function (t) { return '<li><b>' + t.icon + ' ' + esc(t.title) + '</b><span>' + esc(t.desc) + '</span></li>'; }).join('') + '</ul></div>';
+  }
+  function videoBox(p) {
+    return '<div class="ai-video"><div class="ai-video__screen" aria-hidden="true"><span>▶</span><small>AI 강의 영상 · 3–5분</small></div><div><h3>🎬 수업 미리보기 영상 <span class="tag-temp">제작 예정</span></h3>' +
+      '<p>「' + esc(p.title) + '」 수업 흐름, 안전 약속, 준비물을 AI로 만든 짧은 강의 영상으로 미리 보여 드려요. 수업 전 교실에서 틀어 주시면 사전 지도가 끝나고, 수업 후에는 복습 영상으로 쓸 수 있습니다.</p>' +
+      '<p class="ai-video__note">※ AI로 제작한 영상임을 표시하며, 실제 강사·농장 촬영본과 함께 제공합니다.</p></div></div>';
+  }
   function programCard(p, i) {
     var liked = likes.indexOf(p.id) !== -1;
     return '<article class="pcard reveal" data-delay="' + ((i || 0) % 4) + '" data-id="' + p.id + '">' +
@@ -206,7 +218,7 @@
       '<div class="pcard__dots" aria-hidden="true">' + p.images.map(function (_, k) { return '<i' + (k === 0 ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
       '</div>' +
       '<a class="pcard__info" href="program.html?id=' + p.id + '">' +
-      '<div class="pcard__title"><span>' + esc(p.title) + '</span>' + (p.school ? '<span class="badge badge--yellow">🏫 학교</span>' : '') + '</div>' +
+      '<div class="pcard__title"><span>' + esc(p.title) + '</span>' + (p.school ? '<span class="badge badge--yellow">🏫 학교</span>' : '') + '</div>' + seasonTag(p) +
       '<p class="pcard__meta">' + esc(D.FORMATS[p.format]) + ' · ' + esc(p.capacity) + '</p>' +
       '<p class="pcard__summary">' + esc(p.summary) + '</p></a></article>';
   }
@@ -360,12 +372,14 @@
     var state = {
       category: Object.prototype.hasOwnProperty.call(D.CATEGORIES, params.get('cat')) ? params.get('cat') : 'all',
       format: Object.prototype.hasOwnProperty.call(D.FORMATS, params.get('fmt')) ? params.get('fmt') : 'all',
+      season: Object.prototype.hasOwnProperty.call(D.SEASONS, params.get('season')) ? params.get('season') : 'all',
     };
-    var bar = $('#cat-list'), seg = $('#fmt-seg'), grid = $('#program-grid'), count = $('#result-count');
+    var bar = $('#cat-list'), seg = $('#fmt-seg'), sseg = $('#season-seg'), grid = $('#program-grid'), count = $('#result-count');
     var keys = Object.keys(D.CATEGORIES);
     var draw = function () {
       bar.innerHTML = catButtons(keys, state.category);
       $$('button', seg).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-fmt') === state.format)); });
+      if (sseg) $$('button', sseg).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-season') === state.season)); });
       var list = L.filterPrograms(D.PROGRAMS, state);
       count.textContent = list.length + '개 프로그램';
       grid.innerHTML = list.length ? list.map(programCard).join('') :
@@ -376,13 +390,18 @@
       var q = new URLSearchParams();
       if (state.category !== 'all') q.set('cat', state.category);
       if (state.format !== 'all') q.set('fmt', state.format);
+      if (state.season !== 'all') q.set('season', state.season);
       history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
       var active = $('[aria-pressed="true"]', bar);
       if (active) active.scrollIntoView({ block: 'nearest', inline: 'center' });
     };
     bar.addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (b) { state.category = b.getAttribute('data-cat'); draw(); } });
     seg.addEventListener('click', function (e) { var b = e.target.closest('[data-fmt]'); if (b) { state.format = b.getAttribute('data-fmt'); draw(); } });
-    grid.addEventListener('click', function (e) { if (e.target.id === 'reset-filter') { state.category = 'all'; state.format = 'all'; draw(); } });
+    if (sseg) sseg.addEventListener('click', function (e) { var b = e.target.closest('[data-season]'); if (b) { state.season = b.getAttribute('data-season'); draw(); } });
+    $$('[data-goto-season]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); state.season = a.getAttribute('data-goto-season'); state.category = 'all'; state.format = 'all'; draw(); grid.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
+    var tb = $('#teacher-principles');
+    if (tb) tb.innerHTML = D.TEACHER.map(function (t, i) { return '<div class="value reveal" data-delay="' + (i % 3) + '"><div style="font-size:1.6rem">' + t.icon + '</div><h3>' + esc(t.title) + '</h3><p>' + esc(t.desc) + '</p></div>'; }).join('');
+    grid.addEventListener('click', function (e) { if (e.target.id === 'reset-filter') { state.category = 'all'; state.format = 'all'; state.season = 'all'; draw(); } });
     draw();
   }
 
@@ -405,7 +424,7 @@
       '<nav class="crumbs" aria-label="현재 위치"><a href="index.html">홈</a> › <a href="programs.html">프로그램</a> › ' + esc(p.title) + '</nav>' +
       '<div class="detail__head"><h1>' + p.emoji + ' ' + esc(p.title) + '</h1>' +
       '<div class="detail__badges"><span class="badge">' + esc(ageLabel(p)) + '</span><span class="badge badge--soil">' + esc(D.FORMATS[p.format]) + '</span>' +
-      (p.school ? '<span class="badge badge--yellow">🏫 학교 단체 가능</span>' : '') + '<span class="badge badge--gray">⏱ ' + esc(p.duration) + '</span></div></div>' +
+      (p.school ? '<span class="badge badge--yellow">🏫 학교 단체 가능</span>' : '') + '<span class="badge badge--gray">⏱ ' + esc(p.duration) + '</span>' + (p.seasons ? '<span class="badge badge--soil">🗓 ' + p.seasons.map(function (s) { return D.SEASONS[s]; }).join('·') + ' 한정</span>' : '') + '<span class="badge">🛡 ' + esc(D.INTENSITY[p.intensity] || '') + '</span></div></div>' +
       '<div class="gallery">' + p.images.map(function (src, i) {
         return '<button type="button" class="' + (i === 0 ? 'gallery__first' : '') + '" data-i="' + i + '" aria-label="사진 ' + (i + 1) + ' 크게 보기"><img src="' + src + '" alt="' + esc(p.title) + ' 사진 ' + (i + 1) + '"' + (i ? ' loading="lazy"' : '') + '>' +
           (i === 0 ? '<span class="gallery__all">📷 사진 ' + p.images.length + '장 모두 보기</span>' : '') + '</button>';
@@ -415,13 +434,14 @@
       '<div class="tabs" data-tabs="program"><div class="tabs__list" role="tablist" aria-label="프로그램 정보">' +
       '<button class="tabs__tab" role="tab" data-tab="intro">프로그램 소개</button>' +
       '<button class="tabs__tab" role="tab" data-tab="curriculum">회차별 커리큘럼</button>' +
-      '<button class="tabs__tab" role="tab" data-tab="safety">준비물·안전</button>' +
+      '<button class="tabs__tab" role="tab" data-tab="safety">안전·선생님 안내</button>' +
       (p.record ? '<button class="tabs__tab" role="tab" data-tab="record">📝 생기부 연계</button>' : '') +
       '<button class="tabs__tab" role="tab" data-tab="evidence">연구 근거</button>' +
       '<button class="tabs__tab" role="tab" data-tab="reviews">후기</button></div>' +
       '<section class="tabs__panel" role="tabpanel" data-panel="intro"><p style="font-size:1.05rem">' + esc(p.intro) + '</p>' +
       '<div class="facts"><div class="fact"><span>대상</span><strong>' + esc(ageLabel(p)) + '</strong></div><div class="fact"><span>회차</span><strong>' + esc(D.FORMATS[p.format]) + '</strong></div>' +
-      '<div class="fact"><span>정원</span><strong>' + esc(p.capacity) + '</strong></div><div class="fact"><span>시간</span><strong>' + esc(p.duration) + '</strong></div></div>' +
+      '<div class="fact"><span>정원</span><strong>' + esc(p.capacity) + '</strong></div><div class="fact"><span>시간</span><strong>' + esc(p.duration) + '</strong></div>' +
+      '<div class="fact"><span>운영 시기</span><strong>' + (p.seasons ? p.seasons.map(function (s) { return D.SEASONS[s]; }).join('·') : '연중') + '</strong></div><div class="fact"><span>활동 강도</span><strong>' + esc(D.INTENSITY[p.intensity] || '') + '</strong></div></div>' + videoBox(p) +
       (function () {
         var ts = D.EDUTECH.filter(function (t) { return t.programs.indexOf(p.id) !== -1; });
         return ts.length ? '<h3 style="margin-top:32px">함께 쓰는 에듀테크·AI</h3><div class="tech-mini">' + ts.map(function (t) { return '<a href="edutech.html#tab-' + t.id + '"><span aria-hidden="true">' + t.icon + '</span>' + esc(t.title) + '</a>'; }).join('') + '</div>' : '';
@@ -429,7 +449,7 @@
       '<section class="tabs__panel" role="tabpanel" data-panel="curriculum" hidden><div class="timeline">' + p.sessions.map(function (s) {
         return '<div class="timeline__item"><h4><small>' + s.no + '회차</small>' + esc(s.title) + '</h4><p>🎯 ' + esc(s.goal) + '</p><ul>' + s.activities.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>';
       }).join('') + '</div></section>' +
-      '<section class="tabs__panel" role="tabpanel" data-panel="safety" hidden><h3>준비물</h3><ul class="list-check">' +
+      '<section class="tabs__panel" role="tabpanel" data-panel="safety" hidden>' + teacherBox() + '<h3>준비물</h3><ul class="list-check">' +
       (function () { var m = []; p.sessions.forEach(function (s) { s.materials.forEach(function (x) { if (m.indexOf(x) === -1) m.push(x); }); }); return (m.length ? m : ['별도 준비물 없음 (모든 재료 제공)']).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); })() +
       '</ul><h3>안전 수칙</h3><ul class="list-check">' + p.safety.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>' +
       recordPanel(p) +

@@ -952,3 +952,33 @@ details.evidence-more p { margin: 6px 0 !important; font-size: .9rem; color: #3B
 .refs .refs__group:first-child { margin-top: 0; }
 .refs .refs__group small { color: var(--muted); font-weight: 700; margin-left: 6px; }
 .refs .refs__group::before { content: none; }
+
+/* 계절·교사 안심·AI 영상 */
+.season-tag { margin-top: 6px; font-size: .8rem; font-weight: 800; color: var(--soil); }
+.filters { flex-wrap: wrap; gap: 10px; }
+.season-cal-wrap { padding-top: 28px; }
+.season-cal__title { font-size: 1.15rem; margin: 0 0 12px; }
+.season-cal__title small { color: var(--muted); font-weight: 600; font-size: .85rem; margin-left: 6px; }
+.season-cal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.season-cal__item { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 14px; background: var(--white); box-shadow: var(--shadow-sm); text-decoration: none; color: var(--ink); border-top: 4px solid var(--sprout); transition: transform .2s var(--ease); }
+.season-cal__item:hover { transform: translateY(-2px); }
+.season-cal__item b { color: var(--pine); margin-bottom: 4px; }
+.season-cal__item span { font-size: .88rem; color: var(--muted); }
+.season-cal__item--spring { border-top-color: #E9A6B8; }
+.season-cal__item--summer { border-top-color: var(--sprout); }
+.season-cal__item--autumn { border-top-color: var(--soil); }
+.season-cal__item--winter { border-top-color: #8FB3D9; }
+.teacher-box { margin-bottom: 28px; padding: 20px 22px; border-radius: var(--radius-lg); background: var(--sprout-10); }
+.teacher-box h3 { margin: 0 0 10px; color: var(--pine); }
+.teacher-box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.teacher-box li { display: flex; flex-direction: column; gap: 2px; }
+.teacher-box li span { color: var(--muted); font-size: .9rem; }
+.ai-video { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 28px; padding: 18px; border-radius: var(--radius-lg); background: var(--white); box-shadow: var(--shadow-sm); }
+.ai-video__screen { aspect-ratio: 16 / 9; border-radius: 12px; background: var(--pine); color: var(--cream); display: grid; place-items: center; align-content: center; gap: 4px; }
+.ai-video__screen span { width: 44px; height: 44px; border-radius: 50%; background: var(--forsythia); color: var(--ink); display: grid; place-items: center; font-size: 1.1rem; }
+.ai-video__screen small { font-size: .72rem; opacity: .85; }
+.ai-video h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.ai-video p { margin: 0 0 6px; font-size: .92rem; }
+.ai-video__note { color: var(--muted); font-size: .8rem !important; }
+.partner--nh { border-top: 4px solid var(--forsythia); }
+@media (max-width: 860px) { .season-cal { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ai-video { grid-template-columns: 1fr; } }

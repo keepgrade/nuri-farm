@@ -3,10 +3,12 @@ var GF_LIB = (function () {
   function filterPrograms(programs, opts) {
     var category = (opts && opts.category) || 'all';
     var format = (opts && opts.format) || 'all';
+    var season = (opts && opts.season) || 'all';
     return programs.filter(function (p) {
       if (category === 'school') { if (!p.school) return false; }
       else if (category !== 'all' && p.ages.indexOf(category) === -1) return false;
       if (format !== 'all' && p.format !== format) return false;
+      if (season !== 'all' && p.seasons && p.seasons.indexOf(season) === -1) return false;
       return true;
     });
   }

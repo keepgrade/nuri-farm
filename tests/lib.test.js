@@ -5,18 +5,18 @@ const L = require('../assets/js/lib.js');
 
 const ids = (arr) => arr.map((p) => p.id).sort();
 
-test('filterPrograms all/all returns 9', () => {
-  assert.strictEqual(L.filterPrograms(D.PROGRAMS, {}).length, 9);
+test('filterPrograms all/all returns 17', () => {
+  assert.strictEqual(L.filterPrograms(D.PROGRAMS, {}).length, 17);
 });
-test('filterPrograms middle returns adopt-tree, ai-garden, forest-pause, wood-craft', () => {
-  assert.deepStrictEqual(ids(L.filterPrograms(D.PROGRAMS, { category: 'middle' })), ['adopt-tree', 'ai-garden', 'forest-pause', 'wood-craft']);
+test('filterPrograms middle returns middle-school programs', () => {
+  assert.deepStrictEqual(ids(L.filterPrograms(D.PROGRAMS, { category: 'middle' })), ['adopt-tree', 'ai-garden', 'forest-pause', 'smartfarm-basic', 'tomato-data', 'wood-craft']);
 });
 test('filterPrograms high includes adopt-tree', () => {
   assert.ok(ids(L.filterPrograms(D.PROGRAMS, { category: 'high' })).includes('adopt-tree'));
 });
-test('filterPrograms school returns only school:true (7개)', () => {
+test('filterPrograms school returns only school:true (15개)', () => {
   const r = L.filterPrograms(D.PROGRAMS, { category: 'school' });
-  assert.strictEqual(r.length, 7);
+  assert.strictEqual(r.length, 15);
   assert.ok(r.every((p) => p.school));
 });
 test('filterPrograms infant + semester12 returns []', () => {
@@ -98,4 +98,10 @@ test('safeStorage round-trips JSON when storage works', () => {
 test('formatCount', () => {
   assert.strictEqual(L.formatCount(1200), '1,200');
   assert.strictEqual(L.formatCount(12), '12');
+});
+test('filterPrograms season keeps year-round + that season only', () => {
+  const r = L.filterPrograms(D.PROGRAMS, { season: 'winter' });
+  assert.ok(r.some((p) => p.id === 'ice-sled'));
+  assert.ok(!r.some((p) => p.id === 'chestnut'));
+  assert.ok(r.every((p) => !p.seasons || p.seasons.includes('winter')));
 });

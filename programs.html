@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- /공유 미리보기 -->
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261202v">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261202w">
 </head>
 <body data-page="programs">
   <div id="site-header"></div>
@@ -37,6 +37,16 @@
       </div>
     </div>
 
+    <section class="container season-cal-wrap">
+      <h2 class="season-cal__title">🗓 사계절 농장 달력 <small>계절에만 열리는 프로그램</small></h2>
+      <div class="season-cal">
+        <a href="#" data-goto-season="spring" class="season-cal__item season-cal__item--spring"><b>🌸 봄 · 3–5월</b><span>🌾 모판·모종 관찰 교실</span><span>🍄 표고버섯 농장 탐험</span></a>
+        <a href="#" data-goto-season="summer" class="season-cal__item season-cal__item--summer"><b>☀️ 여름 · 6–8월</b><span>🍅 토마토 데이터 탐구</span><span>🏠 스마트팜 첫걸음</span></a>
+        <a href="#" data-goto-season="autumn" class="season-cal__item season-cal__item--autumn"><b>🍂 가을 · 9–11월</b><span>🌰 가을 밤나무 체험</span><span>🍄 표고버섯 농장 탐험</span></a>
+        <a href="#" data-goto-season="winter" class="season-cal__item season-cal__item--winter"><b>❄️ 겨울 · 12–2월</b><span>🛷 겨울 논 얼음 썰매</span><span>🌳 편백나무 감각 놀이터 (실내)</span></a>
+      </div>
+    </section>
+
     <section class="container" style="padding-bottom:96px">
       <div class="filters">
         <div class="segment" id="fmt-seg" role="group" aria-label="회차">
@@ -45,9 +55,27 @@
           <button type="button" data-fmt="short4" aria-pressed="false">4회 단기</button>
           <button type="button" data-fmt="semester12" aria-pressed="false">12회 학기 정규</button>
         </div>
+        <div class="segment" id="season-seg" role="group" aria-label="계절">
+          <button type="button" data-season="all" aria-pressed="true">사계절</button>
+          <button type="button" data-season="spring" aria-pressed="false">🌸 봄</button>
+          <button type="button" data-season="summer" aria-pressed="false">☀️ 여름</button>
+          <button type="button" data-season="autumn" aria-pressed="false">🍂 가을</button>
+          <button type="button" data-season="winter" aria-pressed="false">❄️ 겨울</button>
+        </div>
         <span class="result-count" id="result-count" aria-live="polite"></span>
       </div>
       <div class="grid grid--3" id="program-grid"></div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="teacher-title">
+      <div class="container">
+        <div class="section__head">
+          <span class="section__eyebrow">FOR TEACHERS · 선생님 안심 운영</span>
+          <h2 class="section__title" id="teacher-title">선생님은 아이들만 지켜봐 주세요</h2>
+          <p class="takeaway"><span>핵심</span>진행·안전·정리·기록은 누리팜이 맡습니다. 위험한 도구와 활동은 강사만 다루고, 모든 프로그램은 정해진 구역과 시간표 안에서 차분하게 진행합니다.</p>
+        </div>
+        <div class="grid grid--3" id="teacher-principles" style="margin-top:24px"></div>
+      </div>
     </section>
 
     <section class="section section--pine">
@@ -63,8 +91,8 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="assets/js/data.js?v=20261202v"></script>
-  <script src="assets/js/lib.js?v=20261202v"></script>
-  <script src="assets/js/main.js?v=20261202v"></script>
+  <script src="assets/js/data.js?v=20261202w"></script>
+  <script src="assets/js/lib.js?v=20261202w"></script>
+  <script src="assets/js/main.js?v=20261202w"></script>
 </body>
 </html>
