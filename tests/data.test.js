@@ -5,7 +5,7 @@ const D = require('../assets/js/data.js');
 test('program ids are unique', () => {
   const ids = D.PROGRAMS.map((p) => p.id);
   assert.strictEqual(new Set(ids).size, ids.length);
-  assert.strictEqual(ids.length, 7);
+  assert.strictEqual(ids.length, 9);
 });
 
 test('every program ages ⊂ CATEGORIES keys excluding all/school', () => {
